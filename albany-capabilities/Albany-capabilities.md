@@ -5,7 +5,15 @@ solve a wide variety of multiphysics problems.
   fluid dynamics, structural mechanics, plasticity, quantum device modeling, ice sheet modeling, and many
   others.
 
+* Albany participated in the [2013 Argonne Training Program on Extreme-Scale Computing (ATPESC)](http://redmine.scorec.rpi.edu/projects/pumi/wiki/Albany_Tutorial)
+
+* Albany implements embedded stochastic Galerkin projection and solver methods using [template-based generic programming (TBGP)](http://www.csm.ornl.gov/workshops/applmath11/documents/posters/Phipps_poster.pdf)
+
 * Albany is the framework used by the [QCAD](https://cfwebprod.sandia.gov/cfdocs/CCIM/docs/Suzey_IWCE2012_Poster.pdf) 
   quantum device modeling project.
 
 * Albany has been used to model the mechanical response of [hydrided used nuclear reactor fuel.](http://dx.doi.org/10.1016/j.jnucmat.2014.01.001)
+
+* Albany was used to model strongly coupled [hydro-mechanical problems involving porous solids.](http://onlinelibrary.wiley.com/doi/10.1002/nag.2161/full)
+
+* Albany is used for [ice sheet modeling.](http://www.cesm.ucar.edu/working_groups/Land+Ice/presentations/2014/kalashnikova.pdf)
