@@ -6,5 +6,9 @@ tasks such as the large deformation of the bracket shown below.
 
 [[/images/base.png]] [[/images/displaced.png]]
 
+## Contents
+
+* [[Albany Capabilities|Albany-capabilities]]
+
 [trilinos]: http://www.trilinos.org
 [scorec]: http://scorec.rpi.edu
