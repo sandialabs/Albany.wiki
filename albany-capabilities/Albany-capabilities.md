@@ -17,3 +17,11 @@ solve a wide variety of multiphysics problems.
 * Albany was used to model strongly coupled [hydro-mechanical problems involving porous solids.](http://onlinelibrary.wiley.com/doi/10.1002/nag.2161/full)
 
 * Albany is used for [ice sheet modeling.](http://www.cesm.ucar.edu/working_groups/Land+Ice/presentations/2014/kalashnikova.pdf)
+
+* Albany demonstrates the use of forward automatic differentiation performed with the Sacado package to compute 
+[tangent operators in local constitutive equations.](http://books.google.com/books?id=YMzDAgAAQBAJ&lpg=PA289&ots=9RIGJXHMxk&lr&pg=PA289#v=onepage&q&f=false)
+
+* Albany has been used for [shape optimization.](https://cfwebprod.sandia.gov/cfdocs/CCIM/docs/posterShapeOptimization_ver3.pdf)
+
+* Albany combines template based generic programming with automatic differentiation and 
+[embedded uncertainty quantification.](http://www.samsi.info/sites/default/files/phipps_hpc_may2012.pdf)

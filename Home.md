@@ -10,5 +10,7 @@ tasks such as the large deformation of the bracket shown below.
 
 * [[Albany Capabilities|Albany-capabilities]]
 
+* [Albany Nightly Test Results](http://my.cdash.org/index.php?project=Albany)
+
 [trilinos]: http://www.trilinos.org
 [scorec]: http://scorec.rpi.edu
