@@ -25,3 +25,6 @@ solve a wide variety of multiphysics problems.
 
 * Albany combines template based generic programming with automatic differentiation and 
 [embedded uncertainty quantification.](http://www.samsi.info/sites/default/files/phipps_hpc_may2012.pdf)
+
+* Albany contains examples that demonstrate solutions to the 
+[Laplace-Beltrami](http://dx.doi.org/10.1016/j.jcp.2004.06.026) mesh generation equations.
