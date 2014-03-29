@@ -2,7 +2,7 @@
 
 * Version 1.2.8
 
-		CC=icc CXX=icpc CFLAGS=-O3 CXXFLAGS=-O3 ./configure --archs=-arch x86_64 --prefix=/usr/local/intel
+		CC=icc CXX=icpc CFLAGS=-O3 CXXFLAGS=-O3 ./configure --archs="-arch x86_64" --prefix=/usr/local/intel
         make -j 4
         make install
 
