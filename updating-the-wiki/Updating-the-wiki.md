@@ -1,5 +1,3 @@
-## Updating the Wiki
-
 * The Albany wiki can be updated directly in the wiki interface, using the *New Page* and *Edit Page* buttons.
 
 * The wiki can also be updated by cloning it using *git*. To do this, first clone the wiki repo:

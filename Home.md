@@ -14,5 +14,7 @@ tasks such as the large deformation of the bracket shown below.
 
 * [[Updating the Wiki and Web Pages|Updating]]
 
+* [[Building Albany and Supporting Tools|building-albany-and-supporting-tools]]
+
 [trilinos]: http://www.trilinos.org
 [scorec]: http://scorec.rpi.edu
