@@ -33,7 +33,7 @@
 
 * Now, build boost with the commands
 
-		./bootstrap.sh --with-toolset=intel-darwin --with-libraries=signals,regex,filesystem,system,mpi,serialization,thread,program_options --prefix=/usr/local/intel
+		./bootstrap.sh --with-toolset=intel-darwin --with-libraries=signals,regex,filesystem,system,mpi,serialization,thread,program_options,exception --prefix=/usr/local/intel
 		./bjam install
 
 * The above bjam command gave me an error, so I removed the following lines from project-config.jam:

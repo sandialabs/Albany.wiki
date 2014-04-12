@@ -32,7 +32,7 @@
 
 * Now, build boost with the commands
 
-		./bootstrap.sh --with-libraries=signals,regex,filesystem,system,mpi,serialization,thread,program_options --prefix=/usr/local/xcode
+		./bootstrap.sh --with-libraries=signals,regex,filesystem,system,mpi,serialization,thread,program_options,exception --prefix=/usr/local/xcode
 		./bjam install
 
 ## Building ParMetis
