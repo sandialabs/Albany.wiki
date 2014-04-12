@@ -26,14 +26,12 @@
 
 * Version 1.55.0
 
-* First, prepare your *$HOME/user-config.jam* file:
+* Build boost with the commands
 
-		using mpi : /usr/local/xcode/bin/mpicxx ;
-
-* Now, build boost with the commands
-
+		echo "using mpi : /usr/local/xcode/bin/mpicxx ;" >> ./tools/build/v2/user-config.jam
 		./bootstrap.sh --with-libraries=signals,regex,filesystem,system,mpi,serialization,thread,program_options,exception --prefix=/usr/local/xcode
-		./bjam install
+		./b2 -j 4
+		./b2 -j 4 install
 
 ## Building ParMetis
 

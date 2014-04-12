@@ -26,15 +26,13 @@
 
 * Version 1.55.0
 
-* First, prepare your *$HOME/user-config.jam* file:
+* Build boost with the commands
 
-		using mpi : /opt/intel/bin/mpicxx ;
-        using intel-darwin : /opt/intel/bin/icpc ;
-
-* Now, build boost with the commands
-
+		echo "using mpi : /opt/intel/bin/mpicxx ;" >> ./tools/build/v2/user-config.jam
+		echo "using intel-darwin : /opt/intel/bin/icpc ;" >> ./tools/build/v2/user-config.jam
 		./bootstrap.sh --with-toolset=intel-darwin --with-libraries=signals,regex,filesystem,system,mpi,serialization,thread,program_options,exception --prefix=/usr/local/intel
-		./bjam install
+		./b2 -j 4
+		./b2 -j 4 install
 
 * The above bjam command gave me an error, so I removed the following lines from project-config.jam:
 
