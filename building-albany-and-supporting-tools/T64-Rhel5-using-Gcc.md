@@ -5,7 +5,7 @@ depends on the final Albany configuration desired. These instructions build a su
 needed to support any Albany configuration.
 
 Notes: In this example
-* The TPLs are installed in /usr/local
+* The TPLs are installed in `/usr/local`
 
 ## Building ZLib
 
@@ -27,14 +27,15 @@ Notes: In this example
 
 * Version 4.3.0
 
-* Edit the file include/netcdf.h. Make the following edits near line 191:
+* Edit the file `include/netcdf.h`. Make the following edits near line 191:
 
 		#define NC_MAX_DIMS    65536    /* max dimensions per file */
 		#define NC_MAX_ATTRS    8192    
 		#define NC_MAX_VARS   524288    /* max variables per file */
-		#define NC_MAX_NAME   256 
-		#define NC_MAX_VAR_DIMS      8     /* max per variable dimensions */
+		#define NC_MAX_NAME      256 
+		#define NC_MAX_VAR_DIMS    8    /* max per variable dimensions */
 
+* Build Netcdf using the following
 
 		./configure --prefix=/usr/local/parallel CC=mpicc FC=mpif90 CXX=mpicxx CFLAGS="-I/usr/local/parallel/include -O3" LDFLAGS=-L/usr/local/parallel/lib --disable-fsync --disable-cdmremote --disable-dap --disable-shared --disable-doxygen
         make -j 4 
@@ -55,13 +56,13 @@ Notes: In this example
 
 * Version 4.0.3
 
-* Edit *metis.h* to use an IDXTYPEWIDTH of 64
+* Edit `metis.h` to use an `IDXTYPEWIDTH` of 64
 
 		cd parmetis-4.0.3/metis/include
 		vi metis.h
 		#define IDXTYPEWIDTH 64
 
-* Run CMake to build *metis*
+* Run CMake to build `metis`
 
 		cd /usr/local/src/parmetis-4.0.3/metis
 		mkdir build
@@ -77,7 +78,7 @@ Notes: In this example
 		make -j 4
 		make install
 
-* Run CMake to build *parmetis*
+* Run CMake to build `parmetis`
 
 		cd /usr/local/src/parmetis-4.0.3 
 		mkdir builddir
@@ -103,7 +104,7 @@ Notes: In this example
 		mkdir /usr/local/xcode/SuperLU_4.3/include
 		mkdir /usr/local/xcode/SuperLU_4.3/lib
 
-* Edit *make.inc* for your machine and environment
+* Edit `make.inc` for your machine and environment
 
 		PLAT = _linux
 		SuperLUroot = /usr/local/SuperLU_4.3
@@ -142,7 +143,7 @@ Notes: In this example
 # Build Trilinos
 
 Notes: In this example
-* The Trilinos source is installed in /home/gahanse/Codes/Trilinos, using a command like
+* The Trilinos source is installed in `/home/gahanse/Codes/Trilinos`, using a command like
 
 		cd /home/gahanse/Codes
 		git clone https://software.sandia.gov/trilinos/repositories/publicTrilinos
@@ -249,6 +250,23 @@ Trilinos build process. The commands to do this are
 		$EXTRA_ARGS \
 		${TRILINOS_HOME}
 
+To build Trilinos, use an out-of-source build. I usually make a build directory that matches the configuration of
+Trilinos that I am building in the Trilinos root directory:
+
+		cd /home/gahanse/Codes/Trilinos
+        mkdir build
+		cd build
+		mkdir MPI_REL_64
+
+* Place the above do-configure file into the MPI_REL_64 directory, change directories into MPI_REL_64, and perform
+the configure, build, and install:
+
+		cd MPI_REL_64
+		./do-configure
+		make -j 4
+		make -j 4 install
+
+
 ## Build Albany
 
 * CMake configure script:
@@ -297,3 +315,20 @@ Trilinos build process. The commands to do this are
 		      -D ALBANY_CTEST_TIMEOUT:INTEGER=70 \
 		\
 		..
+
+Clone the Albany repo in a suitable place:
+
+		cd /home/ghansen/Codes
+		git clone https://github.com/gahansen/Albany.git
+
+* Create an out-of-source build directory
+
+		cd Albany
+		mkdir build
+
+* Place the above configure script into the build directory, then configure, build, and test
+
+		cd build
+		./buildAlbany
+		make -j 4
+		ctest
