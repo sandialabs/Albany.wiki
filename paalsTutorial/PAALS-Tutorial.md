@@ -92,3 +92,15 @@ tar xzf afosr_60e3tets_2p.tar.gz
   * Alauzet, F., Li, X., Seol, E.S. and Shephard, M.S., **Parallel Anisotropic 3D Mesh Adaptation by Mesh Modification**, Engineering with Computers, 21(3):247-258, 2006, DOI: 10.1007s00366-005-0009-3
   * Li, X., Shephard, M.S. and Beall, M.W., **3-D Anisotropic Mesh Adaptation by Mesh Modifications**, Comp. Meth. Appl. Mech. Engng., 194(48-49):4915-4950, 2005, doi:10.1016/j.cma.2004.11.019
   * Li, X., Shephard, M.S. and Beall, M.W., **Accounting for curved domains in mesh adaptation**, International Journal for Numerical Methods in Engineering, 58:246-276, 2003, DOI: 10.1002/nme.772
+
+* Albany 
+  * M. Gee, C. Siefert, J. Hu, R. Tuminaro, and M. Sala. **ML 5.0 smoothed aggregation users guide**. Technical Report SAND2006-2649, Sandia National Laboratories, 2006
+  * Qiushi Chen, Jakob T. Ostien, Glen Hansen. **Development of a Used Fuel Cladding Damage Model Incorporating Circumferential and Radial Hydride Responses**. Journal of Nuclear Materials, Submitted. Technical Report SAND2013-5907J
+  * Glen A. Hansen, Jake T. Ostien, and Qiushi Chen. **NEAMS VLTS Project: Level 2 milestone summary**. Technical Report SAND2012-5808, Sandia National Laboratories, 2012
+  * Michael A. Heroux, Roscoe A. Bartlett, Vicki E. Howle, Robert J. Hoekstra, Jonathan J. Hu, Tamara G. Kolda, Richard B. Lehoucq, Kevin R. Long, Roger P. Pawlowski, Eric T. Phipps, Andrew G. Salinger, Heidi K. Thornquist, Ray S. Tuminaro, James M. Willenbring, Alan Williams, and Kendall S. Stanley. **An overview of the Trilinos package**. ACM Trans. Math. Softw., 31(3):397–423, 2005. http://trilinos.sandia.gov
+  * Roger P. Pawlowski, Eric T. Phipps, and Andrew G. Salinger. **Automating embedded analysis capabilities and managing software complexity in multiphysics simulation, Part I: Template-based generic programming**. Scientific Programming, 20(2):197–219, 01 2012. doi: 10.3233/SPR-2012-0350. URL http://dx.doi.org/10. 3233/SPR-2012-0350
+  * Roger P. Pawlowski, Eric T. Phipps, Andrew G. Salinger, Steven J. Owen, Christopher M. Siefert, and Matthew L. Staten. **Automating embedded analysis ca- pabilities and managing software complexity in multiphysics simulation, Part II: Application to partial differential equations**. Scientific Programming, 20(3):327– 345,	01	2012.	doi:	10.3233/SPR-2012-0351.	URL http://dx.doi.org/10.3233/SPR-2012-0351
+  * Eric Phipps. **A path forward to embedded sensitivity analysis, uncertainty quantification and optimization**.	https://cfwebprod.sandia.gov/cfdocs/CCIM/docs/Phipps_Embedded_SA_UQ_Opt_web.pdf
+  * Eric Phipps and Roger Pawlowski. **Efficient expression templates for operator overloading-based automatic differentiation**. Preprint, 2012. http://arxiv.org/abs/1205.3506v1
+  * Eric Phipps, H. Carter Edwards, Jonathan Hu, and Jakob T. Ostien. **Exploring emerging manycore architectures for uncertainty quantification through embedded stochastic Galerkin methods**. International Journal of Computer Mathematics, 0:1–24, 2012. Submitted. Technical Report SAND2013-0608J.
+  * A. Salinger et al. **Albany website**. https://software.sandia.gov/albany.
