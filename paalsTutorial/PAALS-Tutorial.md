@@ -14,7 +14,7 @@ Also see the ? icon above
   * test/meshgen.cc
 * Example data files
   * Executable: <code>/some/path/paals/bin/meshgen</code>
-  * Input files: <code>/some/path/paals/ex1/someMesh.tar.gz</code>
+  * Input files: <code>/some/path/paals/ex1/someModel.tar.gz</code>
   * Output files: <code>/some/path/paals/ex1/output/</code>
 * Executing the example
   * Execution time: XYZ mins 
