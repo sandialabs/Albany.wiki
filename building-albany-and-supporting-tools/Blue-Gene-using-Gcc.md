@@ -1,12 +1,12 @@
 ## Load GNU compilers
 
-    module load gnu
+        module load gnu
 
 ## Building ZLib
 
 * Version 1.2.8
 
-    CC=gcc CXX=g++ CFLAGS=-O3 CXXFLAGS=-O3 ./configure --prefix=${HOME}/barn-shared/gcc
+        CC=gcc CXX=g++ CFLAGS=-O3 CXXFLAGS=-O3 ./configure --prefix=${HOME}/barn-shared/gcc
         make
         make install
 
@@ -14,7 +14,7 @@
 
 * Version 3.4.2
 
-    cd lapack-3.4.2
+        cd lapack-3.4.2
         mkdir build
         ./do-lapack
         make
@@ -22,7 +22,7 @@
 
 * do-lapack is the following shell script
 
-    #!/bin/sh
+        #!/bin/sh
         INSTALL_DIR=${HOME}/barn-shared/gcc
         cmake28 \
         -D CMAKE_BUILD_TYPE:STRING=RELEASE \
@@ -35,7 +35,7 @@
 
 * Version 1.8.9
 
-    ./configure CC=mpicc FC=mpif90 CXX=mpicxx CXXFLAGS="-fPIC -O3" CFLAGS="-fPIC -O3" FCFLAGS="-fPIC -O3" --enable-parallel --with-zlib=${HOME}/barn-shared/gcc --prefix=${HOME}/barn-shared/gcc/parallel
+        ./configure CC=mpicc FC=mpif90 CXX=mpicxx CXXFLAGS="-fPIC -O3" CFLAGS="-fPIC -O3" FCFLAGS="-fPIC -O3" --enable-parallel --with-zlib=${HOME}/barn-shared/gcc --prefix=${HOME}/barn-shared/gcc/parallel
         make -j 4
         make install
 
@@ -43,7 +43,7 @@
 
 * Version 4.2.1.1
 
-    ./configure --prefix=${HOME}/barn-share/gcc/parallel CC=mpicc FC=mpif90 CXX=mpicxx CFLAGS="-I${HOME}/barn-shared/gcc/include -I${HOME}/barn-shared/gcc/parallel/include -O3" LDFLAGS="-L${HOME}/barn-shared/gcc/lib -L${HOME}/barn-shared/gcc/parallel/lib" --disable-fsync --disable-cdmremote --disable-dap --disable-shared --disable-doxygen
+        ./configure --prefix=${HOME}/barn-share/gcc/parallel CC=mpicc FC=mpif90 CXX=mpicxx CFLAGS="-I${HOME}/barn-shared/gcc/include -I${HOME}/barn-shared/gcc/parallel/include -O3" LDFLAGS="-L${HOME}/barn-shared/gcc/lib -L${HOME}/barn-shared/gcc/parallel/lib" --disable-fsync --disable-cdmremote --disable-dap --disable-shared --disable-doxygen
         make -j 4 
         make install
 
@@ -53,7 +53,7 @@
 
 * Build boost with the commands
 
-    echo "using gcc : 4.4.6 : /bgsys/drivers/ppcfloor/gnu-linux/bin/powerpc64-bgq-linux-g++ ;" >> ./tools/build/v2/user-config.jam
+        echo "using gcc : 4.4.6 : /bgsys/drivers/ppcfloor/gnu-linux/bin/powerpc64-bgq-linux-g++ ;" >> ./tools/build/v2/user-config.jam
         echo "using mpi : /bgsys/drivers/ppcfloor/comm/gcc/bin/mpicxx ;" >> ./tools/build/v2/user-config.jam
 		    ./bootstrap.sh --with-libraries=signals,regex,filesystem,system,mpi,serialization,thread,program_options,exception --prefix=${HOME}/barn-shared/gcc
 		    ./b2 -j 4
@@ -65,7 +65,7 @@
 
 * Load the parmetis module
 
-    module load parmetis/gnu/4.0.2
+        module load parmetis/gnu/4.0.2
       
 ## SuperLU
 
@@ -73,43 +73,43 @@
 
 * Build paths
 
-		mkdir /usr/local/xcode/SuperLU_4.3
-		mkdir /usr/local/xcode/SuperLU_4.3/include
-		mkdir /usr/local/xcode/SuperLU_4.3/lib
+		    mkdir /usr/local/xcode/SuperLU_4.3
+		    mkdir /usr/local/xcode/SuperLU_4.3/include
+		    mkdir /usr/local/xcode/SuperLU_4.3/lib
 
 * Edit *make.inc* for your machine and environment
 
-		PLAT = _linux
-		SuperLUroot = ${HOME}/barn-shared/gcc/SuperLU_4.3
-		SUPERLULIB      = $(SuperLUroot)/lib/libsuperlu_4.3.a
-		TMGLIB          = libtmglib.a
-		BLASDEF     = -DUSE_VENDOR_BLAS
-		BLASLIB     = -L${HOME}/barn-shared/gcc/lib -lblas
-		LIBS        = $(SUPERLULIB) $(BLASLIB)
-		ARCH         = ar
-		ARCHFLAGS    = cr
-		RANLIB       = ranlib
-		CC           = mpicc
-		CFLAGS       = -DPRNTlevel=0 -O3
-		NOOPTS       =
-		FORTRAN      = mpif90
-		FFLAGS       = -O3
-		LOADER       = $(CC)
-		LOADOPTS     =
-		CDEFS        = -DNoChange
-		MATLAB       =
+		    PLAT = _linux
+		    SuperLUroot = ${HOME}/barn-shared/gcc/SuperLU_4.3
+		    SUPERLULIB      = $(SuperLUroot)/lib/libsuperlu_4.3.a
+		    TMGLIB          = libtmglib.a
+		    BLASDEF     = -DUSE_VENDOR_BLAS
+		    BLASLIB     = -L${HOME}/barn-shared/gcc/lib -lblas
+		    LIBS        = $(SUPERLULIB) $(BLASLIB)
+		    ARCH         = ar
+		    ARCHFLAGS    = cr
+		    RANLIB       = ranlib
+		    CC           = mpicc
+		    CFLAGS       = -DPRNTlevel=0 -O3
+		    NOOPTS       =
+		    FORTRAN      = mpif90
+		    FFLAGS       = -O3
+		    LOADER       = $(CC)
+		    LOADOPTS     =
+		    CDEFS        = -DNoChange
+		    MATLAB       =
 
 * Build SuperLU
 
-		make -j 4
-		cd SRC
-		cp *.h ${HOME}/barn-shared/gcc/include
+		    make -j 4
+		    cd SRC
+		    cp *.h ${HOME}/barn-shared/gcc/include
 
 ## Build Trilinos
 
 * do-configure script
 
-    #!/bin/sh
+        #!/bin/sh
         export PREFIX_DIR=/gpfs/u/home/PGES/PGESgnzw/barn-shared
         export TRILINOS_HOME=/gpfs/u/home/PGES/PGESgnzw/scratch/trilinos/src
         cmake28 \
@@ -188,43 +188,43 @@
 
 * Build Trilinos
 
-    make -j 4
+        make -j 4
         make install
 
 ## Build Albany
 
 * CMake configure script:
 
-#!/bin/sh
+        #!/bin/sh
+        #
+        export ALB_ENABLE_SCOREC=ON
+        export ALB_ENABLE_LCM=ON
+        export ALB_ENABLE_MOR=OFF
+        export ALB_ENABLE_SPECULATIVE=OFF
+        export ALB_ENABLE_LAME=OFF
+        export ALB_ENABLE_SG_MP=OFF
+        export ALB_ENABLE_INSTALL=ON
+        export TRILINOS_INSTALL_DIR=${HOME}/barn-shared/Trilinos
+        export ALBANY_INSTALL_DIR=${HOME}/barn-shared/Albany
 
-    export ALB_ENABLE_SCOREC=ON
-    export ALB_ENABLE_LCM=ON
-    export ALB_ENABLE_MOR=OFF
-    export ALB_ENABLE_SPECULATIVE=OFF
-    export ALB_ENABLE_LAME=OFF
-    export ALB_ENABLE_SG_MP=OFF
-    export ALB_ENABLE_INSTALL=ON
-    export TRILINOS_INSTALL_DIR=${HOME}/barn-shared/Trilinos
-    export ALBANY_INSTALL_DIR=${HOME}/barn-shared/Albany
-
-    cmake28 \
-    -D ALBANY_TRILINOS_DIR:FILEPATH="$TRILINOS_INSTALL_DIR" \
-    -D ENABLE_LCM:BOOL=${ALB_ENABLE_LCM} \
-    -D ENABLE_LCM_SPECULATIVE:BOOL=${ALB_ENABLE_SPECULATIVE} \
-    -D ENABLE_SCOREC:BOOL=${ALB_ENABLE_SCOREC} \
-    -D ENABLE_MOR:BOOL=${ALB_ENABLE_MOR} \
-    -D ENABLE_SG_MP:BOOL=${ALB_ENABLE_SG_MP} \
-    -D ENABLE_INSTALL:BOOL=${ALB_ENABLE_INSTALL} \
-    -D CMAKE_INSTALL_PREFIX:FILEPATH=${ALBANY_INSTALL_DIR} \
-    -D ALBANY_MPI_OPTIONS:BOOL=ON \
-    -D ALBANY_MPI_EXEC:STRING="srun" \
-    -D ALBANY_MPI_EXEC_NUMPROCS_FLAG:STRING="-n" \
-    -D ALBANY_MPI_EXEC_MAX_NUMPROCS:STRING="4" \
-    -D ALBANY_MPI_LEADING_OPTIONS:STRING="--output=test_output.out;--time=10" \
-    \
-    ../
+        cmake28 \
+        -D ALBANY_TRILINOS_DIR:FILEPATH="$TRILINOS_INSTALL_DIR" \
+        -D ENABLE_LCM:BOOL=${ALB_ENABLE_LCM} \
+        -D ENABLE_LCM_SPECULATIVE:BOOL=${ALB_ENABLE_SPECULATIVE} \
+        -D ENABLE_SCOREC:BOOL=${ALB_ENABLE_SCOREC} \
+        -D ENABLE_MOR:BOOL=${ALB_ENABLE_MOR} \
+        -D ENABLE_SG_MP:BOOL=${ALB_ENABLE_SG_MP} \
+        -D ENABLE_INSTALL:BOOL=${ALB_ENABLE_INSTALL} \
+        -D CMAKE_INSTALL_PREFIX:FILEPATH=${ALBANY_INSTALL_DIR} \
+        -D ALBANY_MPI_OPTIONS:BOOL=ON \
+        -D ALBANY_MPI_EXEC:STRING="srun" \
+        -D ALBANY_MPI_EXEC_NUMPROCS_FLAG:STRING="-n" \
+        -D ALBANY_MPI_EXEC_MAX_NUMPROCS:STRING="4" \
+        -D ALBANY_MPI_LEADING_OPTIONS:STRING="--output=test_output.out;--time=10" \
+        \
+        ../
 
 * Build Albany
     
-    make -j 4
-    make install
+        make -j 4
+        make install
