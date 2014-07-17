@@ -1,6 +1,6 @@
 ## Load GNU compilers
 
-        module load gnu
+    module load gnu
 
 ## Building ZLib
 
@@ -55,9 +55,9 @@
 
         echo "using gcc : 4.4.6 : /bgsys/drivers/ppcfloor/gnu-linux/bin/powerpc64-bgq-linux-g++ ;" >> ./tools/build/v2/user-config.jam
         echo "using mpi : /bgsys/drivers/ppcfloor/comm/gcc/bin/mpicxx ;" >> ./tools/build/v2/user-config.jam
-		    ./bootstrap.sh --with-libraries=signals,regex,filesystem,system,mpi,serialization,thread,program_options,exception --prefix=${HOME}/barn-shared/gcc
-		    ./b2 -j 4
-		    ./b2 -j 4 install
+        ./bootstrap.sh --with-libraries=signals,regex,filesystem,system,mpi,serialization,thread,program_options,exception --prefix=${HOME}/barn-shared/gcc
+        ./b2 -j 4
+        ./b2 -j 4 install
 
 ## Building ParMetis
 
@@ -73,37 +73,37 @@
 
 * Build paths
 
-		    mkdir /usr/local/xcode/SuperLU_4.3
-		    mkdir /usr/local/xcode/SuperLU_4.3/include
-		    mkdir /usr/local/xcode/SuperLU_4.3/lib
+        mkdir /usr/local/xcode/SuperLU_4.3
+        mkdir /usr/local/xcode/SuperLU_4.3/include
+        mkdir /usr/local/xcode/SuperLU_4.3/lib
 
 * Edit *make.inc* for your machine and environment
 
-		    PLAT = _linux
-		    SuperLUroot = ${HOME}/barn-shared/gcc/SuperLU_4.3
-		    SUPERLULIB      = $(SuperLUroot)/lib/libsuperlu_4.3.a
-		    TMGLIB          = libtmglib.a
-		    BLASDEF     = -DUSE_VENDOR_BLAS
-		    BLASLIB     = -L${HOME}/barn-shared/gcc/lib -lblas
-		    LIBS        = $(SUPERLULIB) $(BLASLIB)
-		    ARCH         = ar
-		    ARCHFLAGS    = cr
-		    RANLIB       = ranlib
-		    CC           = mpicc
-		    CFLAGS       = -DPRNTlevel=0 -O3
-		    NOOPTS       =
-		    FORTRAN      = mpif90
-		    FFLAGS       = -O3
-		    LOADER       = $(CC)
-		    LOADOPTS     =
-		    CDEFS        = -DNoChange
-		    MATLAB       =
+        PLAT = _linux
+        SuperLUroot = ${HOME}/barn-shared/gcc/SuperLU_4.3
+        SUPERLULIB      = $(SuperLUroot)/lib/libsuperlu_4.3.a
+        TMGLIB          = libtmglib.a
+        BLASDEF     = -DUSE_VENDOR_BLAS
+        BLASLIB     = -L${HOME}/barn-shared/gcc/lib -lblas
+        LIBS        = $(SUPERLULIB) $(BLASLIB)
+        ARCH         = ar
+        ARCHFLAGS    = cr
+        RANLIB       = ranlib
+        CC           = mpicc
+        CFLAGS       = -DPRNTlevel=0 -O3
+        NOOPTS       =
+        FORTRAN      = mpif90
+        FFLAGS       = -O3
+        LOADER       = $(CC)
+        LOADOPTS     =
+        CDEFS        = -DNoChange
+        MATLAB       =
 
 * Build SuperLU
 
-		    make -j 4
-		    cd SRC
-		    cp *.h ${HOME}/barn-shared/gcc/include
+        make -j 4
+        cd SRC
+        cp *.h ${HOME}/barn-shared/gcc/include
 
 ## Build Trilinos
 
