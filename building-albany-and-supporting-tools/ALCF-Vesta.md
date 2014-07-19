@@ -1,6 +1,6 @@
 ## Set up your build environment
 
-Please place the following lines in your *~/.soft* file:
+Please place the following lines in your `~/.soft` file:
 
 		@default
 		+hpctoolkit
@@ -9,12 +9,17 @@ Please place the following lines in your *~/.soft* file:
 
 ## Install the required Third Party Libraries (TPLs) for Trilinos
 
-## Building ZLib
+These install directions assume that a base install directory of `/home/ghansen/FASTMath/src/` is used
+
+### Building ZLib
 
 * Version 1.2.8
 
-        CC=gcc CXX=g++ CFLAGS=-O3 CXXFLAGS=-O3 ./configure --prefix=${HOME}/barn-shared/gcc
-        make
+		cd /home/ghansen/FASTMath/src/
+		wget http://zlib.net/zlib-1.2.8.tar.gz
+		tar -xvf zlib-1.2.8.tar.gz
+		cd zlib-1.2.8
+        CC=mpicc CXX=mpicxx CFLAGS=-O3 CXXFLAGS=-O3 ./configure --64 --static --prefix=/home/ghansen/FASTMath
         make install
 
 ## Building Lapack
@@ -40,18 +45,37 @@ Please place the following lines in your *~/.soft* file:
 
 ## Building HDF5
 
-* Version 1.8.9
+* Version 1.8.13
 
-        ./configure CC=mpicc FC=mpif90 CXX=mpicxx CXXFLAGS="-fPIC -O3" CFLAGS="-fPIC -O3" FCFLAGS="-fPIC -O3" --enable-parallel --with-zlib=${HOME}/barn-shared/gcc --prefix=${HOME}/barn-shared/gcc/parallel
-        make -j 4
+		cd /home/ghansen/FASTMath/src/
+		wget http://www.hdfgroup.org/ftp/HDF5/current/src/hdf5-1.8.13.tar.gz
+		tar -xvf hdf5-1.8.13.tar.gz
+		cd hdf5-1.8.13
+        ./configure CC=mpicc FC=mpif90 CXX=mpicxx CXXFLAGS="-fPIC -O3" CFLAGS="-fPIC -O3" FCFLAGS="-fPIC -O3" --enable-parallel --enable-shared=no --with-zlib=/home/ghansen/FASTMath --prefix=/home/ghansen/FASTMath
+        make -j 8
         make install
 
 ## Building Netcdf
 
-* Version 4.2.1.1
+* Version of the day from the git repo
 
-        ./configure --prefix=${HOME}/barn-share/gcc/parallel CC=mpicc FC=mpif90 CXX=mpicxx CFLAGS="-I${HOME}/barn-shared/gcc/include -I${HOME}/barn-shared/gcc/parallel/include -O3" LDFLAGS="-L${HOME}/barn-shared/gcc/lib -L${HOME}/barn-shared/gcc/parallel/lib" --disable-fsync --disable-cdmremote --disable-dap --disable-shared --disable-doxygen
-        make -j 4 
+		cd /home/ghansen/FASTMath/src/
+		git clone https://github.com/Unidata/netcdf-c.git
+		cd netcdf-c
+		autoreconf -i -f
+
+Edit the file `include/netcdf.h`. Make the following edits near line 228:
+
+		#define NC_MAX_DIMS    65536    /* max dimensions per file */
+		#define NC_MAX_ATTRS    8192    
+		#define NC_MAX_VARS   524288    /* max variables per file */
+		#define NC_MAX_NAME   256 
+		#define NC_MAX_VAR_DIMS      8     /* max per variable dimensions */
+
+Now, configure and build:
+
+        ./configure --prefix=/home/ghansen/FASTMath CC=mpicc FC=mpif90 CXX=mpicxx CFLAGS="-I/home/ghansen/FASTMath/include -O3" LDFLAGS="-L/home/ghansen/FASTMath/lib -O3" --disable-fsync --disable-cdmremote --disable-dap --disable-shared --disable-doxygen --enable-netcdf-4 --enable-dynamic-loading
+        make -j 8 
         make install
 
 ## Building boost
@@ -78,20 +102,23 @@ Please place the following lines in your *~/.soft* file:
 
 * Version 4.3
 
-* Build paths
+		cd /home/ghansen/FASTMath/src
+		wget http://crd-legacy.lbl.gov/~xiaoye/SuperLU/superlu_4.3.tar.gz
+		tar -xvf superlu_4.3.tar.gz
+		cd superlu_4.3
 
-        mkdir /usr/local/xcode/SuperLU_4.3
-        mkdir /usr/local/xcode/SuperLU_4.3/include
-        mkdir /usr/local/xcode/SuperLU_4.3/lib
+        mkdir /home/ghansen/FASTMath/SuperLU_4.3
+        mkdir /home/ghansen/FASTMath/SuperLU_4.3/include
+        mkdir /home/ghansen/FASTMath/SuperLU_4.3/lib
 
-* Edit *make.inc* for your machine and environment
+* Edit `make.inc` for your machine and environment
 
         PLAT = _linux
-        SuperLUroot = ${HOME}/barn-shared/gcc/SuperLU_4.3
+        SuperLUroot = /home/ghansen/FASTMath/SuperLU_4.3
         SUPERLULIB      = $(SuperLUroot)/lib/libsuperlu_4.3.a
         TMGLIB          = libtmglib.a
         BLASDEF     = -DUSE_VENDOR_BLAS
-        BLASLIB     = -L${HOME}/barn-shared/gcc/lib -lblas
+        BLASLIB     = -L/soft/libraries/alcf/current/gcc/BLAS64/lib -lblas
         LIBS        = $(SUPERLULIB) $(BLASLIB)
         ARCH         = ar
         ARCHFLAGS    = cr
@@ -110,164 +137,115 @@ Please place the following lines in your *~/.soft* file:
 
         make -j 4
         cd SRC
-        cp *.h ${HOME}/barn-shared/gcc/include
+        cp *.h /home/ghansen/FASTMath/SuperLU_4.3/include
 
 ## Build Trilinos
 
-# Configure the Trilinos build
+### Download Trilinos
+
+		cd /home/ghansen/FASTMath/src
+		git clone https://software.sandia.gov/trilinos/repositories/publicTrilinos
+
+### Download SCOREC
+
+		cd /home/ghansen/FASTMath/src/publicTrilinos
+		git clone https://github.com/SCOREC/core.git SCOREC
+
+### Configure the Trilinos build
 
 		mkdir build
 		cd build
 		./do-configure
 
-# Example *do-configure* script executed above
+### Example `do-configure` script executed above
 
 		#!/bin/sh
 		#
 		export TRILINOS_HOME=/home/ghansen/FASTMath/src/publicTrilinos
 		BUILD_DIR=`pwd`
 		INSTALL_DIR=/home/ghansen/FASTMath/Trilinos/MPI_REL
-		BOOST_DIR=/home/ghansen/FASTMath
-		MPI_BASE_DIR=/bgsys/drivers/ppcfloor/comm/gcc
+		BOOST_DIR=/soft/libraries/boost/current/cnk-gcc/current
+		MPI_BASE_DIR=/soft/compilers/wrappers/gcc
 		NETCDF=/home/ghansen/FASTMath
 		HDFDIR=/home/ghansen/FASTMath
-		PARMETISDIR=/home/ghansen/FASTMath
-		BLAS=/gpfs/vesta-fs0/projects/FASTMath/install/blas/19Apr11/linux-rhel_6-ppc64-gcc-4.4.6
-		LAPACK=/gpfs/vesta-fs0/projects/FASTMath/install/lapack/3.4.2/linux-rhel_6-ppc64-gcc-4.4.6
+		PARMETISDIR=/soft/libraries/alcf/current/gcc/PARMETIS
+		METISDIR=/soft/libraries/alcf/current/gcc/METIS
+		BLAS=/soft/libraries/alcf/current/gcc/BLAS64
+		LAPACK=/soft/libraries/alcf/current/gcc/LAPACK64
 		
 		export BOOST_ROOT=$BOOST_DIR
 		EXTRA_ARGS=$@
 		
 		cmake \
-		        -D Trilinos_EXTRA_REPOSITORIES:STRING=SCOREC \
-		        -D Trilinos_CONFIGURE_OPTIONS_FILE:FILEPATH=$TRILINOS_HOME/sampleScripts/AlbanySettings.cmake \
-		        -D CMAKE_BUILD_TYPE:STRING=NONE \
-		        -D TPL_FIND_SHARED_LIBS:BOOL=OFF \
+		-D Trilinos_EXTRA_REPOSITORIES:STRING=SCOREC \
+		-D Trilinos_CONFIGURE_OPTIONS_FILE:FILEPATH=$TRILINOS_HOME/sampleScripts/AlbanySettings.cmake \
+		-D CMAKE_BUILD_TYPE:STRING=NONE \
+		-D TPL_FIND_SHARED_LIBS:BOOL=OFF \
 		\
-		        -D CMAKE_CXX_COMPILER:FILEPATH=/bgsys/drivers/ppcfloor/comm/gcc/bin/mpicxx \
-		        -D CMAKE_C_COMPILER:FILEPATH=/bgsys/drivers/ppcfloor/comm/gcc/bin/mpicc \
-		        -D CMAKE_Fortran_COMPILER:FILEPATH=/bgsys/drivers/ppcfloor/comm/gcc/bin/mpif77 \
-		        -D CMAKE_C_FLAGS:STRING="-O3 -ffast-math -funroll-loops -DCODE_MP -DDISABLE_MPIIO -DNO_FILE_LOCK -DTEMPLATE_FRIENDS_NOT_SUPPORTED -DMPICH_SKIP_MPICXX -DNDEBUG -DHAVE_CONFIG_H" \
-		        -D CMAKE_CXX_FLAGS:STRING="-O3 -ffast-math -funroll-loops -DCODE_MP -DDISABLE_MPIIO -DNO_FILE_LOCK -DTEMPLATE_FRIENDS_NOT_SUPPORTED -DMPICH_SKIP_MPICXX -DNDEBUG -DHAVE_CONFIG_H" \
-		        -D CMAKE_Fortran_FLAGS:STRING="-O3 -ffast-math -funroll-loops" \
+		-D CMAKE_C_FLAGS:STRING="-O3 -ffast-math -funroll-loops -DCODE_MP -DDISABLE_MPIIO -DNO_FILE_LOCK -DTEMPLATE_FRIENDS_NOT_SUPPORTED -DMPICH_SKIP_MPICXX -DNDEBUG -DHAVE_CONFIG_H -I${METISDIR}/include" \
+		-D CMAKE_CXX_FLAGS:STRING="-O3 -ffast-math -funroll-loops -DCODE_MP -DDISABLE_MPIIO -DNO_FILE_LOCK -DTEMPLATE_FRIENDS_NOT_SUPPORTED -DMPICH_SKIP_MPICXX -DNDEBUG -DHAVE_CONFIG_H -I${METISDIR}/include" \
+		-D CMAKE_Fortran_FLAGS:STRING="-O3 -ffast-math -funroll-loops" \
 		\
-		        -D TPL_ENABLE_MPI:BOOL=ON \
-		        -D MPI_BASE_DIR:PATH=$MPI_BASE_DIR \
+		-D TPL_ENABLE_MPI:BOOL=ON \
+		-D MPI_BASE_DIR:PATH=$MPI_BASE_DIR \
+		-D Trilinos_EXTRA_LINK_FLAGS:STRING="-ldl" \
 		\
-		        -D CMAKE_VERBOSE_MAKEFILE:BOOL=OFF \
-		        -D Trilinos_VERBOSE_CONFIGURE:BOOL=OFF \
+		-D CMAKE_VERBOSE_MAKEFILE:BOOL=OFF \
+		-D Trilinos_VERBOSE_CONFIGURE:BOOL=OFF \
 		\
-		        -D Boost_INCLUDE_DIRS:PATH=$BOOST_DIR/include \
-		        -D Boost_LIBRARY_DIRS:PATH=$BOOST_DIR/lib \
-		        -D BoostAlbLib_INCLUDE_DIRS:PATH=$BOOST_DIR/include \
-		        -D BoostAlbLib_LIBRARY_DIRS:PATH=$BOOST_DIR/lib \
+		-D TPL_ENABLE_Matio:BOOL=OFF \
+		-D SEACAS_ENABLE_SEACASSVDI:BOOL=OFF \
+		-D Trilinos_ENABLE_SEACASFastq:BOOL=OFF \
+		-D Trilinos_ENABLE_SEACASBlot:BOOL=OFF \
+		-D Trilinos_ENABLE_SEACASPLT:BOOL=OFF \
+		-D TPL_ENABLE_X11:BOOL=OFF \
 		\
-		        -D Netcdf_INCLUDE_DIRS:PATH="${NETCDF}/include" \
-		        -D Netcdf_LIBRARY_DIRS:PATH="${NETCDF}/lib" \
-		        -D TPL_Netcdf_LIBRARIES:STRING="/home/ghansen/FASTMath/lib/libnetcdf.a;/home/ghansen/FASTMath/lib/libhdf5_hl.a;/home/ghansen/FASTMath/lib/libhdf5.a;/home/ghansen/FASTMath/lib/libz.a" \
-		        -D HDF5_INCLUDE_DIRS:PATH="${HDFDIR}/include" \
-		        -D HDF5_LIBRARY_DIRS:PATH="${HDFDIR}/lib" \
+		-D Boost_INCLUDE_DIRS:PATH=$BOOST_DIR/include \
+		-D Boost_LIBRARY_DIRS:PATH=$BOOST_DIR/lib \
+		-D BoostAlbLib_INCLUDE_DIRS:PATH=$BOOST_DIR/include \
+		-D BoostAlbLib_LIBRARY_DIRS:PATH=$BOOST_DIR/lib \
 		\
-		        -D ParMETIS_INCLUDE_DIRS:PATH="${PARMETISDIR}/include" \
-		        -D ParMETIS_LIBRARY_DIRS:PATH="${PARMETISDIR}/lib" \
+		-D Netcdf_INCLUDE_DIRS:PATH="${NETCDF}/include" \
+		-D Netcdf_LIBRARY_DIRS:PATH="${NETCDF}/lib" \
+		-D TPL_Netcdf_LIBRARIES:STRING="/home/ghansen/FASTMath/lib/libnetcdf.a;/home/ghansen/FASTMath/lib/libhdf5_hl.a;/home/ghansen/FASTMath/lib/libhdf5.a;/home/ghansen/FASTMath/lib/libz.a;/usr/lib64/libdl.a" \
+		-D HDF5_INCLUDE_DIRS:PATH="${HDFDIR}/include" \
+		-D HDF5_LIBRARY_DIRS:PATH="${HDFDIR}/lib" \
 		\
+		-D TPL_ENABLE_Zlib:STRING=ON \
+		-D Zlib_INCLUDE_DIRS:PATH="${HDFDIR}/include" \
+		-D Zlib_LIBRARY_DIRS:PATH="${HDFDIR}/lib" \
 		\
-		        -D TPL_ENABLE_BLAS:STRING=ON \
-		        -D TPL_BLAS_LIBRARIES:FILEPATH="$BLAS/lib/blas.a" \
-		        -D TPL_ENABLE_LAPACK:STRING=ON \
-		        -D LAPACK_LIBRARY_DIRS:FILEPATH="$LAPACK/lib" \
+		-D ParMETIS_INCLUDE_DIRS:PATH="${PARMETISDIR}/include" \
+		-D ParMETIS_LIBRARY_DIRS:PATH="${PARMETISDIR}/lib" \
 		\
-		        -D Trilinos_ENABLE_SCOREC:BOOL=ON \
-		        -D Trilinos_ENABLE_SCORECmeshadapt:BOOL=ON \
-		\
-		        -D CMAKE_INSTALL_PREFIX:PATH=${INSTALL_DIR} \
-		\
-		$EXTRA_ARGS \
-		${TRILINOS_HOME}
-
-
-
-
-        #!/bin/sh
-        export PREFIX_DIR=/gpfs/u/home/PGES/PGESgnzw/barn-shared
-        export TRILINOS_HOME=/gpfs/u/home/PGES/PGESgnzw/scratch/trilinos/src
-        cmake28 \
-        -D CMAKE_BUILD_TYPE:STRING=NONE \
-        -D CMAKE_CXX_FLAGS:STRING="-O3 -w" \
-        -D CMAKE_C_FLAGS:STRING="-O3 -w" \
-        -D CMAKE_Fortran_FLAGS:STRING="-O3 -w" \
-        -D CMAKE_VERBOSE_MAKEFILE:BOOL=OFF \
-        -D CMAKE_INSTALL_PREFIX:PATH="${HOME}/barn-shared/Trilinos" \
-        \
-        -D Trilinos_CONFIGURE_OPTIONS_FILE:FILEPATH="${TRILINOS_HOME}/sampleScripts/AlbanySettings.cmake" \
-        -D Trilinos_VERBOSE_CONFIGURE:BOOL=OFF \
-        -D Trilinos_ENABLE_EXPLICIT_INSTANTIATION:BOOL=ON \
-        -D Trilinos_ASSERT_MISSING_PACKAGES:BOOL=OFF \
-        \
-        -D TPL_ENABLE_MPI:BOOL=ON \
-        -D MPI_BASE_DIR:PATH="/bgsys/drivers/ppcfloor/comm/gcc" \
-        \
-        -D CMAKE_CXX_COMPILER:FILEPATH="/bgsys/drivers/ppcfloor/comm/gcc/bin/mpicxx" \
-        -D CMAKE_C_COMPILER:FILEPATH="/bgsys/drivers/ppcfloor/comm/gcc/bin/mpicc" \
-        -D CMAKE_Fortran_COMPILER:FILEPATH="/bgsys/drivers/ppcfloor/comm/gcc/bin/mpif77" \
-        \
-        -D TPL_ENABLE_Matio:BOOL=OFF \
-        -D SEACAS_ENABLE_SEACASSVDI:BOOL=OFF \
-        -D Trilinos_ENABLE_SEACASFastq:BOOL=OFF \
-        -D Trilinos_ENABLE_SEACASBlot:BOOL=OFF \
-        -D Trilinos_ENABLE_SEACASPLT:BOOL=OFF \
-        -D TPL_ENABLE_X11:BOOL=OFF \
-        -D TPL_ENABLE_Matio:BOOL=OFF \
-        -D TPL_FIND_SHARED_LIBS:BOOL=OFF \
-        \
-        -D Boost_INCLUDE_DIRS:PATH="${PREFIX_DIR}/include" \
-        -D BoostAlbLib_INCLUDE_DIRS:PATH="${PREFIX_DIR}/include" \
-        -D Boost_LIBRARY_DIRS:PATH="${PREFIX_DIR}/lib" \
-        -D BoostAlbLib_LIBRARY_DIRS:PATH="${PREFIX_DIR}/lib" \
-        \
-        -D TPL_ENABLE_Netcdf:STRING=ON \
-        -D Netcdf_INCLUDE_DIRS:PATH="${PREFIX_DIR}/parallel/include" \
-        -D Netcdf_LIBRARY_DIRS:PATH="${PREFIX_DIR}/parallel/lib" \
-        -D TPL_Netcdf_LIBRARIES:STRING="${HOME}/barn-shared/parallel/lib/libnetcdf.a;${HOME}/barn-shared/parallel/lib/libhdf5_hl.a;${HOME}/barn-shared/parallel/lib/libhdf5.a" \
-        \
-        -D TPL_ENABLE_HDF5:STRING=ON \
-        -D HDF5_INCLUDE_DIRS:PATH="${PREFIX_DIR}/parallel/include" \
-        -D HDF5_LIBRARY_DIRS:PATH="${PREFIX_DIR}/parallel/lib" \
-        \
-        -D TPL_ENABLE_Zlib:STRING=ON \
-        -D Zlib_INCLUDE_DIRS:PATH="${PREFIX_DIR}/include" \
-        -D Zlib_LIBRARY_DIRS:PATH="${PREFIX_DIR}/lib" \
-        \
-        -D TPL_ENABLE_BLAS:STRING=ON \
-        -D BLAS_LIBRARY_DIRS:FILEPATH="${PREFIX_DIR}/lib" \
-        -D TPL_ENABLE_LAPACK:STRING=ON \
-        -D LAPACK_LIBRARY_DIRS:FILEPATH="${PREFIX_DIR}/lib" \
-        \
-        -D TPL_ENABLE_ParMETIS:STRING=ON \
-        -D ParMETIS_INCLUDE_DIRS:PATH="${PARMETIS_INSTALL_DIR}/include" \
-        -D ParMETIS_LIBRARY_DIRS:PATH="${PARMETIS_INSTALL_DIR}/lib" \
-        -D Trilinos_EXTRA_REPOSITORIES:STRING=SCOREC \
-        \
-        -D Zoltan_ENABLE_ULONG_IDS:BOOL=ON \
-        \
-        -D Trilinos_ENABLE_SCOREC:BOOL=ON \
-        -D SCOREC_DISABLE_STRONG_WARNINGS:BOOL=ON \
-        \ 
         -D TPL_ENABLE_SuperLU:STRING=ON \
-        -D SuperLU_INCLUDE_DIRS:PATH="${PREFIX_DIR}/include" \
-        -D SuperLU_LIBRARY_DIRS:PATH="${PREFIX_DIR}/lib" \
-        \
+        -D SuperLU_INCLUDE_DIRS:PATH="/home/ghansen/FASTMath/SuperLU_4.3/include" \
+        -D SuperLU_LIBRARY_DIRS:PATH="/home/ghansen/FASTMath/SuperLU_4.3/lib" \
+		\
+		-D TPL_ENABLE_BLAS:STRING=ON \
+		-D TPL_BLAS_LIBRARIES:FILEPATH="$BLAS/lib/blas.a" \
+		-D TPL_ENABLE_LAPACK:STRING=ON \
+		-D LAPACK_LIBRARY_DIRS:FILEPATH="$LAPACK/lib" \
+		\
+		-D Zoltan_ENABLE_ULONG_IDS:BOOL=ON \
+		\
+		-D Trilinos_ENABLE_SCOREC:BOOL=ON \
+		-D SCOREC_DISABLE_STRONG_WARNINGS:BOOL=ON \
+		\
         -D Trilinos_ENABLE_ThyraTpetraAdapters:BOOL=ON \
         -D Trilinos_ENABLE_Ifpack2:BOOL=ON \
         -D Trilinos_ENABLE_Amesos2:BOOL=ON \
         -D Trilinos_ENABLE_MueLu:BOOL=ON \
         -D Teuchos_ENABLE_COMPLEX:BOOL=OFF \
-        \
-        ${TRILINOS_HOME}
+		\
+		-D CMAKE_INSTALL_PREFIX:PATH=${INSTALL_DIR} \
+		\
+		$EXTRA_ARGS \
+		${TRILINOS_HOME}
 
 * Build Trilinos
 
-        make -j 4
+        make -j 8
         make install
 
 ## Build Albany
