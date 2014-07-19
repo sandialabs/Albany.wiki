@@ -150,6 +150,9 @@ release, so we are using the votd for now.
         make -j 4
         cd SRC
         cp *.h /home/ghansen/FASTMath/SuperLU_4.3/include
+        ar d home/ghansen/FASTMath/SuperLU_4.3/lib/libsuperlu_4.3.a dlamch.o
+
+* The last command deletes the `dlamch` object, which already exists in the LAPACK library on Vesta
 
 ## Build Trilinos
 
@@ -235,7 +238,7 @@ release, so we are using the votd for now.
         -D SuperLU_LIBRARY_DIRS:PATH="/home/ghansen/FASTMath/SuperLU_4.3/lib" \
 		\
 		-D TPL_ENABLE_BLAS:STRING=ON \
-		-D TPL_BLAS_LIBRARIES:FILEPATH="$BLAS/lib/blas.a" \
+		-D TPL_BLAS_LIBRARIES:FILEPATH="$BLAS/lib/libblas.a" \
 		-D TPL_ENABLE_LAPACK:STRING=ON \
 		-D LAPACK_LIBRARY_DIRS:FILEPATH="$LAPACK/lib" \
 		\
