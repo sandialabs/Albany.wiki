@@ -22,27 +22,6 @@ These install directions assume that a base install directory of `/home/ghansen/
         CC=mpicc CXX=mpicxx CFLAGS=-O3 CXXFLAGS=-O3 ./configure --64 --static --prefix=/home/ghansen/FASTMath
         make install
 
-## Building Lapack
-
-* Version 3.4.2
-
-        cd lapack-3.4.2
-        mkdir build
-        ./do-lapack
-        make
-        make install
-
-* do-lapack is the following shell script
-
-        #!/bin/sh
-        INSTALL_DIR=${HOME}/barn-shared/gcc
-        cmake28 \
-        -D CMAKE_BUILD_TYPE:STRING=RELEASE \
-        -D CMAKE_INSTALL_PREFIX:PATH=${INSTALL_DIR} \
-        -D CMAKE_Fortran_COMPILER:FILEPATH=/bgsys/drivers/ppcfloor/gnu-linux/bin/powerpc64-bgq-linux-gfortran \
-        -D CMAKE_Fortran_FLAGS:STRING="-fno-underscoring" \
-        ../
-
 ## Building HDF5
 
 * Version 1.8.13
@@ -57,14 +36,15 @@ These install directions assume that a base install directory of `/home/ghansen/
 
 ## Building Netcdf
 
-* Version of the day from the git repo
+* Version of the day from the git repo. Note that hdf5-1.8.13 made some changes that are not reflected in the latest
+release, so we are using the votd for now.
 
 		cd /home/ghansen/FASTMath/src/
 		git clone https://github.com/Unidata/netcdf-c.git
 		cd netcdf-c
 		autoreconf -i -f
 
-Edit the file `include/netcdf.h`. Make the following edits near line 228:
+* Edit the file `include/netcdf.h`. Make the following edits near line 228:
 
 		#define NC_MAX_DIMS    65536    /* max dimensions per file */
 		#define NC_MAX_ATTRS    8192    
@@ -72,7 +52,7 @@ Edit the file `include/netcdf.h`. Make the following edits near line 228:
 		#define NC_MAX_NAME   256 
 		#define NC_MAX_VAR_DIMS      8     /* max per variable dimensions */
 
-Now, configure and build:
+* Now, configure and build:
 
         ./configure --prefix=/home/ghansen/FASTMath CC=mpicc FC=mpif90 CXX=mpicxx CFLAGS="-I/home/ghansen/FASTMath/include -O3" LDFLAGS="-L/home/ghansen/FASTMath/lib -O3" --disable-fsync --disable-cdmremote --disable-dap --disable-shared --disable-doxygen --enable-netcdf-4 --enable-dynamic-loading
         make -j 8 
@@ -80,24 +60,56 @@ Now, configure and build:
 
 ## Building boost
 
-* Version 1.53.0
+* Version 1.55.0
+
+		cd /home/ghansen/FASTMath/src/
+		wget http://sourceforge.net/projects/boost/files/boost/1.55.0/boost_1_55_0.tar.gz/download
+		tar -xvf boost_1_55_0.tar.gz
+		cd boost_1_55_0
 
 * Build boost with the commands
 
         echo "using gcc : 4.4.6 : /bgsys/drivers/ppcfloor/gnu-linux/bin/powerpc64-bgq-linux-g++ ;" >> ./tools/build/v2/user-config.jam
         echo "using mpi : /bgsys/drivers/ppcfloor/comm/gcc/bin/mpicxx ;" >> ./tools/build/v2/user-config.jam
-        ./bootstrap.sh --with-libraries=signals,regex,filesystem,system,mpi,serialization,thread,program_options,exception --prefix=${HOME}/barn-shared/gcc
-        ./b2 -j 4
-        ./b2 -j 4 install
+        ./bootstrap.sh --with-libraries=signals,regex,filesystem,system,mpi,serialization,thread,program_options,exception --prefix=/home/ghansen/FASTMath
+        ./b2 -j 8
+        ./b2 -j 8 install
 
 ## Building ParMetis
 
 * Version 4.0.3
 
-* Load the parmetis module
+		cd /home/ghansen/FASTMath/src/
+		wget http://glaros.dtc.umn.edu/gkhome/fetch/sw/parmetis/parmetis-4.0.3.tar.gz
+		tar -xvf parmetis-4.0.3.tar.gz
+		cd parmetis-4.0.3
 
-        module load parmetis/gnu/4.0.2
-      
+* Edit `metis.h` to use an `IDXTYPEWIDTH` of 64
+
+		cd metis/include
+		vi metis.h
+		#define IDXTYPEWIDTH 64
+
+* Run CMake to build `parmetis`
+
+		cd /home/ghansen/FASTMath/src/parmetis-4.0.3
+		cd build
+		export metis=/home/ghansen/FASTMath/src/parmetis-4.0.3/metis
+
+		cmake \
+		-DCMAKE_INSTALL_PREFIX=/home/ghansen/FASTMath \
+		-DMETIS_PATH=$metis \
+		-DGKLIB_PATH=$metis/GKlib \
+		-DCMAKE_C_COMPILER=mpicc \
+		-DCMAKE_CXX_COMPILER=mpicxx \
+		..
+
+		make -j 8
+		make install
+
+		cp libmetis/libmetis.a /home/ghansen/FASTMath/lib
+		cp $metis/include/metis.h /home/ghansen/FASTMath/include
+
 ## SuperLU
 
 * Version 4.3
@@ -141,35 +153,34 @@ Now, configure and build:
 
 ## Build Trilinos
 
-### Download Trilinos
+* Download Trilinos
 
 		cd /home/ghansen/FASTMath/src
 		git clone https://software.sandia.gov/trilinos/repositories/publicTrilinos
 
-### Download SCOREC
+* Download SCOREC
 
 		cd /home/ghansen/FASTMath/src/publicTrilinos
 		git clone https://github.com/SCOREC/core.git SCOREC
 
-### Configure the Trilinos build
+* Configure the Trilinos build
 
 		mkdir build
 		cd build
 		./do-configure
 
-### Example `do-configure` script executed above
+* Example `do-configure` script executed above
 
 		#!/bin/sh
 		#
 		export TRILINOS_HOME=/home/ghansen/FASTMath/src/publicTrilinos
 		BUILD_DIR=`pwd`
 		INSTALL_DIR=/home/ghansen/FASTMath/Trilinos/MPI_REL
-		BOOST_DIR=/soft/libraries/boost/current/cnk-gcc/current
+		BOOST_DIR=/home/ghansen/FASTMath
 		MPI_BASE_DIR=/soft/compilers/wrappers/gcc
 		NETCDF=/home/ghansen/FASTMath
 		HDFDIR=/home/ghansen/FASTMath
-		PARMETISDIR=/soft/libraries/alcf/current/gcc/PARMETIS
-		METISDIR=/soft/libraries/alcf/current/gcc/METIS
+		PARMETISDIR=/home/ghansen/FASTMath
 		BLAS=/soft/libraries/alcf/current/gcc/BLAS64
 		LAPACK=/soft/libraries/alcf/current/gcc/LAPACK64
 		
@@ -182,8 +193,8 @@ Now, configure and build:
 		-D CMAKE_BUILD_TYPE:STRING=NONE \
 		-D TPL_FIND_SHARED_LIBS:BOOL=OFF \
 		\
-		-D CMAKE_C_FLAGS:STRING="-O3 -ffast-math -funroll-loops -DCODE_MP -DDISABLE_MPIIO -DNO_FILE_LOCK -DTEMPLATE_FRIENDS_NOT_SUPPORTED -DMPICH_SKIP_MPICXX -DNDEBUG -DHAVE_CONFIG_H -I${METISDIR}/include" \
-		-D CMAKE_CXX_FLAGS:STRING="-O3 -ffast-math -funroll-loops -DCODE_MP -DDISABLE_MPIIO -DNO_FILE_LOCK -DTEMPLATE_FRIENDS_NOT_SUPPORTED -DMPICH_SKIP_MPICXX -DNDEBUG -DHAVE_CONFIG_H -I${METISDIR}/include" \
+		-D CMAKE_C_FLAGS:STRING="-O3 -ffast-math -funroll-loops -DCODE_MP -DDISABLE_MPIIO -DNO_FILE_LOCK -DTEMPLATE_FRIENDS_NOT_SUPPORTED -DMPICH_SKIP_MPICXX -DNDEBUG -DHAVE_CONFIG_H" \
+		-D CMAKE_CXX_FLAGS:STRING="-O3 -ffast-math -funroll-loops -DCODE_MP -DDISABLE_MPIIO -DNO_FILE_LOCK -DTEMPLATE_FRIENDS_NOT_SUPPORTED -DMPICH_SKIP_MPICXX -DNDEBUG -DHAVE_CONFIG_H" \
 		-D CMAKE_Fortran_FLAGS:STRING="-O3 -ffast-math -funroll-loops" \
 		\
 		-D TPL_ENABLE_MPI:BOOL=ON \
@@ -207,7 +218,8 @@ Now, configure and build:
 		\
 		-D Netcdf_INCLUDE_DIRS:PATH="${NETCDF}/include" \
 		-D Netcdf_LIBRARY_DIRS:PATH="${NETCDF}/lib" \
-		-D TPL_Netcdf_LIBRARIES:STRING="/home/ghansen/FASTMath/lib/libnetcdf.a;/home/ghansen/FASTMath/lib/libhdf5_hl.a;/home/ghansen/FASTMath/lib/libhdf5.a;/home/ghansen/FASTMath/lib/libz.a;/usr/lib64/libdl.a" \
+		-D TPL_Netcdf_LIBRARIES:STRING="/home/ghansen/FASTMath/lib/libnetcdf.a;/home/ghansen/FASTMath/lib/libhdf5_hl.a;/home/ghansen/FASTMath/lib/libhdf5.a;/home/ghansen/FASTMath/lib/libz.a" \
+		-D TPL_ENABLE_HDF5:BOOL=ON \
 		-D HDF5_INCLUDE_DIRS:PATH="${HDFDIR}/include" \
 		-D HDF5_LIBRARY_DIRS:PATH="${HDFDIR}/lib" \
 		\
@@ -250,7 +262,20 @@ Now, configure and build:
 
 ## Build Albany
 
-* CMake configure script:
+* Clone the repo
+
+		cd /home/ghansen/FASTMath/src
+		git clone https://github.com/gahansen/Albany.git
+		cd Albany
+		git checkout -b tpetra
+
+* Configure the Albany build
+
+		mkdir build
+		cd build
+		./do-configure
+
+* CMake configure script `./do-configure`:
 
         #!/bin/sh
         #
@@ -261,10 +286,10 @@ Now, configure and build:
         export ALB_ENABLE_LAME=OFF
         export ALB_ENABLE_SG_MP=OFF
         export ALB_ENABLE_INSTALL=ON
-        export TRILINOS_INSTALL_DIR=${HOME}/barn-shared/Trilinos
-        export ALBANY_INSTALL_DIR=${HOME}/barn-shared/Albany
+        export TRILINOS_INSTALL_DIR=/home/ghansen/FASTMath/Trilinos/MPI_REL
+        export ALBANY_INSTALL_DIR=/home/ghansen/FASTMath/Albany
 
-        cmake28 \
+        cmake \
         -D ALBANY_TRILINOS_DIR:FILEPATH="$TRILINOS_INSTALL_DIR" \
         -D ENABLE_LCM:BOOL=${ALB_ENABLE_LCM} \
         -D ENABLE_LCM_SPECULATIVE:BOOL=${ALB_ENABLE_SPECULATIVE} \
@@ -274,14 +299,28 @@ Now, configure and build:
         -D ENABLE_INSTALL:BOOL=${ALB_ENABLE_INSTALL} \
         -D CMAKE_INSTALL_PREFIX:FILEPATH=${ALBANY_INSTALL_DIR} \
         -D ALBANY_MPI_OPTIONS:BOOL=ON \
-        -D ALBANY_MPI_EXEC:STRING="srun" \
-        -D ALBANY_MPI_EXEC_NUMPROCS_FLAG:STRING="-n" \
-        -D ALBANY_MPI_EXEC_MAX_NUMPROCS:STRING="4" \
-        -D ALBANY_MPI_LEADING_OPTIONS:STRING="--output=test_output.out;--time=10" \
+		-D ALBANY_MPI_EXEC:STRING="/home/ghansen/FASTMath/scripts/run_Albany" \
+		-D ALBANY_MPI_EXEC_NUMPROCS_FLAG:STRING="-n" \
+		-D ALBANY_MPI_EXEC_MAX_NUMPROCS:STRING="4" \
+		-D ALBANY_MPI_LEADING_OPTIONS:STRING="" \
         \
-        ../
+		/home/ghansen/FASTMath/src/Albany
 
 * Build Albany
     
-        make -j 4
+        make -j 8
         make install
+
+## Running the Albany regression test suite
+
+* Note that the above Albany configure script also sets up ctest to run the regression suite on BG/Q, employing the script `/home/ghansen/FASTMath/scripts/run_Albany` to dispatch each parallel test to the compute nodes while ctest itself runs on the frontend node. From the build directory on the frontend node, typing
+
+		qsub -A FASTMath -n 4 -t 60 --mode script /home/ghansen/FASTMath/scripts/reserve.sh
+		qstat
+
+* Get the blockid info from qstat, and now run ctest
+
+		export MPIEXEC_BLOCKID=VST-20220-31331-32
+		ctest
+
+* will run the regression suite in this manner. Note also that all the usual ctest options apply to this command.
