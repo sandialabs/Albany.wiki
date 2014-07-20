@@ -270,7 +270,7 @@ release, so we are using the votd for now.
 		cd /home/ghansen/FASTMath/src
 		git clone https://github.com/gahansen/Albany.git
 		cd Albany
-		git checkout -b tpetra
+		git checkout -b tpetra origin/tpetra
 
 * Configure the Albany build
 
