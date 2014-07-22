@@ -1,4 +1,4 @@
-## Obtain Third Party Libraries (TPLs) for Trilinos
+# Obtain Third Party Libraries (TPLs) for Trilinos
 
 * AMOS does not, in general, support file transfer from arbitrary websites.
 
@@ -17,16 +17,16 @@
 
         scp -r trilinosTPLs/* cci:~/scratch/
 
-## Set up your build environment
+# Set up your build environment
 
 * On AMOS q, type    
 
         module load gnu
         module load cmake/3.0.0
 
-## Install TPLs for Trilinos
+# Install TPLs for Trilinos
 
-# Building ZLib
+## Building ZLib
 
 * Version 1.2.8
 
@@ -37,7 +37,7 @@
         make
         make install
 
-# Building HDF5
+## Building HDF5
 
 * Version 1.8.13
 
@@ -48,7 +48,7 @@
         make -j 8
         make install
 
-# Building Netcdf
+## Building Netcdf
 
 * Version of the day - pulled from git repository
 
@@ -70,7 +70,7 @@
         make -j 8
         make install
 
-# Building boost
+## Building boost
 
 * Version 1.53.0
 
@@ -85,7 +85,7 @@
         ./b2 -j 8
         ./b2 -j 8 install
 
-# Building ParMetis
+## Building ParMetis
 
 * Version 4.0.3
        
@@ -114,7 +114,7 @@
         cp libmetis/libmetis.a ${HOME}/barn-shared/gcc/lib
         cp libparmetis/libparmetis.a ${HOME}/barn-shared/gcc/lib
 
-# SuperLU
+## Building SuperLU
 
 * Version 4.3
 
