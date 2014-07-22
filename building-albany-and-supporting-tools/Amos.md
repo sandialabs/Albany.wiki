@@ -1,78 +1,126 @@
-## Load GNU compilers
+## Obtain Third Party Libraries (TPLs) for Trilinos
 
-    module load gnu
+* AMOS does not, in general, support file transfer from arbitrary websites.
 
-## Building ZLib
+* On a different machine (not AMOS), download the TPLs
+
+        mkdir trilinosTPLs
+        cd trilinosTPLs
+        wget http://zlib.net/zlib-1.2.8.tar.gz
+        wget http://www.hdfgroup.org/ftp/HDF5/current/src/hdf5-1.8.13.tar.gz
+        git clone https://github.com/Unidata/netcdf-c.git
+        http://sourceforge.net/projects/boost/files/boost/1.55.0/boost_1_55_0.tar.gz
+        http://glaros.dtc.umn.edu/gkhome/fetch/sw/parmetis/parmetis-4.0.3.tar.gz
+        wget http://crd-legacy.lbl.gov/~xiaoye/SuperLU/superlu_4.3.tar.gz
+
+* scp the TPL tarballs to AMOS
+
+        scp -r trilinosTPLs/* cci:~/scratch/
+
+## Set up your build environment
+
+* On AMOS q, type    
+
+        module load gnu
+        module load cmake/3.0.0
+
+## Install TPLs for Trilinos
+
+# Building ZLib
 
 * Version 1.2.8
 
-        CC=gcc CXX=g++ CFLAGS=-O3 CXXFLAGS=-O3 ./configure --prefix=${HOME}/barn-shared/gcc
+        cd ${HOME}/scratch
+        tar -xzvf zlib-1.2.8.tar.gz
+        cd zlib-1.2.8
+        CC=mpicc CXX=mpicxx CFLAGS=-O3 CXXFLAGS=-O3 ./configure --64 --static --prefix=${HOME}/barn-shared/gcc
         make
         make install
 
-## Building Lapack
+# Building HDF5
 
-* Version 3.4.2
+* Version 1.8.13
 
-        cd lapack-3.4.2
-        mkdir build
-        ./do-lapack
-        make
+        cd ${HOME}/scratch
+        tar -xzvf hdf5-1.8.13.tar.gz
+        cd hdf5-1.8.13
+        ./configure CC=mpicc FC=mpif90 CXX=mpicxx CXXFLAGS="-fPIC -O3" CFLAGS="-fPIC -O3" FCFLAGS="-fPIC -O3" --enable-parallel --enable-shared=no --with-zlib=${HOME}/barn-shared/gcc --prefix=${HOME}/barn-shared/gcc
+        make -j 8
         make install
 
-* do-lapack is the following shell script
+# Building Netcdf
 
-        #!/bin/sh
-        INSTALL_DIR=${HOME}/barn-shared/gcc
-        cmake28 \
-        -D CMAKE_BUILD_TYPE:STRING=RELEASE \
-        -D CMAKE_INSTALL_PREFIX:PATH=${INSTALL_DIR} \
-        -D CMAKE_Fortran_COMPILER:FILEPATH=/bgsys/drivers/ppcfloor/gnu-linux/bin/powerpc64-bgq-linux-gfortran \
-        -D CMAKE_Fortran_FLAGS:STRING="-fno-underscoring" \
-        ../
+* Version of the day - pulled from git repository
 
-## Building HDF5
+        cd ${HOME}/scratch
+        cd netcdf-c
+        autoreconf -fi
 
-* Version 1.8.9
+* Edit the file `include/netcdf.h`. Make the following edits near line 228:
 
-        ./configure CC=mpicc FC=mpif90 CXX=mpicxx CXXFLAGS="-fPIC -O3" CFLAGS="-fPIC -O3" FCFLAGS="-fPIC -O3" --enable-parallel --with-zlib=${HOME}/barn-shared/gcc --prefix=${HOME}/barn-shared/gcc/parallel
-        make -j 4
+        #define NC_MAX_DIMS    65536    /* max dimensions per file */
+        #define NC_MAX_ATTRS    8192    
+        #define NC_MAX_VARS   524288    /* max variables per file */
+        #define NC_MAX_NAME   256 
+        #define NC_MAX_VAR_DIMS      8     /* max per variable dimensions */
+
+* Configure and build
+
+        ./configure --prefix=${HOME}/barn-shared/gcc CC=mpicc FC=mpif90 CXX=mpicxx CFLAGS="-I${HOME}/barn-shared/gcc/include -O3" LDFLAGS="-L${HOME}/barn-shared/gcc/lib -O3" --disable-fsync --disable-cdmremote --disable-dap --disable-shared --disable-doxygen --enable-netcdf-4 --enable-dynamic-loading
+        make -j 8
         make install
 
-## Building Netcdf
-
-* Version 4.2.1.1
-
-        ./configure --prefix=${HOME}/barn-share/gcc/parallel CC=mpicc FC=mpif90 CXX=mpicxx CFLAGS="-I${HOME}/barn-shared/gcc/include -I${HOME}/barn-shared/gcc/parallel/include -O3" LDFLAGS="-L${HOME}/barn-shared/gcc/lib -L${HOME}/barn-shared/gcc/parallel/lib" --disable-fsync --disable-cdmremote --disable-dap --disable-shared --disable-doxygen
-        make -j 4 
-        make install
-
-## Building boost
+# Building boost
 
 * Version 1.53.0
 
 * Build boost with the commands
 
+        cd ${HOME}/scratch
+        tar -xzvf boost_1_55_0.tar.gz
+        cd boost_1_55_0
         echo "using gcc : 4.4.6 : /bgsys/drivers/ppcfloor/gnu-linux/bin/powerpc64-bgq-linux-g++ ;" >> ./tools/build/v2/user-config.jam
         echo "using mpi : /bgsys/drivers/ppcfloor/comm/gcc/bin/mpicxx ;" >> ./tools/build/v2/user-config.jam
         ./bootstrap.sh --with-libraries=signals,regex,filesystem,system,mpi,serialization,thread,program_options,exception --prefix=${HOME}/barn-shared/gcc
-        ./b2 -j 4
-        ./b2 -j 4 install
+        ./b2 -j 8
+        ./b2 -j 8 install
 
-## Building ParMetis
+# Building ParMetis
 
 * Version 4.0.3
+       
+        cd ${HOME}/scratch
+        tar -xzvf parmetis-4.0.3.tar.gz 
+        cd parmetis-4.0.3/
 
-* Load the parmetis module
+* Edit 'metis.h' to use 'IDXTYPEWIDTH' of 64
 
-        module load parmetis/gnu/4.0.2
-      
-## SuperLU
+        vi metis/include/metis.h 
+        #define IDXTYPEWIDTH 64 
+
+* Build using CMake
+
+        cd build
+        export metis=${HOME}/scratch/parmetis-4.0.3/metis
+        cmake \
+        -DCMAKE_INSTALL_PREFIX=${HOME}/barn-shared/gcc \
+        -DMETIS_PATH=$metis \
+        -DGKLIB_PATH=$metis/GKlib \
+        -DCMAKE_C_COMPILER=mpicc \
+        -DCMAKE_CXX_COMPILER=mpicxx \
+        ..
+        make -j 8
+        make install
+        cp libmetis/libmetis.a ${HOME}/barn-shared/gcc/lib
+        cp libparmetis/libparmetis.a ${HOME}/barn-shared/gcc/lib
+
+# SuperLU
 
 * Version 4.3
 
-* Build paths
-
+        cd ${HOME}/scratch
+        tar -xzvf superlu_4.3.tar.gz
+        cd SuperLU_4.3/
         mkdir /usr/local/xcode/SuperLU_4.3
         mkdir /usr/local/xcode/SuperLU_4.3/include
         mkdir /usr/local/xcode/SuperLU_4.3/lib
@@ -80,24 +128,24 @@
 * Edit *make.inc* for your machine and environment
 
         PLAT = _linux
-        SuperLUroot = ${HOME}/barn-shared/gcc/SuperLU_4.3
+        SuperLUroot     = ${HOME}/barn-shared/gcc/SuperLU_4.3
         SUPERLULIB      = $(SuperLUroot)/lib/libsuperlu_4.3.a
         TMGLIB          = libtmglib.a
-        BLASDEF     = -DUSE_VENDOR_BLAS
-        BLASLIB     = -L${HOME}/barn-shared/gcc/lib -lblas
-        LIBS        = $(SUPERLULIB) $(BLASLIB)
-        ARCH         = ar
-        ARCHFLAGS    = cr
-        RANLIB       = ranlib
-        CC           = mpicc
-        CFLAGS       = -DPRNTlevel=0 -O3
-        NOOPTS       =
-        FORTRAN      = mpif90
-        FFLAGS       = -O3
-        LOADER       = $(CC)
-        LOADOPTS     =
-        CDEFS        = -DNoChange
-        MATLAB       =
+        BLASDEF         = -DUSE_VENDOR_BLAS
+        BLASLIB         = -L/bgsys/apps/CCNI/blas -lblas
+        LIBS            = $(SUPERLULIB) $(BLASLIB)
+        ARCH            = ar
+        ARCHFLAGS       = cr
+        RANLIB          = ranlib
+        CC              = mpicc
+        CFLAGS          = -DPRNTlevel=0 -O3
+        NOOPTS          =
+        FORTRAN         = mpif90
+        FFLAGS          = -O3
+        LOADER          = $(CC)
+        LOADOPTS        =
+        CDEFS           = -DNoChange
+        MATLAB          =
 
 * Build SuperLU
 
@@ -105,14 +153,14 @@
         cd SRC
         cp *.h ${HOME}/barn-shared/gcc/include
 
-## Build Trilinos
+# Build Trilinos 
 
 * do-configure script
 
         #!/bin/sh
-        export PREFIX_DIR=/gpfs/u/home/PGES/PGESgnzw/barn-shared
-        export TRILINOS_HOME=/gpfs/u/home/PGES/PGESgnzw/scratch/trilinos/src
-        cmake28 \
+        export PREFIX_DIR=/gpfs/u/home/PGES/PGESgnzw/barn-shared/gcc
+        export TRILINOS_HOME=/gpfs/u/home/PGES/PGESgnzw/scratch/publicTrilinos
+        cmake \
         -D CMAKE_BUILD_TYPE:STRING=NONE \
         -D CMAKE_CXX_FLAGS:STRING="-O3 -w" \
         -D CMAKE_C_FLAGS:STRING="-O3 -w" \
@@ -165,8 +213,8 @@
         -D LAPACK_LIBRARY_DIRS:FILEPATH="${PREFIX_DIR}/lib" \
         \
         -D TPL_ENABLE_ParMETIS:STRING=ON \
-        -D ParMETIS_INCLUDE_DIRS:PATH="${PARMETIS_INSTALL_DIR}/include" \
-        -D ParMETIS_LIBRARY_DIRS:PATH="${PARMETIS_INSTALL_DIR}/lib" \
+        -D ParMETIS_INCLUDE_DIRS:PATH="${PREFIX_DIR}/include" \
+        -D ParMETIS_LIBRARY_DIRS:PATH="${PREFIX_DIR}/lib" \
         -D Trilinos_EXTRA_REPOSITORIES:STRING=SCOREC \
         \
         -D Zoltan_ENABLE_ULONG_IDS:BOOL=ON \
@@ -175,8 +223,8 @@
         -D SCOREC_DISABLE_STRONG_WARNINGS:BOOL=ON \
         \ 
         -D TPL_ENABLE_SuperLU:STRING=ON \
-        -D SuperLU_INCLUDE_DIRS:PATH="${PREFIX_DIR}/include" \
-        -D SuperLU_LIBRARY_DIRS:PATH="${PREFIX_DIR}/lib" \
+        -D SuperLU_INCLUDE_DIRS:PATH="${PREFIX_DIR}/SuperLU_4.3/include" \
+        -D SuperLU_LIBRARY_DIRS:PATH="${PREFIX_DIR}/SuperLU_4.3/lib" \
         \
         -D Trilinos_ENABLE_ThyraTpetraAdapters:BOOL=ON \
         -D Trilinos_ENABLE_Ifpack2:BOOL=ON \
