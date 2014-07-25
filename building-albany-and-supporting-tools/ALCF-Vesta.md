@@ -5,7 +5,7 @@ Please place the following lines in your `~/.soft` file:
 		@default
 		+hpctoolkit
 		+cmake
-		+mipwrapper-gcc
+		+mpiwrapper-gcc
 
 ## Install the required Third Party Libraries (TPLs) for Trilinos
 
@@ -30,7 +30,8 @@ These install directions assume that a base install directory of `/home/ghansen/
 		wget http://www.hdfgroup.org/ftp/HDF5/current/src/hdf5-1.8.13.tar.gz
 		tar -xvf hdf5-1.8.13.tar.gz
 		cd hdf5-1.8.13
-        ./configure CC=mpicc FC=mpif90 CXX=mpicxx CXXFLAGS="-fPIC -O3" CFLAGS="-fPIC -O3" FCFLAGS="-fPIC -O3" --enable-parallel --enable-shared=no --with-zlib=/home/ghansen/FASTMath --prefix=/home/ghansen/FASTMath
+        ./configure CC=mpicc FC=mpif90 CXX=mpicxx CXXFLAGS="-fPIC -O3" CFLAGS="-fPIC -O3" FCFLAGS="-fPIC -O3" \
+		--enable-parallel --enable-shared=no --with-zlib=/home/ghansen/FASTMath --prefix=/home/ghansen/FASTMath
         make -j 8
         make install
 
@@ -42,7 +43,6 @@ release, so we are using the votd for now.
 		cd /home/ghansen/FASTMath/src/
 		git clone https://github.com/Unidata/netcdf-c.git
 		cd netcdf-c
-		autoreconf -i -f
 
 * Edit the file `include/netcdf.h`. Make the following edits near line 228:
 
@@ -52,9 +52,23 @@ release, so we are using the votd for now.
 		#define NC_MAX_NAME   256 
 		#define NC_MAX_VAR_DIMS      8     /* max per variable dimensions */
 
-* Now, configure and build:
+* Now, configure using CMake and build:
 
-        ./configure --prefix=/home/ghansen/FASTMath CC=mpicc FC=mpif90 CXX=mpicxx CFLAGS="-I/home/ghansen/FASTMath/include -O3" LDFLAGS="-L/home/ghansen/FASTMath/lib -O3" --disable-fsync --disable-cdmremote --disable-dap --disable-shared --disable-doxygen --enable-netcdf-4 --enable-dynamic-loading
+		mkdir build
+		cd build
+		cmake \
+		-DCMAKE_C_COMPILER=mpicc \
+		-DCMAKE_C_FLAGS="-I/home/ghansen/FASTMath/include -O3 -DWORDS_BIGENDIAN=1 " \
+		-DCMAKE_EXE_LINKER_FLAGS="-L/home/ghansen/FASTMath/lib -O3" \
+		-DCMAKE_INSTALL_PREFIX=/home/ghansen/FASTMath \
+		-DENABLE_DAP=OFF -DBUILD_SHARED_LIBS=OFF -DENABLE_FSYNC=OFF -DENABLE_CDMREMOTE=OFF \
+		-DENABLE_DOXYGEN=OFF -DENABLE_NETCDF_4=ON -DCMAKE_BUILD_TYPE=RELEASE -DENABLE_EXAMPLES=OFF \
+		-DENABLE_TESTS=OFF -DCMAKE_SKIP_INSTALL_RPATH=ON \
+		-DZLIB_INCLUDE_DIRS=/home/ghansen/FASTMath/include \
+		-DZLIB_LIBRARY=/home/ghansen/FASTMath/lib/libz.a \
+		-DBUILD_UTILITIES=OFF \
+		..
+
         make -j 8 
         make install
 
@@ -69,9 +83,12 @@ release, so we are using the votd for now.
 
 * Build boost with the commands
 
-        echo "using gcc : 4.4.6 : /bgsys/drivers/ppcfloor/gnu-linux/bin/powerpc64-bgq-linux-g++ ;" >> ./tools/build/v2/user-config.jam
+        echo "using gcc : 4.4.6 : /bgsys/drivers/ppcfloor/gnu-linux/bin/powerpc64-bgq-linux-g++ ;" \
+		>> ./tools/build/v2/user-config.jam
         echo "using mpi : /bgsys/drivers/ppcfloor/comm/gcc/bin/mpicxx ;" >> ./tools/build/v2/user-config.jam
-        ./bootstrap.sh --with-libraries=signals,regex,filesystem,system,mpi,serialization,thread,program_options,exception --prefix=/home/ghansen/FASTMath
+        ./bootstrap.sh \
+		--with-libraries=signals,regex,filesystem,system,mpi,serialization,thread,program_options,exception \
+		--prefix=/home/ghansen/FASTMath
         ./b2 -j 8
         ./b2 -j 8 install
 
@@ -180,12 +197,12 @@ release, so we are using the votd for now.
 		BUILD_DIR=`pwd`
 		INSTALL_DIR=/home/ghansen/FASTMath/Trilinos/MPI_REL
 		BOOST_DIR=/home/ghansen/FASTMath
-		MPI_BASE_DIR=/soft/compilers/wrappers/gcc
+		MPI_BASE_DIR=/bgsys/drivers/V1R2M1/ppc64/comm
 		NETCDF=/home/ghansen/FASTMath
 		HDFDIR=/home/ghansen/FASTMath
 		PARMETISDIR=/home/ghansen/FASTMath
-		BLAS=/soft/libraries/alcf/current/gcc/BLAS64
-		LAPACK=/soft/libraries/alcf/current/gcc/LAPACK64
+		BLAS=/gpfs/vesta-fs0/projects/FASTMath/ATPESC-2014/install/blas/19Apr11/linux-rhel_6-ppc64-gcc-4.4.6
+		LAPACK=/gpfs/vesta-fs0/projects/FASTMath/ATPESC-2014/install/lapack/3.5.0/linux-rhel_6-ppc64-gcc-4.4.6
 		
 		export BOOST_ROOT=$BOOST_DIR
 		EXTRA_ARGS=$@
@@ -238,7 +255,7 @@ release, so we are using the votd for now.
         -D SuperLU_LIBRARY_DIRS:PATH="/home/ghansen/FASTMath/SuperLU_4.3/lib" \
 		\
 		-D TPL_ENABLE_BLAS:STRING=ON \
-		-D TPL_BLAS_LIBRARIES:FILEPATH="$BLAS/lib/libblas.a" \
+		-D TPL_BLAS_LIBRARIES:FILEPATH="$BLAS/lib/blas.a" \
 		-D TPL_ENABLE_LAPACK:STRING=ON \
 		-D LAPACK_LIBRARY_DIRS:FILEPATH="$LAPACK/lib" \
 		\
