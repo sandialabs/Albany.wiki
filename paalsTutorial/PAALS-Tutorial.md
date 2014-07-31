@@ -2,6 +2,23 @@
 Markdown reference 
 http://nestacms.com/docs/creating-content/markdown-cheat-sheet
 Also see the ? icon above 
+
+I can't figure out how to float an image to the right with a caption...
+### markdown - does not float
+<table align="right">
+<caption align="bottom">190k element mesh of upright model.</caption>
+<tr><td><img width=300 align="right" src="https://github.com/gahansen/Albany/wiki/images/uprightMesh190k.png"></td></tr>
+</table>
+
+### markdown - floats but no caption
+<img width=300 align="right" src="https://github.com/gahansen/Albany/wiki/images/uprightMesh190k.png">
+
+### markdown - does not float
+[[/images/uprightMesh190k.png|align=right|float|frame|alt=<br>foo|width=200px]]
+
+### mediawiki - does not float or resize
+[[/images/uprightMesh190k.png|thumb|right|200 px]]
+
 -->
 ## Exercise 1 - Parallel Mesh Generation 
 
