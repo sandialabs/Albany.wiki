@@ -5,6 +5,11 @@ Also see the ? icon above
 -->
 ## Exercise 1 - Parallel Mesh Generation 
 
+<table align="right">
+<caption align="bottom">190k element mesh of upright model.</caption>
+<tr><td><img width=300 align="right" src="https://github.com/gahansen/Albany/wiki/images/uprightMesh190k.png"></td></tr>
+</table>
+
 * Demonstrates
   * Simmetrix Parallel Mesh Generation
   * Software
