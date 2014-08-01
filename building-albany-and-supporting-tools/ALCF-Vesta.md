@@ -58,7 +58,7 @@ release, so we are using the votd for now.
 		cd build
 		cmake \
 		-DCMAKE_C_COMPILER=mpicc \
-		-DCMAKE_C_FLAGS="-I/home/ghansen/FASTMath/include -O3 -DWORDS_BIGENDIAN=1 " \
+		-DCMAKE_C_FLAGS="-I/home/ghansen/FASTMath/include -O3" \
 		-DCMAKE_EXE_LINKER_FLAGS="-L/home/ghansen/FASTMath/lib -O3" \
 		-DCMAKE_INSTALL_PREFIX=/home/ghansen/FASTMath \
 		-DENABLE_DAP=OFF -DBUILD_SHARED_LIBS=OFF -DENABLE_FSYNC=OFF -DENABLE_CDMREMOTE=OFF \
@@ -83,9 +83,9 @@ release, so we are using the votd for now.
 
 * Build boost with the commands
 
-        echo "using gcc : 4.4.6 : /bgsys/drivers/ppcfloor/gnu-linux/bin/powerpc64-bgq-linux-g++ ;" \
+        echo "using gcc : 4.4.7 : /bgsys/drivers/ppcfloor/gnu-linux/bin/powerpc64-bgq-linux-g++ ;" \
 		>> ./tools/build/v2/user-config.jam
-        echo "using mpi : /bgsys/drivers/ppcfloor/comm/gcc/bin/mpicxx ;" >> ./tools/build/v2/user-config.jam
+        echo "using mpi : /bgsys/drivers/ppcfloor/comm/bin/gcc/mpicxx ;" >> ./tools/build/v2/user-config.jam
         ./bootstrap.sh \
 		--with-libraries=signals,regex,filesystem,system,mpi,serialization,thread,program_options,exception \
 		--prefix=/home/ghansen/FASTMath
@@ -147,7 +147,7 @@ release, so we are using the votd for now.
         SUPERLULIB      = $(SuperLUroot)/lib/libsuperlu_4.3.a
         TMGLIB          = libtmglib.a
         BLASDEF     = -DUSE_VENDOR_BLAS
-        BLASLIB     = -L/soft/libraries/alcf/current/gcc/BLAS64/lib -lblas
+        BLASLIB     = /gpfs/vesta-fs0/projects/FASTMath/ATPESC-2014/install/blas/19Apr11/linux-rhel_6-ppc64-gcc-4.4.6/lib/blas.a
         LIBS        = $(SUPERLULIB) $(BLASLIB)
         ARCH         = ar
         ARCHFLAGS    = cr
@@ -167,9 +167,9 @@ release, so we are using the votd for now.
         make -j 4
         cd SRC
         cp *.h /home/ghansen/FASTMath/SuperLU_4.3/include
-        ar d home/ghansen/FASTMath/SuperLU_4.3/lib/libsuperlu_4.3.a dlamch.o
+        ar d home/ghansen/FASTMath/SuperLU_4.3/lib/libsuperlu_4.3.a dlamch.o slamch.o
 
-* The last command deletes the `dlamch` object, which already exists in the LAPACK library on Vesta
+* The last command deletes the `dlamch` and `slamch` objects, which already exist in the LAPACK library on Vesta
 
 ## Build Trilinos
 
