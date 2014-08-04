@@ -30,7 +30,8 @@ I can't figure out how to float an image to the right with a caption...
 * Demonstrates
   * Simmetrix Parallel Mesh Generation
   * Software
-    * "Simmetrix":http://simmetrix.com/
+    * "SimModSuite":http://www.simmetrix.com/products/SimulationModelingSuite/main.html
+    * "SimModeler":http://www.simmetrix.com/products/SimulationApplicationSuite/SimModeler/SimModeler.html
   * Algorithms
 * Link to the source code
   * test/meshgen.cc
