@@ -60,9 +60,10 @@ tar xzf someMesh.tar.gz
 * Demonstrates
   * SCOREC API interfacing with Zoltan to control mesh partitioning
   * Software
-    * "SCOREC":https://github.com/SCOREC/core
-    * "Zoltan":http://www.cs.sandia.gov/Zoltan/
-    * "ParMetis":http://glaros.dtc.umn.edu/gkhome/views/metis
+      * [SCOREC](https://github.com/SCOREC/core)      
+      * [ParMA](http://www.fastmath-scidac.org/research/parma-unstructured-mesh-partitioning-using-adjacencies.html)
+      * [Zoltan](http://www.cs.sandia.gov/Zoltan/)
+      * [ParMetis](http://glaros.dtc.umn.edu/gkhome/views/metis)
   * Algorithms
     * "Multi-level graph partitioning":http://glaros.dtc.umn.edu/gkhome/node/110
     * "Recursive Inertial Bisection (RIB)":http://www.cs.sandia.gov/Zoltan/ug_html/ug_alg_rib.html
@@ -98,6 +99,7 @@ tar xzf afosr_60e3tets_2p.tar.gz
   * Software
     * [PAALS](http://www.fastmath-scidac.org/research/parallel-albany-adaptive-loop-scorec.html)
       * [Albany](https://gahansen.github.io/Albany/)
+        * [Trilinos](http://trilinos.sandia.gov/)
       * [SCOREC](https://github.com/SCOREC/core)
         * [MeshAdapt](http://www.fastmath-scidac.org/research/meshadapt-unstructured-high-order-mesh-adaptation-procedure.html)
         * [ParMA](http://www.fastmath-scidac.org/research/parma-unstructured-mesh-partitioning-using-adjacencies.html)
