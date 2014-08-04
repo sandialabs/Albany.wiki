@@ -1,72 +1,65 @@
-<!---
-Markdown reference 
-http://nestacms.com/docs/creating-content/markdown-cheat-sheet
-Also see the ? icon above 
+[SimModSuite]: http://www.simmetrix.com/products/SimulationModelingSuite/main.html
+[SimModeler]: http://www.simmetrix.com/products/SimulationApplicationSuite/SimModeler/SimModeler.html
+[ATPESCDIR]: /projects/FASTMath/ATPESC-2014/
 
-I can't figure out how to float an image to the right with a caption...
-### markdown - does not float
-<table align="right">
-<caption align="bottom">190k element mesh of upright model.</caption>
-<tr><td><img width=300 align="right" src="https://github.com/gahansen/Albany/wiki/images/uprightMesh190k.png"></td></tr>
-</table>
-
-### markdown - floats but no caption
-<img width=300 align="right" src="https://github.com/gahansen/Albany/wiki/images/uprightMesh190k.png">
-
-### markdown - does not float
-[[/images/uprightMesh190k.png|align=right|float|frame|alt=<br>foo|width=200px]]
-
-### mediawiki - does not float or resize
-[[/images/uprightMesh190k.png|thumb|right|200 px]]
-
--->
 ## Exercise 1 - Parallel Mesh Generation 
-
-<table align="right">
-<caption align="bottom">190k element mesh of upright model.</caption>
-<tr><td><img width=300 align="right" src="https://github.com/gahansen/Albany/wiki/images/uprightMesh190k.png"></td></tr>
-</table>
-
 * Demonstrates
   * Simmetrix Parallel Mesh Generation
   * Software
-    * [SimModSuite](http://www.simmetrix.com/products/SimulationModelingSuite/main.html)
-    * [SimModeler](http://www.simmetrix.com/products/SimulationApplicationSuite/SimModeler/SimModeler.html)
+    * [SimModSuite]
+    * [SimModeler]
   * Algorithms
 * Link to the source code
-  * test/meshgen.cc
+  * <code>/projects/FASTMath/ATPESC-2014/install/scorec/src/generate.cc</code>
+  * <code>/projects/FASTMath/ATPESC-2014/install/scorec/src/render.cc</code>
 * Example data files
-  * Executable: <code>/some/path/paals/bin/meshgen</code>
-  * Input files: <code>/some/path/paals/ex1/someModel.tar.gz</code>
-  * Output files: <code>/some/path/paals/ex1/output/</code>
+  * Executable: <code>/projects/FASTMath/ATPESC-2014/install/scorec/bin/generate</code>
+  * Input files: <code>/projects/FASTMath/ATPESC-2014/examples/paals/ex1/upright.smd</code>
+  * Output files: <code>/projects/FASTMath/ATPESC-2014/examples/paals/ex1/out.tar.gz</code>
 * Executing the example
-  * Execution time: XYZ mins 
-  * Number of cores: XYZ
-  * Setup UPDATE THIS <pre> 
-soft delete +mpiwrapper-gcc
-soft add +mpiwrapper-xl
-mkdir $HOME/pumi
-cd $HOME/pumi
-cp -r /gpfs/vesta-fs0/projects/FASTMath/examples/pumi/ex1 .
+  * Execution time: 6 mins 
+  * Number of cores: 128
+  * Number of nodes: 16
+  * Setup
+<pre>
+mkdir $HOME/paals
+cd $HOME/paals
+cp -r /projects/FASTMath/ATPESC-2014/examples/paals/ex1/ .
 cd ex1
-tar xzf someMesh.tar.gz 
 </pre>
-  * Run the mesh generation tools and write scorec mesh files.
+  * Run the mesh generation tools and write scorec mesh files and paraview files.
+<pre>
+qsub -A ATPESC14 -q ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 10 ./generate upright.smd 13M
+</pre>
 * Expected/Sample Output 
-* Examining results
+  * See <code>out.txt</code> 
 
-## Exercise 2 - Partitioning
+## Exercise 2 - Mesh Visualization
+<table align="right">
+<caption align="bottom">190k element mesh of upright model.</caption>
+<tr><td><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/uprightMesh190k.png"></td></tr>
+</table> 
+* Download ParaView
+  * [Download ParaView](http://www.paraview.org/paraview/resources/software.php)
+  * Transfer the <code>*VTK</code> directories to your machine 
+  * Load all three meshes
+    * Select the folder icon in the top left then browse to your home directory and select one of the <code>*VTK/.pvtu</code> files.  
+    * Click 'Apply' to display the mesh.
+  * Expected/Sample Output 
+    * Each part is shaded with a different color.  Note how structured the geometric partitioning is compared to the graph based partitions.
+
+## Exercise 3 - Partitioning
 
 * Demonstrates
   * SCOREC API interfacing with Zoltan to control mesh partitioning
   * Software
-      * [SCOREC](https://github.com/SCOREC/core)      
-      * [ParMA](http://www.fastmath-scidac.org/research/parma-unstructured-mesh-partitioning-using-adjacencies.html)
-      * [Zoltan](http://www.cs.sandia.gov/Zoltan/)
-      * [ParMetis](http://glaros.dtc.umn.edu/gkhome/views/metis)
+    * [SCOREC](https://github.com/SCOREC/core)      
+    * [ParMA](http://www.fastmath-scidac.org/research/parma-unstructured-mesh-partitioning-using-adjacencies.html)
+    * [Zoltan](http://www.cs.sandia.gov/Zoltan/)
+    * [ParMetis](http://glaros.dtc.umn.edu/gkhome/views/metis)
   * Algorithms
-    * "Multi-level graph partitioning":http://glaros.dtc.umn.edu/gkhome/node/110
-    * "Recursive Inertial Bisection (RIB)":http://www.cs.sandia.gov/Zoltan/ug_html/ug_alg_rib.html
+    * [Multi-level graph partitioning](http://glaros.dtc.umn.edu/gkhome/node/110)
+    * [Recursive Inertial Bisection (RIB)](http://www.cs.sandia.gov/Zoltan/ug_html/ug_alg_rib.html)
 * Link to the source code
   * test/zsplit.cc
 * Example data files
@@ -88,11 +81,11 @@ tar xzf afosr_60e3tets_2p.tar.gz
   * Run the partitioning tools and write Parview (<code>*VTK/*vtu</code>) files.
 * Expected/Sample Output 
 * Examining results
-  * Note the differences between the three partitioning methods in the final mesh imbalance and the execution time
+  * Transfer the <code>*vtu</code> files as was done in [[Exercise 2]].  Note the differences between the three partitioning methods in the final mesh imbalance and the execution time
 
-## Exercise 3 - J2 Plasticity
+## Exercise 4 - J2 Plasticity
 
-## Exercise 4 - Adaptive J2 Plasticity
+## Exercise 5 - Adaptive J2 Plasticity
 * Demonstrates
   * PAALS adaptive loop using a plasticity model
   * Software
