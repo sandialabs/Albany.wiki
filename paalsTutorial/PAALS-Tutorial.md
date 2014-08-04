@@ -122,9 +122,13 @@ tar xzf afosr_60e3tets_2p.tar.gz
 
 | **0** | **2** | **4** | 
 |:--:|:--:|:--:|
-|<a href="https://github.com/gahansen/Albany/wiki/images/upAdaptJ2/0000.png"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/uprightWarped/uprightWarped.0000.png"></a>| <a href="https://github.com/gahansen/Albany/wiki/images/uprightWarped/uprightWarped.0002.png"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/uprightWarped/uprightWarped.0002.png"></a> | <img width=200 src="https://github.com/gahansen/Albany/wiki/images/uprightWarped/uprightWarped.0004.png"></a> | 
+|<a href="https://github.com/gahansen/Albany/wiki/images/upAdaptJ2/0000.png"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/upAdaptJ2/0000.png"></a> | 
+<a href="https://github.com/gahansen/Albany/wiki/images/upAdaptJ2/0002.png"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/upAdaptJ2/0002.png"></a> | 
+<a href="https://github.com/gahansen/Albany/wiki/images/upAdaptJ2/0004.png"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/upAdaptJ2/0004.png"></a> | 
 **6** | **8** | **10** |
-<img width=200 src="https://github.com/gahansen/Albany/wiki/images/uprightWarped/uprightWarped.0006.png"> | <img width=200 src="https://github.com/gahansen/Albany/wiki/images/uprightWarped/uprightWarped.0008.png"> | <img width=200 src="https://github.com/gahansen/Albany/wiki/images/uprightWarped/uprightWarped.0010.png"> |
+<a href="https://github.com/gahansen/Albany/wiki/images/upAdaptJ2/0006.png"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/upAdaptJ2/0006.png"></a> | 
+<a href="https://github.com/gahansen/Albany/wiki/images/upAdaptJ2/0008.png"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/upAdaptJ2/0008.png"></a> | 
+<a href="https://github.com/gahansen/Albany/wiki/images/upAdaptJ2/0010.png"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/upAdaptJ2/0010.png"></a> |
 
 Model deformation at even numbered load steps of adaptive loop.  The partitioning of the mesh is shown in each figure with the mesh element color assignment.
 
