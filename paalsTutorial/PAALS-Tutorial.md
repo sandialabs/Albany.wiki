@@ -60,9 +60,10 @@ tar xzf someMesh.tar.gz
 * Demonstrates
   * SCOREC API interfacing with Zoltan to control mesh partitioning
   * Software
-    * "SCOREC":https://github.com/SCOREC/core
-    * "Zoltan":http://www.cs.sandia.gov/Zoltan/
-    * "ParMetis":http://glaros.dtc.umn.edu/gkhome/views/metis
+      * [SCOREC](https://github.com/SCOREC/core)      
+      * [ParMA](http://www.fastmath-scidac.org/research/parma-unstructured-mesh-partitioning-using-adjacencies.html)
+      * [Zoltan](http://www.cs.sandia.gov/Zoltan/)
+      * [ParMetis](http://glaros.dtc.umn.edu/gkhome/views/metis)
   * Algorithms
     * "Multi-level graph partitioning":http://glaros.dtc.umn.edu/gkhome/node/110
     * "Recursive Inertial Bisection (RIB)":http://www.cs.sandia.gov/Zoltan/ug_html/ug_alg_rib.html
@@ -92,6 +93,47 @@ tar xzf afosr_60e3tets_2p.tar.gz
 ## Exercise 3 - J2 Plasticity
 
 ## Exercise 4 - Adaptive J2 Plasticity
+
+* Demonstrates
+  * PAALS adaptive loop using a plasticity model
+  * Software
+    * [PAALS](http://www.fastmath-scidac.org/research/parallel-albany-adaptive-loop-scorec.html)
+      * [Albany](https://gahansen.github.io/Albany/)
+        * [Trilinos](http://trilinos.sandia.gov/)
+      * [SCOREC](https://github.com/SCOREC/core)
+        * [MeshAdapt](http://www.fastmath-scidac.org/research/meshadapt-unstructured-high-order-mesh-adaptation-procedure.html)
+        * [ParMA](http://www.fastmath-scidac.org/research/parma-unstructured-mesh-partitioning-using-adjacencies.html)
+        * [Zoltan](http://www.cs.sandia.gov/Zoltan/)
+        * [ParMetis](http://glaros.dtc.umn.edu/gkhome/views/metis)
+  * Algorithms
+    * "Multi-level graph partitioning":http://glaros.dtc.umn.edu/gkhome/node/110
+    * "Recursive Inertial Bisection (RIB)":http://www.cs.sandia.gov/Zoltan/ug_html/ug_alg_rib.html
+* Link to the source code
+  * test/zsplit.cc
+* Example data files
+  * Executable: <code>/some/path/paals/bin/zsplit</code>
+  * Input files: <code>/some/path/paals/ex1/someMesh.tar.gz</code>
+  * Output files: <code>/some/path/paals/ex1/output/</code>
+* Executing the example
+  * Execution time: 1-2 mins per tool
+  * Number of cores: XYZ
+  * Setup UPDATE THIS <pre> 
+soft delete +mpiwrapper-gcc
+soft add +mpiwrapper-xl
+mkdir $HOME/pumi
+cd $HOME/pumi
+cp -r /gpfs/vesta-fs0/projects/FASTMath/examples/pumi/ex1 .
+cd ex1
+tar xzf afosr_60e3tets_2p.tar.gz 
+</pre>
+  * Run the partitioning tools and write Parview (<code>*VTK/*vtu</code>) files.
+* Expected/Sample Output 
+* Examining results
+  * Note the differences between the three partitioning methods in the final mesh imbalance and the execution time
+<table align="right">
+<caption align="bottom">190k element mesh of upright model.</caption>
+<tr><td><img width=300 align="right" src="https://github.com/gahansen/Albany/wiki/images/uprightMesh190k.png"></td></tr>
+</table>
 
 ## Additional References
 
