@@ -344,3 +344,32 @@ release, so we are using the votd for now.
 		ctest
 
 * will run the regression suite in this manner. Note also that all the usual ctest options apply to this command.
+
+## Running a typical Albany analysis
+
+Using Albany to perform an analysis is very similar to using any typical finite element analysis code. Two preparation
+steps are required: a) define the problem spatial domain and nature by meshing the parts and assemblies that participate
+in the analysis, and b) define the materials, properties, boundary and initial conditions and specify numerical solver parameters
+withing the Albany input (driver) file.
+
+1. Given the mesh, one decomposes the mesh into a set of subdomains for parallel execution, with one subdomain per processing element (or MPI rank). 
+<!---
+Note that some analysis codes (like Albany) can take advantage of "finer grained" parallelism within a rank by spreading aspects of the solve, preconditioner formation, finite element assembly, etc., across multiple threads on a core or coprocessor unit (such as a GPU).
+-->
+
+2. One then constructs an xml input file for Albany that specifies how to perform the simulation on the supplied decomposed mesh files.
+
+* Reserve a run allocation, this example is for 128 processors for 30 minutes
+
+		qsub -A FASTMath -n 128 -t 30 --mode script /home/ghansen/FASTMath/scripts/reserve.sh
+		qstat
+
+* Get the blockid info from qstat and set the environment variable
+
+		export MPIEXEC_BLOCKID=VST-20220-31331-32
+
+* Use the script `/home/ghansen/FASTMath/scripts/run_Albany` to dispatch the parallel job to the compute nodes.
+
+		export PATH=/home/ghansen/FASTMath/scripts:/home/ghansen/FASTMath/bin
+		run_Albany -np 128 AlbanyT input.xml
+
