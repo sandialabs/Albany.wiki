@@ -1,72 +1,65 @@
-<!---
-Markdown reference 
-http://nestacms.com/docs/creating-content/markdown-cheat-sheet
-Also see the ? icon above 
+[SimModSuite]: http://www.simmetrix.com/products/SimulationModelingSuite/main.html
+[SimModeler]: http://www.simmetrix.com/products/SimulationApplicationSuite/SimModeler/SimModeler.html
+[ATPESCDIR]: /projects/FASTMath/ATPESC-2014/
 
-I can't figure out how to float an image to the right with a caption...
-### markdown - does not float
-<table align="right">
-<caption align="bottom">190k element mesh of upright model.</caption>
-<tr><td><img width=300 align="right" src="https://github.com/gahansen/Albany/wiki/images/uprightMesh190k.png"></td></tr>
-</table>
-
-### markdown - floats but no caption
-<img width=300 align="right" src="https://github.com/gahansen/Albany/wiki/images/uprightMesh190k.png">
-
-### markdown - does not float
-[[/images/uprightMesh190k.png|align=right|float|frame|alt=<br>foo|width=200px]]
-
-### mediawiki - does not float or resize
-[[/images/uprightMesh190k.png|thumb|right|200 px]]
-
--->
 ## Exercise 1 - Parallel Mesh Generation 
-
-<table align="right">
-<caption align="bottom">190k element mesh of upright model.</caption>
-<tr><td><img width=300 align="right" src="https://github.com/gahansen/Albany/wiki/images/uprightMesh190k.png"></td></tr>
-</table>
-
 * Demonstrates
   * Simmetrix Parallel Mesh Generation
   * Software
-    * [SimModSuite](http://www.simmetrix.com/products/SimulationModelingSuite/main.html)
-    * [SimModeler](http://www.simmetrix.com/products/SimulationApplicationSuite/SimModeler/SimModeler.html)
+    * [SimModSuite]
+    * [SimModeler]
   * Algorithms
 * Link to the source code
-  * test/meshgen.cc
+  * <code>/projects/FASTMath/ATPESC-2014/install/scorec/src/generate.cc</code>
+  * <code>/projects/FASTMath/ATPESC-2014/install/scorec/src/render.cc</code>
 * Example data files
-  * Executable: <code>/some/path/paals/bin/meshgen</code>
-  * Input files: <code>/some/path/paals/ex1/someModel.tar.gz</code>
-  * Output files: <code>/some/path/paals/ex1/output/</code>
+  * Executable: <code>/projects/FASTMath/ATPESC-2014/install/scorec/bin/generate</code>
+  * Input files: <code>/projects/FASTMath/ATPESC-2014/examples/paals/ex1/upright.smd</code>
+  * Output files: <code>/projects/FASTMath/ATPESC-2014/examples/paals/ex1/out.tar.gz</code>
 * Executing the example
-  * Execution time: XYZ mins 
-  * Number of cores: XYZ
-  * Setup UPDATE THIS <pre> 
-soft delete +mpiwrapper-gcc
-soft add +mpiwrapper-xl
-mkdir $HOME/pumi
-cd $HOME/pumi
-cp -r /gpfs/vesta-fs0/projects/FASTMath/examples/pumi/ex1 .
+  * Execution time: 6 mins 
+  * Number of cores: 128
+  * Number of nodes: 16
+  * Setup
+<pre>
+mkdir $HOME/paals
+cd $HOME/paals
+cp -r /projects/FASTMath/ATPESC-2014/examples/paals/ex1/ .
 cd ex1
-tar xzf someMesh.tar.gz 
 </pre>
-  * Run the mesh generation tools and write scorec mesh files.
+  * Run the mesh generation tools and write scorec mesh files and paraview files.
+<pre>
+qsub -A ATPESC14 -q ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 10 ./generate upright.smd 13M
+</pre>
 * Expected/Sample Output 
-* Examining results
+  * See <code>out.txt</code> 
 
-## Exercise 2 - Partitioning
+## Exercise 2 - Mesh Visualization
+<table align="right">
+<caption align="bottom">190k element mesh of upright model.</caption>
+<tr><td><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/uprightMesh190k.png"></td></tr>
+</table> 
+* Download ParaView
+  * [Download ParaView](http://www.paraview.org/paraview/resources/software.php)
+  * Transfer the <code>*VTK</code> directories to your machine 
+  * Load all three meshes
+    * Select the folder icon in the top left then browse to your home directory and select one of the <code>*VTK/.pvtu</code> files.  
+    * Click 'Apply' to display the mesh.
+  * Expected/Sample Output 
+    * Each part is shaded with a different color.  Note how structured the geometric partitioning is compared to the graph based partitions.
+
+## Exercise 3 - Partitioning
 
 * Demonstrates
   * SCOREC API interfacing with Zoltan to control mesh partitioning
   * Software
-      * [SCOREC](https://github.com/SCOREC/core)      
-      * [ParMA](http://www.fastmath-scidac.org/research/parma-unstructured-mesh-partitioning-using-adjacencies.html)
-      * [Zoltan](http://www.cs.sandia.gov/Zoltan/)
-      * [ParMetis](http://glaros.dtc.umn.edu/gkhome/views/metis)
+    * [SCOREC](https://github.com/SCOREC/core)      
+    * [ParMA](http://www.fastmath-scidac.org/research/parma-unstructured-mesh-partitioning-using-adjacencies.html)
+    * [Zoltan](http://www.cs.sandia.gov/Zoltan/)
+    * [ParMetis](http://glaros.dtc.umn.edu/gkhome/views/metis)
   * Algorithms
-    * "Multi-level graph partitioning":http://glaros.dtc.umn.edu/gkhome/node/110
-    * "Recursive Inertial Bisection (RIB)":http://www.cs.sandia.gov/Zoltan/ug_html/ug_alg_rib.html
+    * [Multi-level graph partitioning](http://glaros.dtc.umn.edu/gkhome/node/110)
+    * [Recursive Inertial Bisection (RIB)](http://www.cs.sandia.gov/Zoltan/ug_html/ug_alg_rib.html)
 * Link to the source code
   * test/zsplit.cc
 * Example data files
@@ -88,11 +81,11 @@ tar xzf afosr_60e3tets_2p.tar.gz
   * Run the partitioning tools and write Parview (<code>*VTK/*vtu</code>) files.
 * Expected/Sample Output 
 * Examining results
-  * Note the differences between the three partitioning methods in the final mesh imbalance and the execution time
+  * Transfer the <code>*vtu</code> files as was done in [[Exercise 2]].  Note the differences between the three partitioning methods in the final mesh imbalance and the execution time
 
-## Exercise 3 - J2 Plasticity
+## Exercise 4 - J2 Plasticity
 
-## Exercise 4 - Adaptive J2 Plasticity
+## Exercise 5 - Adaptive J2 Plasticity
 * Demonstrates
   * PAALS adaptive loop using a plasticity model
   * Software
@@ -122,19 +115,15 @@ tar xzf afosr_60e3tets_2p.tar.gz
 
 | **0** | **2** | **4** | 
 |:--:|:--:|:--:|
-|<a href="https://github.com/gahansen/Albany/wiki/images/upAdaptJ2/0000.png"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/upAdaptJ2/0000.png"></a> | 
-<a href="https://github.com/gahansen/Albany/wiki/images/upAdaptJ2/0002.png"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/upAdaptJ2/0002.png"></a> | 
-<a href="https://github.com/gahansen/Albany/wiki/images/upAdaptJ2/0004.png"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/upAdaptJ2/0004.png"></a> | 
-**6** | **8** | **10** |
-<a href="https://github.com/gahansen/Albany/wiki/images/upAdaptJ2/0006.png"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/upAdaptJ2/0006.png"></a> | 
-<a href="https://github.com/gahansen/Albany/wiki/images/upAdaptJ2/0008.png"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/upAdaptJ2/0008.png"></a> | 
-<a href="https://github.com/gahansen/Albany/wiki/images/upAdaptJ2/0010.png"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/upAdaptJ2/0010.png"></a> |
+|<a href="https://github.com/gahansen/Albany/wiki/images/upAdaptJ2/0000.png"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/upAdaptJ2/0000.png"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/upAdaptJ2/0002.png"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/upAdaptJ2/0002.png"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/upAdaptJ2/0004.png"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/upAdaptJ2/0004.png"></a> | 
+|**6** | **8** | **10** |
+|<a href="https://github.com/gahansen/Albany/wiki/images/upAdaptJ2/0006.png"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/upAdaptJ2/0006.png"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/upAdaptJ2/0008.png"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/upAdaptJ2/0008.png"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/upAdaptJ2/0010.png"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/upAdaptJ2/0010.png"></a> |
 
 Model deformation at even numbered load steps of adaptive loop.  The partitioning of the mesh is shown in each figure with the mesh element color assignment.
 
 ## Additional References
 
-* PUMI tools
+* SCOREC tools
   * M. Zhou, O. Sahni, T. Xie, M.S. Shephard and K.E. Jansen, **Unstructured Mesh Partition Improvement for Implicit Finite Element at Extreme Scale**, Journal of Supercomputing, 59(3): 1218-1228, 2012. DOI 10.1007s11227-010-0521-0
   * M. Zhou, T. Xie, S. Seol, M.S. Shephard, O. Sahni and K.E. Jansen, **Tools to Support Mesh Adaptation on Massively Parallel Computers**, Engineering with Computers, 28(3):287-301, 2012. DOI: 10.1007s00366-011-0218-x
   * M. Zhou, O. Sahni, M.S. Shephard, K.D. Devine and K.E. Jansen, **Controlling unstructured mesh partitions for massively parallel simulations**, SIAM J. Sci. Comp., 32(6):3201-3227, 2010. DOI: 10.1137090777323
@@ -156,13 +145,12 @@ Model deformation at even numbered load steps of adaptive loop.  The partitionin
   * Li, X., Shephard, M.S. and Beall, M.W., **Accounting for curved domains in mesh adaptation**, International Journal for Numerical Methods in Engineering, 58:246-276, 2003, DOI: 10.1002/nme.772
 
 * Albany 
-  * M. Gee, C. Siefert, J. Hu, R. Tuminaro, and M. Sala. **ML 5.0 smoothed aggregation users guide**. Technical Report SAND2006-2649, Sandia National Laboratories, 2006
-  * Qiushi Chen, Jakob T. Ostien, Glen Hansen. **Development of a Used Fuel Cladding Damage Model Incorporating Circumferential and Radial Hydride Responses**. Journal of Nuclear Materials, Submitted. Technical Report SAND2013-5907J
-  * Glen A. Hansen, Jake T. Ostien, and Qiushi Chen. **NEAMS VLTS Project: Level 2 milestone summary**. Technical Report SAND2012-5808, Sandia National Laboratories, 2012
-  * Michael A. Heroux, Roscoe A. Bartlett, Vicki E. Howle, Robert J. Hoekstra, Jonathan J. Hu, Tamara G. Kolda, Richard B. Lehoucq, Kevin R. Long, Roger P. Pawlowski, Eric T. Phipps, Andrew G. Salinger, Heidi K. Thornquist, Ray S. Tuminaro, James M. Willenbring, Alan Williams, and Kendall S. Stanley. **An overview of the Trilinos package**. ACM Trans. Math. Softw., 31(3):397–423, 2005. http://trilinos.sandia.gov
-  * Roger P. Pawlowski, Eric T. Phipps, and Andrew G. Salinger. **Automating embedded analysis capabilities and managing software complexity in multiphysics simulation, Part I: Template-based generic programming**. Scientific Programming, 20(2):197–219, 01 2012. doi: 10.3233/SPR-2012-0350. URL http://dx.doi.org/10. 3233/SPR-2012-0350
-  * Roger P. Pawlowski, Eric T. Phipps, Andrew G. Salinger, Steven J. Owen, Christopher M. Siefert, and Matthew L. Staten. **Automating embedded analysis ca- pabilities and managing software complexity in multiphysics simulation, Part II: Application to partial differential equations**. Scientific Programming, 20(3):327– 345,	01	2012.	doi:	10.3233/SPR-2012-0351.	URL http://dx.doi.org/10.3233/SPR-2012-0351
-  * Eric Phipps. **A path forward to embedded sensitivity analysis, uncertainty quantification and optimization**.	https://cfwebprod.sandia.gov/cfdocs/CCIM/docs/Phipps_Embedded_SA_UQ_Opt_web.pdf
-  * Eric Phipps and Roger Pawlowski. **Efficient expression templates for operator overloading-based automatic differentiation**. Preprint, 2012. http://arxiv.org/abs/1205.3506v1
-  * Eric Phipps, H. Carter Edwards, Jonathan Hu, and Jakob T. Ostien. **Exploring emerging manycore architectures for uncertainty quantification through embedded stochastic Galerkin methods**. International Journal of Computer Mathematics, 0:1–24, 2012. Submitted. Technical Report SAND2013-0608J.
-  * A. Salinger et al. **Albany website**. https://software.sandia.gov/albany.
+  * M. Gee, C. Siefert, J. Hu, R. Tuminaro, and M. Sala. **ML 5.0 Smoothed Aggregation Users Guide**. Technical Report SAND2006-2649, Sandia National Laboratories, 2006. http://trilinos.sandia.gov/packages/ml/mlguide5.pdf
+  * Qiushi Chen, Jakob T. Ostien, Glen Hansen. **Development of a Used Fuel Cladding Damage Model Incorporating Circumferential and Radial Hydride Responses**. Journal of Nuclear Materials, 447(1-3):292-303, 2014. http://dx.doi.org/10.1016/j.jnucmat.2014.01.001
+  * Michael A. Heroux, Roscoe A. Bartlett, Vicki E. Howle, Robert J. Hoekstra, Jonathan J. Hu, Tamara G. Kolda, Richard B. Lehoucq, Kevin R. Long, Roger P. Pawlowski, Eric T. Phipps, Andrew G. Salinger, Heidi K. Thornquist, Ray S. Tuminaro, James M. Willenbring, Alan Williams, and Kendall S. Stanley. **An Overview of the Trilinos Package**. ACM Trans. Math. Softw., 31(3):397–423, 2005. http://trilinos.sandia.gov
+  * Roger P. Pawlowski, Eric T. Phipps, and Andrew G. Salinger. **Automating Embedded Analysis Capabilities and Managing Software Complexity in Multiphysics Simulation, Part I: Template-based Generic Programming**. Scientific Programming, 20(2):197–219, 2012. http://dx.doi.org/10.3233/SPR-2012-0350
+  * Roger P. Pawlowski, Eric T. Phipps, Andrew G. Salinger, Steven J. Owen, Christopher M. Siefert, and Matthew L. Staten. **Automating Embedded Analysis Capabilities and Managing Software Complexity in Multiphysics Simulation, Part II: Application to Partial Differential Equations**. Scientific Programming, 20(3):327–345, 2012. http://dx.doi.org/10.3233/SPR-2012-0351
+  * Eric Phipps. **A Path Forward to Embedded Sensitivity Analysis, Uncertainty Quantification and Optimization**.	https://cfwebprod.sandia.gov/cfdocs/CompResearch/docs/Phipps_Embedded_SA_UQ_Opt_web.pdf 
+  * Eric Phipps and Roger Pawlowski. **Efficient Expression Templates for Operator Overloading-based Automatic Differentiation**. Preprint, 2012. http://arxiv.org/abs/1205.3506v1
+  * Eric Phipps, H. Carter Edwards, Jonathan Hu, and Jakob T. Ostien. **Exploring Emerging Manycore Architectures for Uncertainty Quantification through Embedded Stochastic Galerkin Methods**. International Journal of Computer Mathematics, 91(4):707-729, 2014. http://www.tandfonline.com/doi/abs/10.1080/00207160.2013.840722
+  * A. Salinger et al. **Albany website**. http://gahansen.github.io/Albany

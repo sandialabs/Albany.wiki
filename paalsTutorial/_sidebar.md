@@ -1,10 +1,12 @@
 [[Exercise 1|PAALS-Tutorial#exercise-1---parallel-mesh-generation]]
 
-[[Exercise 2|PAALS-Tutorial#exercise-2---partitioning]]
+[[Exercise 2|PAALS-Tutorial#exercise-2---mesh-visualization]]
 
-[[Exercise 3|PAALS-Tutorial#exercise-3---j2-plasticity]]
+[[Exercise 2|PAALS-Tutorial#exercise-3---partitioning]]
 
-[[Exercise 4|PAALS-Tutorial#exercise-4---adaptive-j2-plasticity]]
+[[Exercise 3|PAALS-Tutorial#exercise-4---j2-plasticity]]
+
+[[Exercise 4|PAALS-Tutorial#exercise-5---adaptive-j2-plasticity]]
 
 [[Additional References|PAALS-Tutorial#additional-references]]
 
