@@ -350,7 +350,7 @@ release, so we are using the votd for now.
 Using Albany to perform an analysis is very similar to using any typical finite element analysis code. Two preparation
 steps are required: a) define the problem spatial domain and nature by meshing the parts and assemblies that participate
 in the analysis, and b) define the materials, properties, boundary and initial conditions and specify numerical solver parameters
-withing the Albany input (driver) file.
+within the Albany input (driver) file.
 
 1. Given the mesh, one decomposes the mesh into a set of subdomains for parallel execution, with one subdomain per processing element (or MPI rank). 
 <!---
