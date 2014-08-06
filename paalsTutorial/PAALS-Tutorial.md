@@ -24,7 +24,7 @@
     * [SimModSuite]
     * [SimModeler]
   * Algorithms
-* Link to the source code
+* Source code
   * <code>/projects/FASTMath/ATPESC-2014/install/scorec/src/generate.cc</code>
 * Example data files
   * Executable: <code>/projects/FASTMath/ATPESC-2014/install/scorec/bin/generate</code>
@@ -43,11 +43,11 @@ cd ex1
 </pre>
   * Run the mesh generation tools and write scorec mesh files and paraview files.
 <pre>
-qsub -A ATPESC14 -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 10 ./generate upright.smd 13M
+qsub -A ATPESC2014 -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 10 ./generate upright.smd 13M
 </pre>
 * Expected/Sample Output 
   * See <code>out/out.txt</code> 
-  * The partition produced by mesh generation may have nearly an equal number of elements per-part, but those parts have small disconnected components, a high surface area, and each part has many neighboring parts.  Follow the instructions in Exercise 2 to visualize the partition.  In Exercise 3 the partition will be improved.  <table><caption align="bottom">Parts 0-15 of initial 128 part partitioning of 13 million element mesh of upright model.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"></a></td></tr></table> 
+  * The partition produced by mesh generation have an unequal number of elements per-part, small disconnected components, a high surface area, and each part has many neighboring parts.  Follow the instructions in Exercise 2 to visualize the partition (_optional_).  In Exercise 3 the partition will be improved.  <table><caption align="bottom">Parts 0-15 of initial 128 part partitioning of 13 million element mesh of upright model.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"></a></td></tr></table> 
 
 ## Exercise 2 - *Optional* - Mesh Visualization
 * Download ParaView
@@ -61,6 +61,7 @@ qsub -A ATPESC14 -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 10 ./gen
     * Click 'Apply' to render. 
 
 ## Exercise 3 - Partitioning
+<table align="right"><caption align="bottom">Partition of 13 million element mesh of upright model from 128 parts (left; parts 0-15 shown) to 512 parts (middle and right; parts 0-63 shown) using Zoltan's interface to ParMETIS.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"></a></td><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64.png"></a></td><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64noMdl.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64noMdl.png"></a></td></tr></table>
 * Demonstrates
   * SCOREC API interfacing with Zoltan to control mesh partitioning
   * Software
@@ -71,37 +72,48 @@ qsub -A ATPESC14 -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 10 ./gen
   * Algorithms
     * [Multi-level graph partitioning]
     * [Recursive Inertial Bisection (RIB)]
-* Link to the source code
+* Source code
   * <code>/projects/FASTMath/ATPESC-2014/install/scorec/src/zsplit.cc</code>
-  * <code>/projects/FASTMath/ATPESC-2014/install/scorec/src/split.cc</code>
 * Example data files
-  * Executable: <code>/some/path/paals/bin/zsplit</code>
-  * Input files: <code>/some/path/paals/ex1/someMesh.tar.gz</code>
-  * Output files: <code>/some/path/paals/ex1/output/</code>
+  * Executable: <code>/projects/FASTMath/ATPESC-2014/installs/paals/zsplit</code>
+  * Input files: <code>/projects/FASTMath/ATPESC-2014/examples/paals/ex3</code>
+  * Output files: <code>/projects/FASTMath/ATPESC-2014/examples/paals/ex3/out/</code>
 * Executing the example
-  * Execution time: 1-2 mins per tool
-  * Number of cores: XYZ
-  * Setup UPDATE THIS <pre> 
-soft delete +mpiwrapper-gcc
-soft add +mpiwrapper-xl
-mkdir $HOME/pumi
-cd $HOME/pumi
-cp -r /gpfs/vesta-fs0/projects/FASTMath/examples/pumi/ex1 .
-cd ex1
-tar xzf afosr_60e3tets_2p.tar.gz 
+  * Execution time: ~5 mins
+  * Number of cores: 128
+  * Setup <pre>
+cd $HOME/paals
+cp -r /projects/FASTMath/ATPESC-2014/examples/paals/ex3 .
+cd ex3
+tar xzf 13M.tar.gz
 </pre>
-  * Run the partitioning tools and write Parview (<code>*VTK/*vtu</code>) files.
+  * Run the partitioning tools and write Parview (<code>*vtu</code>) files.<pre>
+cd $HOME/paals/ex3
+qsub -A ATPESC2014 -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 20 ./zsplit upright.smd 13M/ 13M512p 4
+</pre>
 * Expected/Sample Output 
+  * See <code>out/out.txt</code> 
 * Examining results
-  * Transfer the <code>*vtu</code> files as was done in [[Exercise 2]].  Note the differences between the three partitioning methods in the final mesh imbalance and the execution time
+  * Partition quality statistics are output for the initial partition and the final partition; respectively marked with 'Pre' and 'Post'.  The number of disconnected components, neighbors, and shared vertices have all decreased with the Zoltan partition.  Also note the reduction of the 175% (2.75) element imbalance to 5% (1.05).  
+  * _Optional_ - Transfer the <code>*vtu</code> files as was done in Exercise 2.  Note the differences in shape and connectedness between the initial partition and the Zoltan/ParMETIS partition.
 
 ## Exercise 4 - J2 Plasticity
 
 ## Exercise 5 - Adaptive J2 Plasticity
 <table align="right"><caption align="bottom">Initial curved mesh with 170k tets (left) and detail of mesh (right).</caption> <tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upQuadInit_wbox.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upQuadInit_wbox.png"></a></td> <td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upQuadInit_detail.png"><img style='border:1px solid red' width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upQuadInit_detail.png"></a></td></tr> </table> 
 
-
-
+* Problem Description
+  * Upright geometry
+  * Boundary conditions:
+    * Max y face: Zero x,y, and z displacement
+    * Min y face: Applied y displacement over 5 load steps
+      * u_y = {-.001,-.002,-.003,-.004,-.005}
+  * Maximum strain of 2.5% in y-direction
+  * J2 Plasticity Model (isotropic hardening)
+    * Elastic Modulus: 1 GPa
+    * Poisson's Ratio: 0.3
+    * Yield Strength: 50 MPa
+    * Hardening Modulus: 100 Mpa
 * Demonstrates
   * PAALS adaptive loop using a plasticity model
   * Software
@@ -113,29 +125,35 @@ tar xzf afosr_60e3tets_2p.tar.gz
         * [ParMA]
         * [Zoltan]
         * [ParMetis]
-  * Algorithms
-    * one
-    * two
-* Link to the source code
-  * test/foo.c
+  * Features
+    * Quadratic mesh adaptation
+    * SPR based error estimation
+    * Transfer of history dependent state variables
 * Example data files
-  * Executable: <code>/projects/FASTMath/ATPESC-2014/paals/bin/albany</code>
-  * Input files: <code>/projects/FASTMath/ATPESC-2014/paals/ex4/j2Adapt.tar.gz</code>
-  * Output files: <code>/projects/FASTMath/ATPESC-2014/paals/ex4/output/</code>
+  * Executable: <code>/projects/FASTMath/ATPESC-2014/install/paals/Albany.exe</code>
+  * Input files: <code>/projects/FASTMath/ATPESC-2014/examples/paals/ex5/</code>
+  * Output files: <code>/projects/FASTMath/ATPESC-2014/examples/paals/ex5/out/</code>
 * Executing the example
   * Execution time: 30 mins 
-  * Number of cores: 256
-  * Setup UPDATE THIS <pre> 
-tar xzf afosr_60e3tets_2p.tar.gz 
-</pre>
+  * Number of cores: 1024
+  * Setup <pre>
+cd $HOME/paals
+cp -r /projects/FASTMath/ATPESC-2014/examples/paals/ex5/ .
+tar -xzvf mesh.tar.gz</pre>
+  * Run PAALS<pre>
+qsub -A ATPESC2014 -q Q.ATPESC --proccount 1024 -n $((1024/16)) -t 30 --mode c16 ./Albany.exe</pre>
 
-| **0** | **1** | **2** |
-|:--:|:--:|:--:|
-|<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0000.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0000.jpg"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0001.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0001.jpg"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0002.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0002.jpg"></a> | 
-|**3** | **4** | **5** |
-| <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0003.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0003.jpg"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0004.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0004.jpg"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0005.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0005.jpg"></a>|
+| **1** | **2** | **3** | **4** | **5** |
+|:--:|:--:|:--:|:--:|:--:|
+|<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0001.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0001.jpg"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0002.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0002.jpg"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0003.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0003.jpg"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0004.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0004.jpg"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0005.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0005.jpg"></a>|
 
-Model deformation at the first six load steps of adaptive loop.  The partitioning of the mesh is shown in each figure with the mesh element color assignment.
+Model deformation at the first five load steps of adaptive loop.  The partitioning of the mesh is shown in each figure with the mesh element color assignment.
+
+| **1** | **2** | **3** | **4** | **5** |
+|:--:|:--:|:--:|:--:|:--:|
+|<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0001.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0001.jpg"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0002.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0002.jpg"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0003.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0003.jpg"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0004.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0004.jpg"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0005.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0005.jpg"></a>|
+
+The yy component of the Cauchy stress tensor at the first five load steps. 
 
 ## Additional References
 
