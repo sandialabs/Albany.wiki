@@ -58,10 +58,10 @@ qsub -A ATPESC14 -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 10 ./gen
   * Transfer the <code>*vtu</code> directory to your machine 
   * Load the mesh
     * Select the folder icon in the top left then browse to your home directory and select one of the <code>*vtu/m.pvtu</code> files.  
-    * Click 'Apply' to render.
-    * Click '
-  * Expected/Sample Output 
-    * Each part is shaded with a different color.  Note how structured the geometric partitioning is compared to the graph based partitions.
+    * Click 'Apply' to render. 
+    * Select 'Surface With Edges' as shown. <table><caption align="bottom">Enabling edge rendering in Paraview.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/showEdges.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/showEdges.png"></a></td></tr></table> 
+    * Select 'apf_parts' to color the mesh elements by their part id. <table><caption align="bottom">Enabling edge rendering in Paraview.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/colorParts.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/colorParts.png"></a></td></tr></table> 
+    * Click 'Apply' to render. 
 
 ## Exercise 3 - Partitioning
 
