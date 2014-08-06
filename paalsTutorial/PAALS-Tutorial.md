@@ -50,8 +50,6 @@ qsub -A ATPESC14 -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 10 ./gen
   * The partition produced by mesh generation may have nearly an equal number of elements per-part, but those parts have small disconnected components, a high surface area, and each part has many neighboring parts.  Follow the instructions in Exercise 2 to visualize the partition.  In Exercise 3 the partition will be improved.  <table><caption align="bottom">Parts 0-15 of initial 128 part partitioning of 13 million element mesh of upright model.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"></a></td></tr></table> 
 
 ## Exercise 2 - *Optional* - Mesh Visualization
-
-
 * Download ParaView
   * Download [ParaView]
   * Transfer the <code>*vtu</code> directory to your machine 
@@ -63,7 +61,6 @@ qsub -A ATPESC14 -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 10 ./gen
     * Click 'Apply' to render. 
 
 ## Exercise 3 - Partitioning
-
 * Demonstrates
   * SCOREC API interfacing with Zoltan to control mesh partitioning
   * Software
