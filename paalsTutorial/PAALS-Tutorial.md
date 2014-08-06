@@ -141,14 +141,19 @@ cd $HOME/paals
 cp -r /projects/FASTMath/ATPESC-2014/examples/paals/ex5/ .
 tar -xzvf mesh.tar.gz</pre>
   * Run PAALS<pre>
-qsub -A ATPESC2014 -q Q.ATPESC --proccount 1024 -n $((1024/16)) -t 30 --mode c16 ./Albany.exe
-</pre>
+qsub -A ATPESC2014 -q Q.ATPESC --proccount 1024 -n $((1024/16)) -t 30 --mode c16 ./Albany.exe</pre>
 
 | **1** | **2** | **3** | **4** | **5** |
 |:--:|:--:|:--:|:--:|:--:|
 |<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0001.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0001.jpg"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0002.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0002.jpg"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0003.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0003.jpg"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0004.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0004.jpg"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0005.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0005.jpg"></a>|
 
 Model deformation at the first five load steps of adaptive loop.  The partitioning of the mesh is shown in each figure with the mesh element color assignment.
+
+| **1** | **2** | **3** | **4** | **5** |
+|:--:|:--:|:--:|:--:|:--:|
+|<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0001.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0001.jpg"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0002.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0002.jpg"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0003.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0003.jpg"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0004.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0004.jpg"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0005.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0005.jpg"></a>|
+
+The yy component of the Cauchy stress tensor at the first five load steps. 
 
 ## Additional References
 
