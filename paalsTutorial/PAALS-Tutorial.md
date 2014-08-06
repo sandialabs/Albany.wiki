@@ -142,7 +142,8 @@ qsub -A ATPESC2014 -q Q.ATPESC -O zsplit -n $((128/8)) --mode c8 --proccount 128
   * Setup <pre>
 cd $HOME/paals
 cp -r /projects/FASTMath/ATPESC-2014/examples/paals/ex5/ .
-tar -xzvf mesh.tar.gz</pre>
+cd ex5
+tar xzf mesh.tar.gz</pre>
   * Run PAALS<pre>
 qsub -A ATPESC2014 -q Q.ATPESC -O albany --proccount 1024 -n $((1024/16)) -t 30 --mode c16 ./Albany.exe</pre>
 * Examining results
