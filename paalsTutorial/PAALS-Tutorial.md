@@ -24,7 +24,7 @@
     * [SimModSuite]
     * [SimModeler]
   * Algorithms
-* Link to the source code
+* Source code
   * <code>/projects/FASTMath/ATPESC-2014/install/scorec/src/generate.cc</code>
 * Example data files
   * Executable: <code>/projects/FASTMath/ATPESC-2014/install/scorec/bin/generate</code>
@@ -72,7 +72,7 @@ qsub -A ATPESC2014 -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 10 ./g
   * Algorithms
     * [Multi-level graph partitioning]
     * [Recursive Inertial Bisection (RIB)]
-* Link to the source code
+* Source code
   * <code>/projects/FASTMath/ATPESC-2014/install/scorec/src/zsplit.cc</code>
 * Example data files
   * Executable: <code>/projects/FASTMath/ATPESC-2014/installs/paals/zsplit</code>
@@ -123,7 +123,7 @@ qsub -A ATPESC2014 -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 20 ./z
   * Input files: <code>/projects/FASTMath/ATPESC-2014/examples/paals/ex5/</code>
   * Output files: <code>/projects/FASTMath/ATPESC-2014/examples/paals/ex5/out/</code>
 * Executing the example
-  * Execution time: 30 mins 
+  * Execution time: 20 mins 
   * Number of cores: 1024
   * Setup <pre>
 cd $HOME/paals
