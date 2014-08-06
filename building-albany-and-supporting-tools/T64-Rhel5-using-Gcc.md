@@ -1,3 +1,10 @@
+This set of build instructions builds the `tpetra` branch of Albany in 64 bit mode,
+in other words with support of a > 2.1 billion word address space to handle problems
+with very large numbers of degrees of freedom.
+
+The compilers are gcc 4.7.2, OpenMPI 1.6.5, and RHEL 5 linux.
+
+
 # Build supporting packages
 
 Trilinos requires a set of "third party libraries" (TPLs) to support Albany. The actual libraries needed
@@ -164,7 +171,6 @@ Trilinos build process. The commands to do this are
 		BUILD_DIR=`pwd`
 		INSTALL_DIR=/usr/local/trilinos/MPI_REL_64
 		BOOST_DIR=/usr/local
-		HWLOC_PATH=/usr/local
 		MPI_BASE_DIR=/usr/local
 		NETCDF=/usr/local/parallel
 		HDFDIR=/usr/local/parallel
@@ -172,8 +178,8 @@ Trilinos build process. The commands to do this are
 		PARMETISDIR=/usr/local/parmetis-4.0.3
 		SUPERLUDIR=/usr/local/SuperLU_4.3
 		MKL_PATH=/opt/intel
-		LABLAS_LIBRARY_DIRS="$MKL_PATH/mkl/lib"
-		LABLAS_LIBRARY_NAMES="mkl_intel_ilp64;mkl_sequential;mkl_core;pthread"
+		LABLAS_LIBRARY_DIRS="$MKL_PATH/mkl/lib/intel64;/usr/lib64"
+		LABLAS_LIBRARY_NAMES="mkl_intel_lp64;mkl_gnu_thread;mkl_core;pthread"
 		
 		export BOOST_ROOT=$BOOST_DIR
 		EXTRA_ARGS=$@
@@ -200,10 +206,6 @@ Trilinos build process. The commands to do this are
 		    -D Trilinos_ENABLE_KokkosCompat:BOOL=ON \
 		    -D TPL_ENABLE_Pthread:BOOL=ON \
 		    -D TPL_ENABLE_Matio:BOOL=OFF \
-		    -D Kokkos_ENABLE_HWLOC:BOOL=ON \
-		    -D TPL_ENABLE_HWLOC:BOOL=ON \
-		    -D HWLOC_INCLUDE_DIRS:PATH=$HWLOC_PATH/include \
-		    -D HWLOC_LIBRARY_DIRS:PATH=$HWLOC_PATH/lib \
 		\
 		    -D CMAKE_VERBOSE_MAKEFILE:BOOL=OFF \
 		    -D Trilinos_VERBOSE_CONFIGURE:BOOL=OFF \
@@ -249,6 +251,10 @@ Trilinos build process. The commands to do this are
 		\
 		$EXTRA_ARGS \
 		${TRILINOS_HOME}
+
+NOTE: Please make sure you use the 32 bit Intel library `mkl_intel_lp64`, NOT the 64 bit version `mkl_intel_ilp64`. Both
+Lapack and Blas functions are called within Albany's local (on rank) address space, which is the local ordinal (LO) size,
+typically `int`.
 
 To build Trilinos, use an out-of-source build. I usually make a build directory that matches the configuration of
 Trilinos that I am building in the Trilinos root directory:

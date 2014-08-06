@@ -47,24 +47,20 @@ qsub -A ATPESC14 -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 10 ./gen
 </pre>
 * Expected/Sample Output 
   * See <code>out/out.txt</code> 
+  * The partition produced by mesh generation may have nearly an equal number of elements per-part, but those parts have small disconnected components, a high surface area, and each part has many neighboring parts.  Follow the instructions in Exercise 2 to visualize the partition.  In Exercise 3 the partition will be improved.  <table><caption align="bottom">Parts 0-15 of initial 128 part partitioning of 13 million element mesh of upright model.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"></a></td></tr></table> 
 
 ## Exercise 2 - *Optional* - Mesh Visualization
-<table align="right">
-<caption align="bottom">Parts 0-15 of initial 128 part partitioning of 13 million element mesh of upright model.</caption>
-<tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"></a></td></tr></table> 
-
 * Download ParaView
   * Download [ParaView]
   * Transfer the <code>*vtu</code> directory to your machine 
   * Load the mesh
     * Select the folder icon in the top left then browse to your home directory and select one of the <code>*vtu/m.pvtu</code> files.  
-    * Click 'Apply' to render.
-    * Click '
-  * Expected/Sample Output 
-    * Each part is shaded with a different color.  Note how structured the geometric partitioning is compared to the graph based partitions.
+    * Click 'Apply' to render. 
+    * Select 'Surface With Edges' as shown. <table><caption align="bottom">Enabling edge rendering in Paraview.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/showEdges.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/showEdges.png"></a></td></tr></table> 
+    * Select 'apf_parts' to color the mesh elements by their part id. <table><caption align="bottom">Enabling part id coloring in Paraview.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/colorParts.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/colorParts.png"></a></td></tr></table> 
+    * Click 'Apply' to render. 
 
 ## Exercise 3 - Partitioning
-
 * Demonstrates
   * SCOREC API interfacing with Zoltan to control mesh partitioning
   * Software
