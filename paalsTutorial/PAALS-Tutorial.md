@@ -49,7 +49,8 @@ qsub -A ATPESC2014 -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 10 ./g
 </pre>
 * Expected/Sample Output 
   * See <code>out/out.txt</code> 
-  * The partition used by parallel mesh generation is balanced for its procedures.  This partition has an unequal number of elements per-part, small disconnected components, a high surface area, and each part has many neighboring parts - qualities not desired for most analysis codes.  Follow the instructions in Exercise 2 to visualize the partition (_optional_).  In Exercise 3 the partition will be improved.  <table><caption align="bottom">Parts 0-15 of initial 128 part partitioning of 13 million element mesh of upright model.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"></a></td></tr></table> 
+  * The partition used by parallel mesh generation is balanced for its procedures.  The image below shows 16 of its parts.  <table><caption align="bottom">Parts 0-15 of initial 128 part partitioning of 13 million element mesh of upright model.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"></a></td></tr></table> In this figure parts appear to be fragmented (small disconnected components) and have a high part surface area - undesirable qualities for most analysis codes.  Follow the instructions in Exercise 2 to visualize the partition (_optional_).  
+  * In Exercise 3 the mesh will be re-partitioned and the subsequent change to partition qualities computed.
 
 ## Exercise 2 - *Optional* - Mesh Visualization
 * Download ParaView
