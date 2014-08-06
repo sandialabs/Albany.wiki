@@ -24,7 +24,7 @@
     * [SimModSuite]
     * [SimModeler]
   * Algorithms
-* Source code
+* Link to the source code
   * <code>/projects/FASTMath/ATPESC-2014/install/scorec/src/generate.cc</code>
 * Example data files
   * Executable: <code>/projects/FASTMath/ATPESC-2014/install/scorec/bin/generate</code>
@@ -72,7 +72,7 @@ qsub -A ATPESC2014 -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 10 ./g
   * Algorithms
     * [Multi-level graph partitioning]
     * [Recursive Inertial Bisection (RIB)]
-* Source code
+* Link to the source code
   * <code>/projects/FASTMath/ATPESC-2014/install/scorec/src/zsplit.cc</code>
 * Example data files
   * Executable: <code>/projects/FASTMath/ATPESC-2014/installs/paals/zsplit</code>
@@ -102,6 +102,18 @@ qsub -A ATPESC2014 -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 20 ./z
 ## Exercise 5 - Adaptive J2 Plasticity
 <table align="right"><caption align="bottom">Initial curved mesh with 170k tets (left) and detail of mesh (right).</caption> <tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upQuadInit_wbox.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upQuadInit_wbox.png"></a></td> <td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upQuadInit_detail.png"><img style='border:1px solid red' width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upQuadInit_detail.png"></a></td></tr> </table> 
 
+* Problem Description
+  * Upright geometry
+  * Boundary conditions:
+    * Max y face: Zero x,y, and z displacement
+    * Min y face: Applied y displacement over 5 load steps
+      * u_y = {-.001,-.002,-.003,-.004,-.005}
+  * Maximum strain of 2.5% in y-direction
+  * J2 Plasticity Model (isotropic hardening)
+    * Elastic Modulus: 1 GPa
+    * Poisson's Ratio: 0.3
+    * Yield Strength: 50 MPa
+    * Hardening Modulus: 100 Mpa
 * Demonstrates
   * PAALS adaptive loop using a plasticity model
   * Software
@@ -114,7 +126,6 @@ qsub -A ATPESC2014 -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 20 ./z
         * [Zoltan]
         * [ParMetis]
   * Features
-    * J2 Plasticity
     * Quadratic mesh adaptation
     * SPR based error estimation
     * Transfer of history dependent state variables
@@ -123,7 +134,7 @@ qsub -A ATPESC2014 -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 20 ./z
   * Input files: <code>/projects/FASTMath/ATPESC-2014/examples/paals/ex5/</code>
   * Output files: <code>/projects/FASTMath/ATPESC-2014/examples/paals/ex5/out/</code>
 * Executing the example
-  * Execution time: 20 mins 
+  * Execution time: 30 mins 
   * Number of cores: 1024
   * Setup <pre>
 cd $HOME/paals
