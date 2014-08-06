@@ -1,5 +1,6 @@
 [SimModSuite]: http://www.simmetrix.com/products/SimulationModelingSuite/main.html
 [SimModeler]: http://www.simmetrix.com/products/SimulationApplicationSuite/SimModeler/SimModeler.html
+[Parallel Mesh Generation]: http://www.scorec.rpi.edu/REPORTS/2011-2.pdf
 [ATPESCDIR]: /projects/FASTMath/ATPESC-2014/
 [ParaView]: http://www.paraview.org/paraview/resources/software.php
 [SCOREC]: https://github.com/SCOREC/core
@@ -24,6 +25,7 @@
     * [SimModSuite]
     * [SimModeler]
   * Algorithms
+    * [Parallel Mesh Generation]
 * Source code
   * <code>/projects/FASTMath/ATPESC-2014/install/scorec/src/generate.cc</code>
 * Example data files
