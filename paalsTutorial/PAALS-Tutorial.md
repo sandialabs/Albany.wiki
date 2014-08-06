@@ -61,7 +61,7 @@ qsub -A ATPESC14 -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 10 ./gen
     * Click 'Apply' to render. 
 
 ## Exercise 3 - Partitioning
-<table align="right"><caption align="bottom">Partition of 13 million element mesh of upright model from 128 parts (left) to 512 parts (middle and right) using Zoltan's interface to ParMETIS.  Parts 0-63 are shown.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"></a></td><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64.png"></a></td><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64noMdl.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64noMdl.png"></a></td></tr></table>
+<table align="right"><caption align="bottom">Partition of 13 million element mesh of upright model from 128 parts (left - parts 0-15 shown) to 512 parts (middle and right - parts 0-63 shown) using Zoltan's interface to ParMETIS.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"></a></td><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64.png"></a></td><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64noMdl.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64noMdl.png"></a></td></tr></table>
 * Demonstrates
   * SCOREC API interfacing with Zoltan to control mesh partitioning
   * Software
@@ -94,7 +94,7 @@ qsub -A FASTMATH -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 20 /proj
   * See <code>out/out.txt</code> 
 * Examining results
   * Partition quality statistics are output for the initial partition and the final partition; respectively marked with 'Pre' and 'Post'.  The number of disconnected components, neighbors, and shared vertices have all decreased with the Zoltan partition.  Also note the reduction of the 175% (2.75) element imbalance to 5% (1.05).  
-  * _Optional_ Transfer the <code>*vtu</code> files as was done in Exercise 2.  Note the differences in shape and connectedness between the initial partition and the Zoltan/ParMETIS partition.
+  * _Optional_ - Transfer the <code>*vtu</code> files as was done in Exercise 2.  Note the differences in shape and connectedness between the initial partition and the Zoltan/ParMETIS partition.
 
 ## Exercise 4 - J2 Plasticity
 
