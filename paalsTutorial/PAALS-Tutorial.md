@@ -74,13 +74,12 @@ qsub -A ATPESC14 -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 10 ./gen
     * [Recursive Inertial Bisection (RIB)]
 * Link to the source code
   * <code>/projects/FASTMath/ATPESC-2014/install/scorec/src/zsplit.cc</code>
-  * <code>/projects/FASTMath/ATPESC-2014/install/scorec/src/split.cc</code>
 * Example data files
   * Executable: <code>/projects/FASTMath/ATPESC-2014/installs/paals/zsplit</code>
   * Input files: <code>/projects/FASTMath/ATPESC-2014/examples/paals/ex3</code>
   * Output files: <code>/projects/FASTMath/ATPESC-2014/examples/paals/ex3/out/</code>
 * Executing the example
-  * Execution time: ~5 mins per tool
+  * Execution time: ~5 mins
   * Number of cores: 128
   * Setup <pre>
 cd $HOME/paals
