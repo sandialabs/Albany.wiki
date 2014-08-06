@@ -61,9 +61,7 @@ qsub -A ATPESC14 -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 10 ./gen
     * Click 'Apply' to render. 
 
 ## Exercise 3 - Partitioning
-<table align="right">
-<caption align="bottom">Partition of 13 million element mesh of upright model to 512 parts from 128 parts using Zoltan/ParMETIS.  Parts 0-63 are shown.</caption>
-<tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64.png"></a></td></tr><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64noMdl.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64noMdl.png"></a></td></tr></table>
+<table align="right"><caption align="bottom">Partition of 13 million element mesh of upright model to 512 parts from 128 parts using Zoltan/ParMETIS.  Parts 0-63 are shown.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64.png"></a></td><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64noMdl.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64noMdl.png"></a></td></tr></table>
 * Demonstrates
   * SCOREC API interfacing with Zoltan to control mesh partitioning
   * Software
