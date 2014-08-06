@@ -49,8 +49,10 @@ qsub -A ATPESC2014 -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 10 ./g
 </pre>
 * Expected/Sample Output 
   * See <code>out/out.txt</code> 
-  * The partition used by parallel mesh generation is balanced for its procedures.  The image below shows 16 of the 128 parts.  <table><caption align="bottom">Parts 0-15 of initial 128 part partitioning of 13 million element mesh of upright model.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"></a></td></tr></table> In this figure parts appear to be fragmented (small disconnected components) and have a high part surface area - undesirable qualities for most analysis codes.  Follow the instructions in Exercise 2 to visualize the partition (_optional_).  
+* Examining results
+  * The partition used by parallel mesh generation is balanced for its procedures.  The image below shows 16 of the 128 parts.  <table><caption align="bottom">Parts 0-15 of initial 128 part partitioning of 13 million element mesh of upright model.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"></a></td></tr></table> In this figure parts appear to be fragmented (small disconnected components) and have a high part surface area - undesirable qualities for most analysis codes.  
   * In Exercise 3 the mesh will be re-partitioned and the subsequent change to partition qualities computed.
+  * _Optional_ - Follow Exercise 2 to visualize the partition.
 
 ## Exercise 2 - *Optional* - Mesh Visualization
 * Download ParaView
@@ -69,12 +71,10 @@ qsub -A ATPESC2014 -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 10 ./g
   * SCOREC API interfacing with Zoltan to control mesh partitioning
   * Software
     * [SCOREC]
-    * [ParMA]
     * [Zoltan]
     * [ParMetis]
   * Algorithms
     * [Multi-level graph partitioning]
-    * [Recursive Inertial Bisection (RIB)]
 * Source code
   * <code>/projects/FASTMath/ATPESC-2014/install/scorec/src/zsplit.cc</code>
 * Example data files
@@ -84,6 +84,7 @@ qsub -A ATPESC2014 -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 10 ./g
 * Executing the example
   * Execution time: ~5 mins
   * Number of cores: 128
+  * Number of nodes: 16
   * Setup <pre>
 cd $HOME/paals
 cp -r /projects/FASTMath/ATPESC-2014/examples/paals/ex3 .
@@ -137,8 +138,9 @@ qsub -A ATPESC2014 -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 20 ./z
   * Input files: <code>/projects/FASTMath/ATPESC-2014/examples/paals/ex5/</code>
   * Output files: <code>/projects/FASTMath/ATPESC-2014/examples/paals/ex5/out/</code>
 * Executing the example
-  * Execution time: 30 mins 
+  * Execution time: 20 mins 
   * Number of cores: 1024
+  * Number of nodes: 64
   * Setup <pre>
 cd $HOME/paals
 cp -r /projects/FASTMath/ATPESC-2014/examples/paals/ex5/ .
@@ -149,12 +151,6 @@ qsub -A ATPESC2014 -q Q.ATPESC --proccount 1024 -n $((1024/16)) -t 30 --mode c16
   * See <code>out/out.txt</code>
 * Examining results
   * Load the out.vtd file following Exercise 2 to visualize the analysis output.  Note, loading the out.vtd file loads all five time steps.  The time steps can be controlled using the controls shown below. <table><caption align="bottom">Paraview step controls.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/vcrControls.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/vcrControls.png"></a></td></tr></table> 
-
-| **1** | **2** | **3** | **4** | **5** |
-|:--:|:--:|:--:|:--:|:--:|
-|<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0001.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0001.jpg"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0002.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0002.jpg"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0003.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0003.jpg"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0004.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0004.jpg"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0005.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0005.jpg"></a>|
-
-Model deformation at the first five load steps of adaptive loop.  The partitioning of the mesh is shown in each figure with the mesh element color assignment.
 
 | **1** | **2** | **3** | **4** | **5** |
 |:--:|:--:|:--:|:--:|:--:|
