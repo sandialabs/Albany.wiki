@@ -1,23 +1,37 @@
 [SimModSuite]: http://www.simmetrix.com/products/SimulationModelingSuite/main.html
 [SimModeler]: http://www.simmetrix.com/products/SimulationApplicationSuite/SimModeler/SimModeler.html
 [ATPESCDIR]: /projects/FASTMath/ATPESC-2014/
+[ParaView]: http://www.paraview.org/paraview/resources/software.php
+[SCOREC]: https://github.com/SCOREC/core
+[ParMA]: http://www.fastmath-scidac.org/research/parma-unstructured-mesh-partitioning-using-adjacencies.html
+[Zoltan]: http://www.cs.sandia.gov/Zoltan/
+[ParMetis]: http://glaros.dtc.umn.edu/gkhome/views/metis
+[Multi-level graph partitioning]: http://glaros.dtc.umn.edu/gkhome/node/110)
+[Recursive Inertial Bisection (RIB)]: http://www.cs.sandia.gov/Zoltan/ug_html/ug_alg_rib.html)
+[PAALS]: http://www.fastmath-scidac.org/research/parallel-albany-adaptive-loop-scorec.html
+[Albany]: https://gahansen.github.io/Albany/
+[Trilinos]: http://trilinos.sandia.gov/
+[MeshAdapt]: http://www.fastmath-scidac.org/research/meshadapt-unstructured-high-order-mesh-adaptation-procedure.html
 
 ## Exercise 1 - Parallel Mesh Generation 
+<table align="right">
+<caption align="bottom">Suspension upright from the RPI Formula Hybrid race car.</caption>
+<tr><td><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/uprightMdl.png"></td></tr></table> 
+
 * Demonstrates
-  * Simmetrix Parallel Mesh Generation
+  * Parallel unstructured mesh generation of 13 million element mesh on a complex geometric model.
   * Software
     * [SimModSuite]
     * [SimModeler]
   * Algorithms
 * Link to the source code
   * <code>/projects/FASTMath/ATPESC-2014/install/scorec/src/generate.cc</code>
-  * <code>/projects/FASTMath/ATPESC-2014/install/scorec/src/render.cc</code>
 * Example data files
   * Executable: <code>/projects/FASTMath/ATPESC-2014/install/scorec/bin/generate</code>
   * Input files: <code>/projects/FASTMath/ATPESC-2014/examples/paals/ex1/upright.smd</code>
-  * Output files: <code>/projects/FASTMath/ATPESC-2014/examples/paals/ex1/out.tar.gz</code>
+  * Output files: <code>/projects/FASTMath/ATPESC-2014/examples/paals/ex1/out/</code>
 * Executing the example
-  * Execution time: 6 mins 
+  * Execution time: ~6 minutes 
   * Number of cores: 128
   * Number of nodes: 16
   * Setup
@@ -29,22 +43,23 @@ cd ex1
 </pre>
   * Run the mesh generation tools and write scorec mesh files and paraview files.
 <pre>
-qsub -A ATPESC14 -q ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 10 ./generate upright.smd 13M
+qsub -A ATPESC14 -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 10 ./generate upright.smd 13M
 </pre>
 * Expected/Sample Output 
-  * See <code>out.txt</code> 
+  * See <code>out/out.txt</code> 
 
-## Exercise 2 - Mesh Visualization
+## Exercise 2 - *Optional* - Mesh Visualization
 <table align="right">
-<caption align="bottom">190k element mesh of upright model.</caption>
-<tr><td><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/uprightMesh190k.png"></td></tr>
-</table> 
+<caption align="bottom">Parts 0-15 of initial 128 part partitioning of 13 million element mesh of upright model.</caption>
+<tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"></a></td></tr></table> 
+
 * Download ParaView
-  * [Download ParaView](http://www.paraview.org/paraview/resources/software.php)
-  * Transfer the <code>*VTK</code> directories to your machine 
-  * Load all three meshes
-    * Select the folder icon in the top left then browse to your home directory and select one of the <code>*VTK/.pvtu</code> files.  
-    * Click 'Apply' to display the mesh.
+  * Download [ParaView]
+  * Transfer the <code>*vtu</code> directory to your machine 
+  * Load the mesh
+    * Select the folder icon in the top left then browse to your home directory and select one of the <code>*vtu/m.pvtu</code> files.  
+    * Click 'Apply' to render.
+    * Click '
   * Expected/Sample Output 
     * Each part is shaded with a different color.  Note how structured the geometric partitioning is compared to the graph based partitions.
 
@@ -53,15 +68,16 @@ qsub -A ATPESC14 -q ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 10 ./gener
 * Demonstrates
   * SCOREC API interfacing with Zoltan to control mesh partitioning
   * Software
-    * [SCOREC](https://github.com/SCOREC/core)      
-    * [ParMA](http://www.fastmath-scidac.org/research/parma-unstructured-mesh-partitioning-using-adjacencies.html)
-    * [Zoltan](http://www.cs.sandia.gov/Zoltan/)
-    * [ParMetis](http://glaros.dtc.umn.edu/gkhome/views/metis)
+    * [SCOREC]
+    * [ParMA]
+    * [Zoltan]
+    * [ParMetis]
   * Algorithms
-    * [Multi-level graph partitioning](http://glaros.dtc.umn.edu/gkhome/node/110)
-    * [Recursive Inertial Bisection (RIB)](http://www.cs.sandia.gov/Zoltan/ug_html/ug_alg_rib.html)
+    * [Multi-level graph partitioning]
+    * [Recursive Inertial Bisection (RIB)]
 * Link to the source code
-  * test/zsplit.cc
+  * <code>/projects/FASTMath/ATPESC-2014/install/scorec/src/zsplit.cc</code>
+  * <code>/projects/FASTMath/ATPESC-2014/install/scorec/src/split.cc</code>
 * Example data files
   * Executable: <code>/some/path/paals/bin/zsplit</code>
   * Input files: <code>/some/path/paals/ex1/someMesh.tar.gz</code>
@@ -86,17 +102,21 @@ tar xzf afosr_60e3tets_2p.tar.gz
 ## Exercise 4 - J2 Plasticity
 
 ## Exercise 5 - Adaptive J2 Plasticity
+<table align="right"><caption align="bottom">Initial curved mesh with 170k tets (left) and detail of mesh (right).</caption> <tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upQuadInit_wbox.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upQuadInit_wbox.png"></a></td> <td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upQuadInit_detail.png"><img style='border:1px solid red' width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upQuadInit_detail.png"></a></td></tr> </table> 
+
+
+
 * Demonstrates
   * PAALS adaptive loop using a plasticity model
   * Software
-    * [PAALS](http://www.fastmath-scidac.org/research/parallel-albany-adaptive-loop-scorec.html)
-      * [Albany](https://gahansen.github.io/Albany/)
-        * [Trilinos](http://trilinos.sandia.gov/)
-      * [SCOREC](https://github.com/SCOREC/core)
-        * [MeshAdapt](http://www.fastmath-scidac.org/research/meshadapt-unstructured-high-order-mesh-adaptation-procedure.html)
-        * [ParMA](http://www.fastmath-scidac.org/research/parma-unstructured-mesh-partitioning-using-adjacencies.html)
-        * [Zoltan](http://www.cs.sandia.gov/Zoltan/)
-        * [ParMetis](http://glaros.dtc.umn.edu/gkhome/views/metis)
+    * [PAALS]
+      * [Albany]
+        * [Trilinos]
+      * [SCOREC]
+        * [MeshAdapt]
+        * [ParMA]
+        * [Zoltan]
+        * [ParMetis]
   * Algorithms
     * one
     * two
