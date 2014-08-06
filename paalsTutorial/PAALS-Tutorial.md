@@ -43,7 +43,7 @@ cd ex1
 </pre>
   * Run the mesh generation tools and write scorec mesh files and paraview files.
 <pre>
-qsub -A ATPESC14 -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 10 ./generate upright.smd 13M
+qsub -A ATPESC2014 -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 10 ./generate upright.smd 13M
 </pre>
 * Expected/Sample Output 
   * See <code>out/out.txt</code> 
@@ -87,7 +87,7 @@ cp -r /projects/FASTMath/ATPESC-2014/examples/paals/ex3/ .
 </pre>
   * Run the partitioning tools and write Parview (<code>*vtu</code>) files.<pre>
 cd $HOME/paals/ex3
-qsub -A FASTMATH -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 20 /projects/FASTMath/ATPESC-2014/installs/paals/zsplit upright.smd 13M/ 13M512p 4
+qsub -A ATPESC2014 -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 20 /projects/FASTMath/ATPESC-2014/installs/paals/zsplit upright.smd 13M/ 13M512p 4
 </pre>
 * Expected/Sample Output 
   * See <code>out/out.txt</code> 
@@ -127,7 +127,7 @@ qsub -A FASTMATH -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 20 /proj
 cd $HOME/paals
 cp -r /projects/FASTMath/ATPESC-2014/examples/paals/ex5/ .
 tar -xzvf mesh.tar.gz
-qsub -A FASTMath -q Q.ATPESC --proccount 1024 -n $((1024/16)) -t 30 \
+qsub -A ATPESC2014 -q Q.ATPESC --proccount 1024 -n $((1024/16)) -t 30 \
 --mode c16 /projects/FASTMath/ATPESC-2014/install/paals/Albany.exe
 </pre>
 
