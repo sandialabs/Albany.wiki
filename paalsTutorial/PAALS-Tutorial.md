@@ -45,11 +45,10 @@ cd ex1
 </pre>
   * Run the mesh generation tools and write scorec mesh files and paraview files.
 <pre>
-qsub -A ATPESC2014 -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 10 ./generate upright.smd 13M
+qsub -A ATPESC2014 -q Q.ATPESC -O generate -n $((128/8)) --mode c8 --proccount 128 -t 10 ./generate upright.smd 13M
 </pre>
-* Expected/Sample Output 
-  * See <code>out/out.txt</code> 
 * Examining results
+  * Compare generate.output to <code>out/out.txt</code>.
   * The partition used by parallel mesh generation is balanced for its procedures.  The image below shows 16 of the 128 parts.  <table><caption align="bottom">Parts 0-15 of initial 128 part partitioning of 13 million element mesh of upright model.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"></a></td></tr></table> In this figure parts appear to be fragmented (small disconnected components) and have a high part surface area - undesirable qualities for most analysis codes.  
   * In Exercise 3 the mesh will be re-partitioned and the subsequent change to partition qualities computed.
   * _Optional_ - Follow Exercise 2 to visualize the partition.
@@ -93,11 +92,10 @@ tar xzf 13M.tar.gz
 </pre>
   * Run the partitioning tools and write Parview (<code>*vtu</code>) files.<pre>
 cd $HOME/paals/ex3
-qsub -A ATPESC2014 -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 20 ./zsplit upright.smd 13M/ 13M512p 4
+qsub -A ATPESC2014 -q Q.ATPESC -O zsplit -n $((128/8)) --mode c8 --proccount 128 -t 20 ./zsplit upright.smd 13M/ 13M512p 4
 </pre>
-* Expected/Sample Output 
-  * See <code>out/out.txt</code> 
 * Examining results
+  * Compare zsplit.output to <code>out/out.txt</code>.
   * Partition quality statistics are output for the initial partition and the final partition; respectively marked with 'Pre' and 'Post'.  The number of disconnected components, neighbors, and shared vertices have all decreased with the Zoltan partition.  Also note the reduction of the 175% (2.75) element imbalance to 5% (1.05).  
   * _Optional_ - Transfer the <code>*vtu</code> files as was done in Exercise 2.  Note the differences in shape and connectedness between the initial partition and the Zoltan/ParMETIS partition.
 
@@ -146,10 +144,9 @@ cd $HOME/paals
 cp -r /projects/FASTMath/ATPESC-2014/examples/paals/ex5/ .
 tar -xzvf mesh.tar.gz</pre>
   * Run PAALS<pre>
-qsub -A ATPESC2014 -q Q.ATPESC --proccount 1024 -n $((1024/16)) -t 30 --mode c16 ./Albany.exe</pre>
-* Expected/Sample Output
-  * See <code>out/out.txt</code>
+qsub -A ATPESC2014 -q Q.ATPESC -O albany --proccount 1024 -n $((1024/16)) -t 30 --mode c16 ./Albany.exe</pre>
 * Examining results
+  * Compare albany.output to <code>out/out.txt</code>.
   * Load the out.vtd file following Exercise 2 to visualize the analysis output.  Note, loading the out.vtd file loads all five time steps.  The time steps can be controlled using the controls shown below. <table><caption align="bottom">Paraview step controls.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/vcrControls.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/vcrControls.png"></a></td></tr></table> 
 
 | **1** | **2** | **3** | **4** | **5** |
