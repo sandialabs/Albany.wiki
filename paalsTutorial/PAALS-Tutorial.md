@@ -61,6 +61,9 @@ qsub -A ATPESC14 -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 10 ./gen
     * Click 'Apply' to render. 
 
 ## Exercise 3 - Partitioning
+<table align="right">
+<caption align="bottom">Partition of 13 million element mesh of upright model to 512 parts from 128 parts using Zoltan/ParMETIS.  Parts 0-63 are shown.</caption>
+<tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64.png"></a></td></tr><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64noMdl.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64noMdl.png"></a></td></tr></table>
 * Demonstrates
   * SCOREC API interfacing with Zoltan to control mesh partitioning
   * Software
@@ -75,25 +78,23 @@ qsub -A ATPESC14 -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 10 ./gen
   * <code>/projects/FASTMath/ATPESC-2014/install/scorec/src/zsplit.cc</code>
   * <code>/projects/FASTMath/ATPESC-2014/install/scorec/src/split.cc</code>
 * Example data files
-  * Executable: <code>/some/path/paals/bin/zsplit</code>
-  * Input files: <code>/some/path/paals/ex1/someMesh.tar.gz</code>
-  * Output files: <code>/some/path/paals/ex1/output/</code>
+  * Executable: <code>/projects/FASTMath/ATPESC-2014/installs/paals/zsplit</code>
+  * Input files: <code>/projects/FASTMath/ATPESC-2014/examples/paals/ex3</code>
+  * Output files: <code>/projects/FASTMath/ATPESC-2014/examples/paals/ex3/out/</code>
 * Executing the example
-  * Execution time: 1-2 mins per tool
-  * Number of cores: XYZ
-  * Setup UPDATE THIS <pre> 
-soft delete +mpiwrapper-gcc
-soft add +mpiwrapper-xl
-mkdir $HOME/pumi
-cd $HOME/pumi
-cp -r /gpfs/vesta-fs0/projects/FASTMath/examples/pumi/ex1 .
-cd ex1
-tar xzf afosr_60e3tets_2p.tar.gz 
+  * Execution time: ~5 mins per tool
+  * Number of cores: 128
+  * Setup <pre>
+cd $HOME/paals
+cp -r /projects/FASTMath/ATPESC-2014/examples/paals/ex3/ .
 </pre>
-  * Run the partitioning tools and write Parview (<code>*VTK/*vtu</code>) files.
+  * Run the partitioning tools and write Parview (<code>*vtu</code>) files.<pre>
+cd $HOME/paals/ex3
+qsub -A FASTMATH -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 20 /projects/FASTMath/ATPESC-2014/installs/paals/zsplit upright.smd 13M/ 13M512p 4
+</pre>
 * Expected/Sample Output 
 * Examining results
-  * Transfer the <code>*vtu</code> files as was done in [[Exercise 2]].  Note the differences between the three partitioning methods in the final mesh imbalance and the execution time
+  * Transfer the <code>*vtu</code> files as was done in Exercise 2.  Note the differences between the initial partition and the Zoltan/ParMETIS partition.
 
 ## Exercise 4 - J2 Plasticity
 
