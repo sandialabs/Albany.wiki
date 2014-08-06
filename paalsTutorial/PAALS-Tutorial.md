@@ -100,8 +100,6 @@ qsub -A FASTMATH -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 20 /proj
 ## Exercise 5 - Adaptive J2 Plasticity
 <table align="right"><caption align="bottom">Initial curved mesh with 170k tets (left) and detail of mesh (right).</caption> <tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upQuadInit_wbox.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upQuadInit_wbox.png"></a></td> <td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upQuadInit_detail.png"><img style='border:1px solid red' width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upQuadInit_detail.png"></a></td></tr> </table> 
 
-
-
 * Demonstrates
   * PAALS adaptive loop using a plasticity model
   * Software
@@ -113,20 +111,24 @@ qsub -A FASTMATH -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 20 /proj
         * [ParMA]
         * [Zoltan]
         * [ParMetis]
-  * Algorithms
-    * one
-    * two
-* Link to the source code
-  * test/foo.c
+  * Features
+    * J2 Plasticity
+    * Quadratic mesh adaptation
+    * SPR based error estimation
+    * Transfer of history dependent state variables
 * Example data files
-  * Executable: <code>/projects/FASTMath/ATPESC-2014/paals/bin/albany</code>
-  * Input files: <code>/projects/FASTMath/ATPESC-2014/paals/ex4/j2Adapt.tar.gz</code>
-  * Output files: <code>/projects/FASTMath/ATPESC-2014/paals/ex4/output/</code>
+  * Executable: <code>/projects/FASTMath/ATPESC-2014/install/paals/Albany.exe</code>
+  * Input files: <code>/projects/FASTMath/ATPESC-2014/examples/paals/ex5/</code>
+  * Output files: <code>/projects/FASTMath/ATPESC-2014/examples/paals/ex5/out/</code>
 * Executing the example
   * Execution time: 30 mins 
-  * Number of cores: 256
-  * Setup UPDATE THIS <pre> 
-tar xzf afosr_60e3tets_2p.tar.gz 
+  * Number of cores: 1024
+  * Setup <pre>
+cd $HOME/paals
+cp -r /projects/FASTMath/ATPESC-2014/examples/paals/ex5/ .
+tar -xzvf mesh.tar.gz
+qsub -A FASTMath -q Q.ATPESC --proccount 1024 -n $((1024/16)) -t 30 \
+--mode c16 /projects/FASTMath/ATPESC-2014/install/paals/Albany.exe
 </pre>
 
 | **0** | **1** | **2** |
