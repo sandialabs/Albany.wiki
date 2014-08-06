@@ -47,7 +47,7 @@ qsub -A ATPESC14 -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 10 ./gen
 </pre>
 * Expected/Sample Output 
   * See <code>out/out.txt</code> 
-  * The partition produced by mesh generation have an unequal number of elements per-part, small disconnected components, a high surface area, and each part has many neighboring parts.  Follow the instructions in Exercise 2 to visualize the partition (_Optional_).  In Exercise 3 the partition will be improved.  <table><caption align="bottom">Parts 0-15 of initial 128 part partitioning of 13 million element mesh of upright model.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"></a></td></tr></table> 
+  * The partition produced by mesh generation have an unequal number of elements per-part, small disconnected components, a high surface area, and each part has many neighboring parts.  Follow the instructions in Exercise 2 to visualize the partition (_optional_).  In Exercise 3 the partition will be improved.  <table><caption align="bottom">Parts 0-15 of initial 128 part partitioning of 13 million element mesh of upright model.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"></a></td></tr></table> 
 
 ## Exercise 2 - *Optional* - Mesh Visualization
 * Download ParaView
