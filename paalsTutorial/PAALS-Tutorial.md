@@ -142,6 +142,10 @@ cp -r /projects/FASTMath/ATPESC-2014/examples/paals/ex5/ .
 tar -xzvf mesh.tar.gz</pre>
   * Run PAALS<pre>
 qsub -A ATPESC2014 -q Q.ATPESC --proccount 1024 -n $((1024/16)) -t 30 --mode c16 ./Albany.exe</pre>
+* Expected/Sample Output
+  * See <code>out/out.txt</code>
+* Examining results
+  * Load the out.vtd file following Exercise 2 to visualize the analysis output.  Note, loading the out.vtd file loads all five time steps.  The time steps can be controlled using the controls shown below. <table><caption align="bottom">Paraview step controls.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/vcrControls.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/vcrControls.png"></a></td></tr></table> 
 
 | **1** | **2** | **3** | **4** | **5** |
 |:--:|:--:|:--:|:--:|:--:|
