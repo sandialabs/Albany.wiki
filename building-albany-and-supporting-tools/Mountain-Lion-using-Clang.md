@@ -113,14 +113,6 @@
 		cd SRC
 		cp *.h /usr/local/xcode/SuperLU_4.3/include		
 
-## Build HWLOC
-
-* Version 1.8
-
-		./configure CC=mpicc CXX=mpicxx --prefix=/usr/local/xcode
-		make -j 4
-		make install
-
 # Build Trilinos
 
 * do-configure script
@@ -129,9 +121,8 @@
 		#
 		export TRILINOS_HOME=/Users/gahanse/Codes/Trilinos
 		BUILD_DIR=`pwd`
-		INSTALL_DIR=/usr/local/trilinos/MPI_DBG
+		INSTALL_DIR=/usr/local/trilinos/MPI_REL
 		BOOST_DIR=/usr/local/xcode
-		HWLOC_PATH=/usr/local/xcode
 		MPI_BASE_DIR=/usr/local/xcode
 		NETCDF=/usr/local/intel/parallel
 		HDFDIR=/usr/local/intel/parallel
@@ -152,10 +143,6 @@
 		    -D CMAKE_BUILD_TYPE:STRING=RELEASE \
 		    -D Zoltan_ENABLE_ULONG_IDS:BOOL=ON \
 		    -D Teuchos_ENABLE_COMPLEX:BOOL=OFF \
-		    -D CMAKE_C_FLAGS:STRING="-wd161 -wd47" \
-		    -D CMAKE_CXX_FLAGS:STRING="-wd161 -wd47" \
-		    -D CMAKE_AR:STRING="xiar" \
-		    -D CMAKE_LINKER:STRING="xild" \
 		\
 		    -D Trilinos_ENABLE_ThyraTpetraAdapters:BOOL=ON \
 		    -D Trilinos_ENABLE_Ifpack2:BOOL=ON \
@@ -172,10 +159,6 @@
 		    -D Trilinos_ENABLE_KokkosCompat:BOOL=ON \
 		    -D TPL_ENABLE_Pthread:BOOL=ON \
 		    -D TPL_ENABLE_Matio:BOOL=OFF \
-		    -D Kokkos_ENABLE_HWLOC:BOOL=ON \
-		    -D TPL_ENABLE_HWLOC:BOOL=ON \
-		    -D HWLOC_INCLUDE_DIRS:PATH=$HWLOC_PATH/include \
-		    -D HWLOC_LIBRARY_DIRS:PATH=$HWLOC_PATH/lib \
 		\
 		    -D CMAKE_VERBOSE_MAKEFILE:BOOL=OFF \
 		    -D Trilinos_VERBOSE_CONFIGURE:BOOL=OFF \
@@ -240,7 +223,7 @@
 		export ALB_ENABLE_SPECULATIVE=OFF
 		export ALB_ENABLE_SG_MP=ON
 		export ALB_ENABLE_PERF_TESTS=ON
-		export TRILINOS_INSTALL_DIR=/usr/local/trilinos/MPI_DBG
+		export TRILINOS_INSTALL_DIR=/usr/local/trilinos/MPI_REL
 		
 		export ALB_VERBOSE=OFF
 		
