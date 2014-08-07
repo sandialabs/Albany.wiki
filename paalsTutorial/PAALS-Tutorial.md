@@ -104,24 +104,31 @@ qsub -A ATPESC2014 -q Q.ATPESC -O zsplit -n $((128/8)) --mode c8 --proccount 128
 <table align="right">
 <caption align="bottom">Load-displacement behavior showing the failure of a welded joint.</caption>
 <tr><td>
-<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/ExpFailure.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/ExpFailure.png"></a>
+<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/ExpFailure.png"><img width=600 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/ExpFailure.png"></a>
 </td></tr></table> 
 
 * Desire: predict the peak load (strength) of the welded joint, and the drop in the load-bearing capacity of
 the joint as the weld fails.
-  * The inset pictures show the state of the welded joint as various locations of the load-displacement
+  * The inset pictures show the state of the welded joint at various locations on the load-displacement
 diagram.
 
 <table align="right">
 <caption align="bottom">Comparison of computed load-displacement curve vs. experiment.</caption>
 <tr><td>
-<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/VoidConv.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/VoidConv.png"></a>
+<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/VoidConv.png"><img width=600 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/VoidConv.png"></a>
 </td></tr></table> 
 
-* Our goal: predict the peak load (strength) of the welded joint, and the drop in the load-bearing capacity of
-the joint as the weld fails.
-  * The inset pictures show the state of the welded joint as various locations of the load-displacement
-diagram.
+* Note that none of the simulations match the experimental data beyond a displacement of 0.4 mm.
+  * The simulation without synthetic voids (blue curve) shows that the welded joint is significantly stronger than the
+actual data. The presence of porosity in the actual weld makes it weaker.
+* Attempt to increase the fidelity of the simulation by adding synthetic voids to approximate the porosity in the actual
+weld.
+  * All simulations, whether fine or coarse mesh, fail to predict the load shedding as the joint begins to fail in the 
+ligament area shown in red in the "onset of necking" diagram.
+  * Even more problematic, the linear solver in the simulation code fails to converge near the apex of the loading curve, ending the simulation prematurely.
+* What might be the cause of this inability to predict the load shedding behavior in the simulations with voids?
+* What might be responsible for the lack of convergence of the linear solver?
+* How might these issues be mitigated?
 
 ## Exercise 5 - Adaptive J2 Plasticity
 <table align="right"><caption align="bottom">Initial curved mesh with 170k tets (left) and detail of mesh (right).</caption> <tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upQuadInit_wbox.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upQuadInit_wbox.png"></a></td> <td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upQuadInit_detail.png"><img style='border:1px solid red' width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upQuadInit_detail.png"></a></td></tr> </table> 
