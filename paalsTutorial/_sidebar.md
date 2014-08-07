@@ -1,6 +1,6 @@
 [[Exercise 1|PAALS-Tutorial#exercise-1---parallel-mesh-generation]]
 
-[[Exercise 2|PAALS-Tutorial#exercise-2---mesh-visualization]]
+[[Exercise 2|PAALS-Tutorial#exercise-2---optional---mesh-visualization]]
 
 [[Exercise 3|PAALS-Tutorial#exercise-3---partitioning]]
 
