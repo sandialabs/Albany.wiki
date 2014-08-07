@@ -99,7 +99,7 @@ qsub -A ATPESC2014 -q Q.ATPESC -O zsplit -n $((128/8)) --mode c8 --proccount 128
   * Partition quality statistics are output for the initial partition and the final partition; respectively marked with 'Pre' and 'Post'.  The number of disconnected components, neighbors, and shared vertices have all decreased with the Zoltan partition.  Also note the reduction of the 175% (2.75) element imbalance to 5% (1.05).  
   * _Optional_ - Transfer the <code>*vtu</code> files as was done in Exercise 2.  Note the differences in shape and connectedness between the initial partition and the Zoltan/ParMETIS partition.
 
-## Exercise 4 - Motivation for Mesh Adaptation
+## Exercise 4 - Weld Failure: Motivation for the use of Mesh Adaptation
 
 <table align="right">
 <caption align="bottom">Load-displacement behavior showing the failure of a welded joint.</caption>
@@ -107,8 +107,8 @@ qsub -A ATPESC2014 -q Q.ATPESC -O zsplit -n $((128/8)) --mode c8 --proccount 128
 <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/ExpFailure.png"><img width=600 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/ExpFailure.png"></a>
 </td></tr></table> 
 
-* Desire: predict the peak load (strength) of the welded joint, and the drop in the load-bearing capacity of
-the joint as the weld fails.
+* Motivational goal: predict (computationally) the peak strength of the welded joint, 
+and the drop in the load-bearing capacity of the joint as the weld fails.
   * The inset pictures show the state of the welded joint at various locations on the load-displacement
 diagram.
 
@@ -119,12 +119,12 @@ diagram.
 </td></tr></table> 
 
 * Note that none of the simulations match the experimental data beyond a displacement of 0.4 mm.
-  * The simulation without synthetic voids (blue curve) shows that the welded joint is significantly stronger than the
-actual data. The presence of porosity in the actual weld makes it weaker.
-* Attempt to increase the fidelity of the simulation by adding synthetic voids to approximate the porosity in the actual
-weld.
-  * All simulations, whether fine or coarse mesh, fail to predict the load shedding as the joint begins to fail in the 
-ligament area shown in red in the "onset of necking" diagram.
+  * The simulation without synthetic voids (blue curve) shows that the simulated joint is significantly stronger than the
+actual welded joint. The presence of porosity in the actual weld makes it weaker.
+* We then attempt to increase the fidelity of the simulation by adding synthetic voids that approximate the porosity present in 
+the actual weld.
+  * All simulations containing voids, whether fine or coarse mesh, fail to predict the load shedding behavior as the joint 
+begins to fail in the ligament (area shown in red in the "onset of necking" diagram).
   * Even more problematic, the linear solver in the simulation code fails to converge near the apex of the loading curve, ending the simulation prematurely.
 * What might be the cause of this inability to predict the load shedding behavior in the simulations with voids?
 * What might be responsible for the lack of convergence of the linear solver?
