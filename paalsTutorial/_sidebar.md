@@ -4,7 +4,7 @@
 
 [[Exercise 3|PAALS-Tutorial#exercise-3---partitioning]]
 
-[[Exercise 4|PAALS-Tutorial#exercise-4---j2-plasticity]]
+[[Exercise 4|PAALS-Tutorial#exercise-4---weld-failure-motivation-for-the-use-of-mesh-adaptation]]
 
 [[Exercise 5|PAALS-Tutorial#exercise-5---adaptive-j2-plasticity]]
 
