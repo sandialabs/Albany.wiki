@@ -99,7 +99,29 @@ qsub -A ATPESC2014 -q Q.ATPESC -O zsplit -n $((128/8)) --mode c8 --proccount 128
   * Partition quality statistics are output for the initial partition and the final partition; respectively marked with 'Pre' and 'Post'.  The number of disconnected components, neighbors, and shared vertices have all decreased with the Zoltan partition.  Also note the reduction of the 175% (2.75) element imbalance to 5% (1.05).  
   * _Optional_ - Transfer the <code>*vtu</code> files as was done in Exercise 2.  Note the differences in shape and connectedness between the initial partition and the Zoltan/ParMETIS partition.
 
-## Exercise 4 - J2 Plasticity
+## Exercise 4 - Motivation for Mesh Adaptation
+
+<table align="right">
+<caption align="bottom">Load-displacement behavior showing the failure of a welded joint.</caption>
+<tr><td>
+<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/ExpFailure.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/ExpFailure.png"></a>
+</td></tr></table> 
+
+* Desire: predict the peak load (strength) of the welded joint, and the drop in the load-bearing capacity of
+the joint as the weld fails.
+  * The inset pictures show the state of the welded joint as various locations of the load-displacement
+diagram.
+
+<table align="right">
+<caption align="bottom">Comparison of computed load-displacement curve vs. experiment.</caption>
+<tr><td>
+<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/VoidConv.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/VoidConv.png"></a>
+</td></tr></table> 
+
+* Our goal: predict the peak load (strength) of the welded joint, and the drop in the load-bearing capacity of
+the joint as the weld fails.
+  * The inset pictures show the state of the welded joint as various locations of the load-displacement
+diagram.
 
 ## Exercise 5 - Adaptive J2 Plasticity
 <table align="right"><caption align="bottom">Initial curved mesh with 170k tets (left) and detail of mesh (right).</caption> <tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upQuadInit_wbox.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upQuadInit_wbox.png"></a></td> <td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upQuadInit_detail.png"><img style='border:1px solid red' width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upQuadInit_detail.png"></a></td></tr> </table> 
