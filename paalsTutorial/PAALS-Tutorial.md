@@ -107,13 +107,13 @@ qsub -A ATPESC2014 -q Q.ATPESC -O zsplit -n $((128/8)) --mode c8 --proccount 128
 <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/ExpFailure.png"><img width=600 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/ExpFailure.png"></a>
 </td></tr></table> 
 
-* Motivational goal: predict (computationally) the peak strength of the welded joint, 
+* Motivational exercise: predict (computationally) the peak strength of the welded joint, 
 and the drop in the load-bearing capacity of the joint as the weld fails.
   * The inset pictures show the state of the welded joint at various locations on the load-displacement
 diagram.
 
 <table align="right">
-<caption align="bottom">Comparison of computed load-displacement curve vs. experiment.</caption>
+<caption align="bottom">Comparison of the computed load-displacement curve vs. experiment.</caption>
 <tr><td>
 <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/VoidConv.png"><img width=600 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/VoidConv.png"></a>
 </td></tr></table> 
@@ -124,7 +124,7 @@ actual welded joint. The presence of porosity in the actual weld makes it weaker
 * We then attempt to increase the fidelity of the simulation by adding synthetic voids that approximate the porosity present in 
 the actual weld.
   * All simulations containing voids, whether fine or coarse mesh, fail to predict the load shedding behavior as the joint 
-begins to fail in the ligament (area shown in red in the "onset of necking" diagram).
+begins to fail in the ligament (the area shown in red in the "onset of necking" diagram).
   * Even more problematic, the linear solver in the simulation code fails to converge near the apex of the loading curve, ending the simulation prematurely.
 * What might be the cause of this inability to predict the load shedding behavior in the simulations with voids?
 * What might be responsible for the lack of convergence of the linear solver?
