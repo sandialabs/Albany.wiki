@@ -45,7 +45,7 @@ cd ex1
 </pre>
   * Run the mesh generation tools and write scorec mesh files and paraview files.
 <pre>
-qsub -A ATPESC2014 -q Q.ATPESC -O generate -n $((128/8)) --mode c8 --proccount 128 -t 10 ./generate upright.smd 13M
+qsub -A ATPESC2014 -q Q.ATPESC -O generate -n 16 --mode c8 --proccount 128 -t 10 ./generate upright.smd 13M
 </pre>
 * Examining results
   * Follow the output as the example runs <code>tail -f generate.output</code>, hold <code>Ctrl</code> then press <code>c</code> to exit.
@@ -93,7 +93,7 @@ tar xzf 13M.tar.gz
 </pre>
   * Run the partitioning tools and write Parview (<code>*vtu</code>) files.<pre>
 cd $HOME/paals/ex3
-qsub -A ATPESC2014 -q Q.ATPESC -O zsplit -n $((128/8)) --mode c8 --proccount 128 -t 20 ./zsplit upright.smd 13M/ 13M512p 4
+qsub -A ATPESC2014 -q Q.ATPESC -O zsplit -n 16 --mode c8 --proccount 128 -t 20 ./zsplit upright.smd 13M/ 13M512p 4
 </pre>
 * Examining results
   * Compare <code>zsplit.output</code> to <code>out/out.txt</code>.
@@ -175,7 +175,7 @@ cp -r /projects/FASTMath/ATPESC-2014/examples/paals/ex5/ .
 cd ex5
 tar xzf mesh.tar.gz</pre>
   * Run PAALS<pre>
-qsub -A ATPESC2014 -q Q.ATPESC -O albany --proccount 1024 -n $((1024/16)) -t 30 --mode c16 ./Albany.exe</pre>
+qsub -A ATPESC2014 -q Q.ATPESC -O albany --proccount 1024 -n 64 -t 30 --mode c16 ./Albany.exe</pre>
 * Examining results
   * Compare <code>albany.output</code> to <code>out/out.txt</code>.
   * Load the out.vtd file following Exercise 2 to visualize the analysis output.  Note, loading the out.vtd file loads all five time steps.  The time steps can be controlled using the controls shown below. <table><caption align="bottom">Paraview step controls.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/vcrControls.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/vcrControls.png"></a></td></tr></table> 
