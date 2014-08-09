@@ -16,8 +16,8 @@
 
 ## Exercise 1 - Parallel Mesh Generation 
 <table align="right">
-<caption align="bottom">Suspension upright from the RPI Formula Hybrid race car.</caption>
-<tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/uprightMdl.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/uprightMdl.png"></a></td><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/meshGeneration.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/meshGeneration.png"></a></td></tr></table> 
+<caption align="bottom">Suspension upright from the RPI Formula Hybrid race car (left) and Simmetrix SimModeler mesh generation and problem definition GUI (right).</caption>
+<tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/uprightMdl.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/uprightMdl.png"></a></td><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/meshGeneration.png"><img width=300 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/meshGeneration.png"></a></td></tr></table> 
 
 * Demonstrates
   * Parallel unstructured mesh generation of 13 million element mesh on a complex geometric model.
