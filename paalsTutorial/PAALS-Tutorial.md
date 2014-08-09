@@ -1,12 +1,13 @@
 [SimModSuite]: http://www.simmetrix.com/products/SimulationModelingSuite/main.html
 [SimModeler]: http://www.simmetrix.com/products/SimulationApplicationSuite/SimModeler/SimModeler.html
+[Parallel Mesh Generation]: http://www.scorec.rpi.edu/REPORTS/2011-2.pdf
 [ATPESCDIR]: /projects/FASTMath/ATPESC-2014/
 [ParaView]: http://www.paraview.org/paraview/resources/software.php
 [SCOREC]: https://github.com/SCOREC/core
 [ParMA]: http://www.fastmath-scidac.org/research/parma-unstructured-mesh-partitioning-using-adjacencies.html
 [Zoltan]: http://www.cs.sandia.gov/Zoltan/
 [ParMetis]: http://glaros.dtc.umn.edu/gkhome/views/metis
-[Multi-level graph partitioning]: http://glaros.dtc.umn.edu/gkhome/node/110)
+[Multi-level graph partitioning]: http://glaros.dtc.umn.edu/gkhome/node/82
 [Recursive Inertial Bisection (RIB)]: http://www.cs.sandia.gov/Zoltan/ug_html/ug_alg_rib.html)
 [PAALS]: http://www.fastmath-scidac.org/research/parallel-albany-adaptive-loop-scorec.html
 [Albany]: https://gahansen.github.io/Albany/
@@ -24,6 +25,7 @@
     * [SimModSuite]
     * [SimModeler]
   * Algorithms
+    * [Parallel Mesh Generation]
 * Source code
   * <code>/projects/FASTMath/ATPESC-2014/install/scorec/src/generate.cc</code>
 * Example data files
@@ -43,11 +45,13 @@ cd ex1
 </pre>
   * Run the mesh generation tools and write scorec mesh files and paraview files.
 <pre>
-qsub -A ATPESC2014 -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 10 ./generate upright.smd 13M
+qsub -A ATPESC2014 -q Q.ATPESC -O generate -n $((128/8)) --mode c8 --proccount 128 -t 10 ./generate upright.smd 13M
 </pre>
-* Expected/Sample Output 
-  * See <code>out/out.txt</code> 
-  * The partition produced by mesh generation have an unequal number of elements per-part, small disconnected components, a high surface area, and each part has many neighboring parts.  Follow the instructions in Exercise 2 to visualize the partition (_optional_).  In Exercise 3 the partition will be improved.  <table><caption align="bottom">Parts 0-15 of initial 128 part partitioning of 13 million element mesh of upright model.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"></a></td></tr></table> 
+* Examining results
+  * Compare <code>generate.output</code> to <code>out/out.txt</code>.
+  * The partition used by parallel mesh generation is balanced for its procedures.  The image below shows 16 of the 128 parts.  <table><caption align="bottom">Parts 0-15 of initial 128 part partitioning of 13 million element mesh of upright model.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"></a></td></tr></table> In this figure parts appear to be fragmented (small disconnected components) and have a high part surface area - undesirable qualities for most analysis codes.  
+  * In Exercise 3 the mesh will be re-partitioned and the subsequent change to partition qualities computed.
+  * _Optional_ - Follow Exercise 2 to visualize the partition.
 
 ## Exercise 2 - *Optional* - Mesh Visualization
 * Download ParaView
@@ -66,12 +70,10 @@ qsub -A ATPESC2014 -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 10 ./g
   * SCOREC API interfacing with Zoltan to control mesh partitioning
   * Software
     * [SCOREC]
-    * [ParMA]
     * [Zoltan]
     * [ParMetis]
   * Algorithms
     * [Multi-level graph partitioning]
-    * [Recursive Inertial Bisection (RIB)]
 * Source code
   * <code>/projects/FASTMath/ATPESC-2014/install/scorec/src/zsplit.cc</code>
 * Example data files
@@ -81,6 +83,7 @@ qsub -A ATPESC2014 -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 10 ./g
 * Executing the example
   * Execution time: ~5 mins
   * Number of cores: 128
+  * Number of nodes: 16
   * Setup <pre>
 cd $HOME/paals
 cp -r /projects/FASTMath/ATPESC-2014/examples/paals/ex3 .
@@ -89,15 +92,43 @@ tar xzf 13M.tar.gz
 </pre>
   * Run the partitioning tools and write Parview (<code>*vtu</code>) files.<pre>
 cd $HOME/paals/ex3
-qsub -A ATPESC2014 -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 20 ./zsplit upright.smd 13M/ 13M512p 4
+qsub -A ATPESC2014 -q Q.ATPESC -O zsplit -n $((128/8)) --mode c8 --proccount 128 -t 20 ./zsplit upright.smd 13M/ 13M512p 4
 </pre>
-* Expected/Sample Output 
-  * See <code>out/out.txt</code> 
 * Examining results
+  * Compare <code>zsplit.output</code> to <code>out/out.txt</code>.
   * Partition quality statistics are output for the initial partition and the final partition; respectively marked with 'Pre' and 'Post'.  The number of disconnected components, neighbors, and shared vertices have all decreased with the Zoltan partition.  Also note the reduction of the 175% (2.75) element imbalance to 5% (1.05).  
   * _Optional_ - Transfer the <code>*vtu</code> files as was done in Exercise 2.  Note the differences in shape and connectedness between the initial partition and the Zoltan/ParMETIS partition.
 
-## Exercise 4 - J2 Plasticity
+## Exercise 4 - Weld Failure: Motivation for the use of Mesh Adaptation
+
+<table align="right">
+<caption align="bottom">Load-displacement behavior showing the failure of a welded joint.</caption>
+<tr><td>
+<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/ExpFailure.png"><img width=600 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/ExpFailure.png"></a>
+</td></tr></table> 
+
+* Motivational exercise: predict (computationally) the peak strength of the welded joint, 
+and the drop in the load-bearing capacity of the joint as the weld fails.
+  * The inset pictures show the state of the welded joint at various locations on the load-displacement
+diagram.
+
+<table align="right">
+<caption align="bottom">Comparison of the computed load-displacement curve vs. experiment.</caption>
+<tr><td>
+<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/VoidConv.png"><img width=600 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/VoidConv.png"></a>
+</td></tr></table> 
+
+* Note that none of the simulations match the experimental data beyond a displacement of 0.4 mm.
+  * The simulation without synthetic voids (blue curve) shows that the simulated joint is significantly stronger than the
+actual welded joint. The presence of porosity in the actual weld makes it weaker.
+* We then attempt to increase the fidelity of the simulation by adding synthetic voids that approximate the porosity present in 
+the actual weld.
+  * All simulations containing voids, whether fine or coarse mesh, fail to predict the load shedding behavior as the joint 
+begins to fail in the ligament (the area shown in red in the "onset of necking" diagram).
+  * Even more problematic, the linear solver in the simulation code fails to converge near the apex of the loading curve, ending the simulation prematurely.
+* What might be the cause of this inability to predict the load shedding behavior in the simulations with voids?
+* What might be responsible for the lack of convergence of the linear solver?
+* How might these issues be mitigated?
 
 ## Exercise 5 - Adaptive J2 Plasticity
 <table align="right"><caption align="bottom">Initial curved mesh with 170k tets (left) and detail of mesh (right).</caption> <tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upQuadInit_wbox.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upQuadInit_wbox.png"></a></td> <td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upQuadInit_detail.png"><img style='border:1px solid red' width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upQuadInit_detail.png"></a></td></tr> </table> 
@@ -134,20 +165,19 @@ qsub -A ATPESC2014 -q Q.ATPESC -n $((128/8)) --mode c8 --proccount 128 -t 20 ./z
   * Input files: <code>/projects/FASTMath/ATPESC-2014/examples/paals/ex5/</code>
   * Output files: <code>/projects/FASTMath/ATPESC-2014/examples/paals/ex5/out/</code>
 * Executing the example
-  * Execution time: 30 mins 
+  * Execution time: 20 mins 
   * Number of cores: 1024
+  * Number of nodes: 64
   * Setup <pre>
 cd $HOME/paals
 cp -r /projects/FASTMath/ATPESC-2014/examples/paals/ex5/ .
-tar -xzvf mesh.tar.gz</pre>
+cd ex5
+tar xzf mesh.tar.gz</pre>
   * Run PAALS<pre>
-qsub -A ATPESC2014 -q Q.ATPESC --proccount 1024 -n $((1024/16)) -t 30 --mode c16 ./Albany.exe</pre>
-
-| **1** | **2** | **3** | **4** | **5** |
-|:--:|:--:|:--:|:--:|:--:|
-|<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0001.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0001.jpg"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0002.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0002.jpg"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0003.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0003.jpg"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0004.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0004.jpg"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0005.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/0005.jpg"></a>|
-
-Model deformation at the first five load steps of adaptive loop.  The partitioning of the mesh is shown in each figure with the mesh element color assignment.
+qsub -A ATPESC2014 -q Q.ATPESC -O albany --proccount 1024 -n $((1024/16)) -t 30 --mode c16 ./Albany.exe</pre>
+* Examining results
+  * Compare <code>albany.output</code> to <code>out/out.txt</code>.
+  * Load the out.vtd file following Exercise 2 to visualize the analysis output.  Note, loading the out.vtd file loads all five time steps.  The time steps can be controlled using the controls shown below. <table><caption align="bottom">Paraview step controls.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/vcrControls.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/vcrControls.png"></a></td></tr></table> 
 
 | **1** | **2** | **3** | **4** | **5** |
 |:--:|:--:|:--:|:--:|:--:|
