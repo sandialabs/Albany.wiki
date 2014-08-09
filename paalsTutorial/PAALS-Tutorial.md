@@ -48,6 +48,7 @@ cd ex1
 qsub -A ATPESC2014 -q Q.ATPESC -O generate -n $((128/8)) --mode c8 --proccount 128 -t 10 ./generate upright.smd 13M
 </pre>
 * Examining results
+  * Follow the output as the example runs <code>tail -f generate.output</code>
   * Compare <code>generate.output</code> to <code>out/out.txt</code>.
   * The partition used by parallel mesh generation is balanced for its procedures.  The image below shows 16 of the 128 parts.  <table><caption align="bottom">Parts 0-15 of initial 128 part partitioning of 13 million element mesh of upright model.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"></a></td></tr></table> In this figure parts appear to be fragmented (small disconnected components) and have a high part surface area - undesirable qualities for most analysis codes.  
   * In Exercise 3 the mesh will be re-partitioned and the subsequent change to partition qualities computed.
