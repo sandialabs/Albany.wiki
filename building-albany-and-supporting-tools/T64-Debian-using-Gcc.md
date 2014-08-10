@@ -174,13 +174,13 @@ release, so we are using the votd for now.
 Notes: In this example
 * The Trilinos source is installed in `/lore/ghansen/Trilinos`, using a command like
 
-		cd /users/ghansen/Trilinos
+		cd /lore/ghansen/Trilinos
 		git clone https://software.sandia.gov/trilinos/repositories/publicTrilinos
 
 * The SCOREC tools are installed as a subdirectory of Trilinos, and are build automatically by the
 Trilinos build process. The commands to do this are
 
-		cd /users/ghansen/Trilinos/publicTrilinos
+		cd /lore/ghansen/Trilinos/publicTrilinos
 		git clone https://github.com/SCOREC/core.git SCOREC
 
 
