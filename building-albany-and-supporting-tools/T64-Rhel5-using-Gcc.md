@@ -118,7 +118,7 @@ Notes: In this example
 		SUPERLULIB      = $(SuperLUroot)/lib/libsuperlu_4.3.a
 		TMGLIB          = libtmglib.a
 		BLASDEF     = -DUSE_VENDOR_BLAS
-		BLASLIB     = -L/opt/intel/mkl/lib -lmkl_intel_ilp64 -lmkl_sequential -lmkl_core
+		BLASLIB     = -L/opt/intel/mkl/lib -lmkl_intel_lp64 -lmkl_sequential -lmkl_core
 		LIBS        = $(SUPERLULIB) $(BLASLIB)
 		ARCH         = ar
 		ARCHFLAGS    = cr
