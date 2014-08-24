@@ -107,7 +107,7 @@ release, so we are using the votd for now.
 * Run CMake to build `parmetis`
 
 		cd /fasttmp/ghansen/parmetis-4.0.3
-		cd build2
+		mkdir build2
 		cd build2
 		export metis=/fasttmp/ghansen/parmetis-4.0.3/metis
 		cmake \
@@ -126,6 +126,10 @@ release, so we are using the votd for now.
 ## SuperLU
 
 * Version 4.3
+
+		wget http://crd-legacy.lbl.gov/~xiaoye/SuperLU/superlu_4.3.tar.gz
+		tar -xvf superlu_4.3.tar.gz
+		cd SuperLU_4.3
 
 * Build paths
 
@@ -163,8 +167,11 @@ release, so we are using the votd for now.
 
 ## Build HWLOC
 
-* Version 1.8
+* Version 1.9
 
+		wget https://www.open-mpi.org/software/hwloc/v1.9/downloads/hwloc-1.9.tar.gz
+		tar -xvf hwloc-1.9.tar.gz
+		cd hwloc-1.9
 		./configure CC=mpicc CXX=mpicxx --prefix=/users/ghansen
 		make -j 4
 		make install
