@@ -5,7 +5,8 @@ solve a wide variety of multiphysics problems.
   fluid dynamics, structural mechanics, plasticity, quantum device modeling, ice sheet modeling, and many
   others.
 
-* Albany participated in the [2013 Argonne Training Program on Extreme-Scale Computing (ATPESC)](http://redmine.scorec.rpi.edu/projects/pumi/wiki/Albany_Tutorial)
+* Albany participated in the [2013](http://redmine.scorec.rpi.edu/projects/pumi/wiki/Albany_Tutorial) and
+[2014 Argonne Training Programs on Extreme-Scale Computing (ATPESC)](https://github.com/gahansen/Albany/wiki/PAALS-Tutorial)
 
 * Albany implements embedded stochastic Galerkin projection and solver methods using [template-based generic programming (TBGP)](http://www.csm.ornl.gov/workshops/applmath11/documents/posters/Phipps_poster.pdf)
 
@@ -28,3 +29,6 @@ solve a wide variety of multiphysics problems.
 
 * Albany contains examples that demonstrate solutions to the 
 [Laplace-Beltrami](http://dx.doi.org/10.1016/j.jcp.2004.06.026) mesh generation equations.
+
+* Albany is a capability contributing to the Department of Energy's 
+[FASTMath SciDAC Institute](http://www.fastmath-scidac.org/software/albany.html)
