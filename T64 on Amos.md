@@ -143,26 +143,35 @@
 
         cd ~/scratch/tpls
         tar -xzvf lapack-3.5.0.tgz
+        cd lapack-3.5.0
+        mkdir build
+        cd build
+        ccmake ..
+        edit CMAKE_INSTALL_PREFIX=/gpfs/u/home/PGES/PGESgnzw/scratch/tpls
+        c
+        g
+        make -j 4
+        make install
 
 ## Building SuperLU
 
 * Version 4.3
 
-        cd ${HOME}/scratch
+        cd ~/scratch/tpls
         tar -xzvf superlu_4.3.tar.gz
         cd SuperLU_4.3/
-        mkdir /usr/local/xcode/SuperLU_4.3
-        mkdir /usr/local/xcode/SuperLU_4.3/include
-        mkdir /usr/local/xcode/SuperLU_4.3/lib
+        mkdir /gpfs/u/home/PGES/PGESgnzw/scratch/tpls/superlu
+        mkdir /gpfs/u/home/PGES/PGESgnzw/scratch/tpls/superlu/include
+        mkdir /gpfs/u/home/PGES/PGESgnzw/scratch/tpls/superlu/lib
 
 * Edit *make.inc* for your machine and environment
 
         PLAT = _linux
-        SuperLUroot     = ${HOME}/barn-shared/gcc/SuperLU_4.3
+        SuperLUroot     = /gpfs/u/home/PGES/PGESgnzw/scratch/tpls/superlu
         SUPERLULIB      = $(SuperLUroot)/lib/libsuperlu_4.3.a
         TMGLIB          = libtmglib.a
         BLASDEF         = -DUSE_VENDOR_BLAS
-        BLASLIB         = -L/bgsys/apps/CCNI/blas -lblas
+        BLASLIB         = -L/gpfs/u/home/PGES/PGESgnzw/scratch/tpls/lib/libblas.a
         LIBS            = $(SUPERLULIB) $(BLASLIB)
         ARCH            = ar
         ARCHFLAGS       = cr
@@ -179,36 +188,43 @@
 
 * Build SuperLU
 
-        make -j 4
+        make
         cd SRC
-        cp *.h ${HOME}/barn-shared/gcc/include
+        cp *.h /gpfs/u/home/PGES/PGESgnzw/scratch/tpls/superlu/include
+        rm /gpfs/u/home/PGES/PGESgnzw/scratch/tpls/superlu/lib/libsuperlu_4.3.a dlamch.o slamch.o
+
 
 # Build Trilinos 
 
 * do-configure script
 
         #!/bin/sh
-        export PREFIX_DIR=/gpfs/u/home/PGES/PGESgnzw/barn-shared/gcc
-        export TRILINOS_HOME=/gpfs/u/home/PGES/PGESgnzw/scratch/publicTrilinos
+
+        export TRILINOS_HOME=/gpfs/u/home/PGES/PGESgnzw/scratch/trilinos/src
+        BUILD_DIR=`pwd`
+        INSTALL_DIR=/gpfs/u/home/PGES/PGESgnzw/scratch/trilinos/install
+        MPI_BASE_DIR=/bgsys/drivers/ppcfloor/comm/gcc
+        TPL_DIR=/gpfs/u/home/PGES/PGESgnzw/scratch/tpls
+        BOOST_DIR=$TPL_DIR
+        ZLIB_DIR=$TPL_DIR
+        SUPERLU_DIR=$TPL_DIR/superlu
+        NETCDF=$TPL_DIR
+        HDFDIR=$TPL_DIR
+        PARMETISDIR=$TPL_DIR
+        export BOOST_ROOT=$BOOST_DIR
+        EXTRA_ARGS=$@
+
         cmake \
+        -D Trilinos_EXTRA_REPOSITORIES:STRING=SCOREC \
+        -D Trilinos_CONFIGURE_OPTIONS_FILE:FILEPATH=$TRILINOS_HOME/sampleScripts/AlbanySettings.cmake \
         -D CMAKE_BUILD_TYPE:STRING=NONE \
-        -D CMAKE_CXX_FLAGS:STRING="-O3 -w" \
-        -D CMAKE_C_FLAGS:STRING="-O3 -w" \
-        -D CMAKE_Fortran_FLAGS:STRING="-O3 -w" \
-        -D CMAKE_VERBOSE_MAKEFILE:BOOL=OFF \
-        -D CMAKE_INSTALL_PREFIX:PATH="${HOME}/barn-shared/Trilinos" \
         \
-        -D Trilinos_CONFIGURE_OPTIONS_FILE:FILEPATH="${TRILINOS_HOME}/sampleScripts/AlbanySettings.cmake" \
-        -D Trilinos_VERBOSE_CONFIGURE:BOOL=OFF \
-        -D Trilinos_ENABLE_EXPLICIT_INSTANTIATION:BOOL=ON \
-        -D Trilinos_ASSERT_MISSING_PACKAGES:BOOL=OFF \
+        -D CMAKE_C_FLAGS:STRING="-O2" \
+        -D CMAKE_CXX_FLAGS:STRING="-O2" \
         \
         -D TPL_ENABLE_MPI:BOOL=ON \
-        -D MPI_BASE_DIR:PATH="/bgsys/drivers/ppcfloor/comm/gcc" \
-        \
-        -D CMAKE_CXX_COMPILER:FILEPATH="/bgsys/drivers/ppcfloor/comm/gcc/bin/mpicxx" \
-        -D CMAKE_C_COMPILER:FILEPATH="/bgsys/drivers/ppcfloor/comm/gcc/bin/mpicc" \
-        -D CMAKE_Fortran_COMPILER:FILEPATH="/bgsys/drivers/ppcfloor/comm/gcc/bin/mpif77" \
+        -D MPI_BASE_DIR:PATH=$MPI_BASE_DIR \
+        -D Trilinos_EXTRA_LINK_FLAGS:STRING="-ldl" \
         \
         -D TPL_ENABLE_Matio:BOOL=OFF \
         -D SEACAS_ENABLE_SEACASSVDI:BOOL=OFF \
@@ -216,52 +232,59 @@
         -D Trilinos_ENABLE_SEACASBlot:BOOL=OFF \
         -D Trilinos_ENABLE_SEACASPLT:BOOL=OFF \
         -D TPL_ENABLE_X11:BOOL=OFF \
-        -D TPL_ENABLE_Matio:BOOL=OFF \
-        -D TPL_FIND_SHARED_LIBS:BOOL=OFF \
         \
-        -D Boost_INCLUDE_DIRS:PATH="${PREFIX_DIR}/include" \
-        -D BoostAlbLib_INCLUDE_DIRS:PATH="${PREFIX_DIR}/include" \
-        -D Boost_LIBRARY_DIRS:PATH="${PREFIX_DIR}/lib" \
-        -D BoostAlbLib_LIBRARY_DIRS:PATH="${PREFIX_DIR}/lib" \
+        -D CMAKE_VERBOSE_MAKEFILE:BOOL=OFF \
+        -D Trilinos_VERBOSE_CONFIGURE:BOOL=OFF \
+        \
+        -D Boost_INCLUDE_DIRS:PATH=$BOOST_DIR/include \
+        -D BoostAlbLib_INCLUDE_DIRS:PATH=$BOOST_DIR/include \
+        -D Boost_LIBRARY_DIRS:PATH=$BOOST_DIR/lib \
+        -D BoostAlbLib_LIBRARY_DIRS:PATH=$BOOST_DIR/lib \
         \
         -D TPL_ENABLE_Netcdf:STRING=ON \
-        -D Netcdf_INCLUDE_DIRS:PATH="${PREFIX_DIR}/parallel/include" \
-        -D Netcdf_LIBRARY_DIRS:PATH="${PREFIX_DIR}/parallel/lib" \
-        -D TPL_Netcdf_LIBRARIES:STRING="${HOME}/barn-shared/parallel/lib/libnetcdf.a;${HOME}/barn-shared/parallel/lib/libhdf5_hl.a;${HOME}/barn-shared/parallel/lib/libhdf5.a" \
+        -D Netcdf_INCLUDE_DIRS:PATH="${NETCDF}/include" \
+        -D Netcdf_LIBRARY_DIRS:PATH="${NETCDF}/lib64" \
+        -D TPL_Netcdf_LIBRARIES:STRING="$NETCDF/lib64/libnetcdf.a;$HDFDIR/lib/libhdf5_hl.a;$HDFDIR/lib/libhdf5.a;$
         \
         -D TPL_ENABLE_HDF5:STRING=ON \
-        -D HDF5_INCLUDE_DIRS:PATH="${PREFIX_DIR}/parallel/include" \
-        -D HDF5_LIBRARY_DIRS:PATH="${PREFIX_DIR}/parallel/lib" \
+        -D HDF5_INCLUDE_DIRS:PATH="${HDFDIR}/include" \
+        -D HDF5_LIBRARY_DIRS:PATH="${HDFDIR}/lib" \
+        -D TPL_HDF5_LIBRARIES:STRING="$HDFDIR/lib/libhdf5.a;$ZLIB_DIR/lib/libz.a" \
         \
         -D TPL_ENABLE_Zlib:STRING=ON \
-        -D Zlib_INCLUDE_DIRS:PATH="${PREFIX_DIR}/include" \
-        -D Zlib_LIBRARY_DIRS:PATH="${PREFIX_DIR}/lib" \
-        \
-        -D TPL_ENABLE_BLAS:STRING=ON \
-        -D BLAS_LIBRARY_DIRS:FILEPATH="${PREFIX_DIR}/lib" \
-        -D TPL_ENABLE_LAPACK:STRING=ON \
-        -D LAPACK_LIBRARY_DIRS:FILEPATH="${PREFIX_DIR}/lib" \
+        -D Zlib_INCLUDE_DIRS:PATH="${ZLIB_DIR}/include" \
+        -D Zlib_LIBRARY_DIRS:PATH="${ZLIB_DIR}/lib" \
         \
         -D TPL_ENABLE_ParMETIS:STRING=ON \
-        -D ParMETIS_INCLUDE_DIRS:PATH="${PREFIX_DIR}/include" \
-        -D ParMETIS_LIBRARY_DIRS:PATH="${PREFIX_DIR}/lib" \
-        -D Trilinos_EXTRA_REPOSITORIES:STRING=SCOREC \
-        \
-        -D Zoltan_ENABLE_ULONG_IDS:BOOL=ON \
+        -D ParMETIS_INCLUDE_DIRS:PATH="${PARMETISDIR}/include" \
+        -D ParMETIS_LIBRARY_DIRS:PATH="${PARMETISDIR}/lib" \
         \
         -D Trilinos_ENABLE_SCOREC:BOOL=ON \
         -D SCOREC_DISABLE_STRONG_WARNINGS:BOOL=ON \
-        \ 
-        -D TPL_ENABLE_SuperLU:STRING=ON \
-        -D SuperLU_INCLUDE_DIRS:PATH="${PREFIX_DIR}/SuperLU_4.3/include" \
-        -D SuperLU_LIBRARY_DIRS:PATH="${PREFIX_DIR}/SuperLU_4.3/lib" \
         \
         -D Trilinos_ENABLE_ThyraTpetraAdapters:BOOL=ON \
         -D Trilinos_ENABLE_Ifpack2:BOOL=ON \
         -D Trilinos_ENABLE_Amesos2:BOOL=ON \
         -D Trilinos_ENABLE_MueLu:BOOL=ON \
+        \
+        -D Zoltan_ENABLE_ULONG_IDS:BOOL=ON \
+        \
         -D Teuchos_ENABLE_COMPLEX:BOOL=OFF \
         \
+        -D TPL_ENABLE_SuperLU:STRING=ON \
+        -D SuperLU_INCLUDE_DIRS:PATH="${SUPERLU_DIR}/include" \
+        -D SuperLU_LIBRARY_DIRS:PATH="${SUPERLU_DIR}/lib" \
+        \
+        -D Trilinos_ASSERT_MISSING_PACKAGES:BOOL=OFF \
+        -D CMAKE_INSTALL_PREFIX:PATH=${INSTALL_DIR} \
+        \
+        -D TPL_ENABLE_BLAS:STRING=ON \
+        -D TPL_BLAS_LIBRARIES:FILEPATH="${TPL_DIR}/lib/libblas.a" \
+        \
+        -D TPL_ENABLE_LAPACK:STRING=ON \
+        -D TPL_LAPACK_LIBRARIES:FILEPATH="${TPL_DIR}/lib/liblapack.a" \
+        \
+        $EXTRA_ARGS \
         ${TRILINOS_HOME}
 
 * Build Trilinos
@@ -272,34 +295,28 @@
 ## Build Albany
 
 * CMake configure script:
-
+ 
         #!/bin/sh
-        #
-        export ALB_ENABLE_SCOREC=ON
-        export ALB_ENABLE_LCM=ON
-        export ALB_ENABLE_MOR=OFF
-        export ALB_ENABLE_SPECULATIVE=OFF
-        export ALB_ENABLE_LAME=OFF
-        export ALB_ENABLE_SG_MP=OFF
-        export ALB_ENABLE_INSTALL=ON
-        export TRILINOS_INSTALL_DIR=${HOME}/barn-shared/Trilinos
-        export ALBANY_INSTALL_DIR=${HOME}/barn-shared/Albany
-
-        cmake28 \
+        export TRILINOS_INSTALL_DIR=/gpfs/u/home/PGES/PGESgnzw/scratch/trilinos/install
+        cmake \
         -D ALBANY_TRILINOS_DIR:FILEPATH="$TRILINOS_INSTALL_DIR" \
-        -D ENABLE_LCM:BOOL=${ALB_ENABLE_LCM} \
-        -D ENABLE_LCM_SPECULATIVE:BOOL=${ALB_ENABLE_SPECULATIVE} \
-        -D ENABLE_SCOREC:BOOL=${ALB_ENABLE_SCOREC} \
-        -D ENABLE_MOR:BOOL=${ALB_ENABLE_MOR} \
-        -D ENABLE_SG_MP:BOOL=${ALB_ENABLE_SG_MP} \
-        -D ENABLE_INSTALL:BOOL=${ALB_ENABLE_INSTALL} \
-        -D CMAKE_INSTALL_PREFIX:FILEPATH=${ALBANY_INSTALL_DIR} \
-        -D ALBANY_MPI_OPTIONS:BOOL=ON \
-        -D ALBANY_MPI_EXEC:STRING="srun" \
-        -D ALBANY_MPI_EXEC_NUMPROCS_FLAG:STRING="-n" \
-        -D ALBANY_MPI_EXEC_MAX_NUMPROCS:STRING="4" \
-        -D ALBANY_MPI_LEADING_OPTIONS:STRING="--output=test_output.out;--time=10" \
-        \
+        -D ENABLE_LCM:BOOL=ON \
+        -D ENABLE_QCAD:BOOL=OFF \
+        -D ENABLE_LCM_SPECULATIVE:BOOL=OFF \
+        -D ENABLE_LAME:BOOL=OFF \
+        -D CMAKE_VERBOSE_MAKEFILE:BOOL=OFF \
+        -D ENABLE_DEBUGGING:BOOL=OFF \
+        -D ENABLE_CHECK_FPE:BOOL=OFF \
+        -D ENABLE_HYDRIDE:BOOL=OFF \
+        -D ENABLE_SCOREC:BOOL=ON \
+        -D ENABLE_SEE:BOOL=OFF \
+        -D ENABLE_FELIX:BOOL=OFF \
+        -D ENABLE_MOR:BOOL=OFF \
+        -D ENABLE_ALBANY_CI:BOOL=OFF \
+        -D ENABLE_ASCR:BOOL=OFF \
+        -D ENABLE_SG_MP:BOOL=OFF \
+        -D ENABLE_64BIT_INT:BOOL=ON \
+        -D ENABLE_ALBANY_EPETRA_EXE:BOOL=OFF \
         ../
 
 * Build Albany
