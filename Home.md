@@ -18,5 +18,7 @@ tasks such as the large deformation of the bracket shown below.
 
 * [[PAALS Tutorial|PAALS-Tutorial]]
 
+* [[Albany Branches|Albany-branches]]
+
 [trilinos]: http://www.trilinos.org
 [scorec]: http://scorec.rpi.edu
