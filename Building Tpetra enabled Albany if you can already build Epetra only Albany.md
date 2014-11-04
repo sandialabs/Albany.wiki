@@ -1,4 +1,4 @@
-If you can already build the old Albany, add these lines to your Trilinos configuration file:
+If you can already build the old Albany, add these lines to your Trilinos configuration file to build the new Albany:
 ```
     -D Trilinos_ENABLE_Tpetra:BOOL=ON \
     -D Trilinos_ENABLE_Kokkos:BOOL=ON \
