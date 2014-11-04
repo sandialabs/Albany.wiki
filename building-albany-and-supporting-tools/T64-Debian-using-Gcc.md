@@ -267,6 +267,7 @@ Trilinos build process. The commands to do this are
 		    -D SuperLU_INCLUDE_DIRS:STRING="${SUPERLUDIR}/include" \
 		    -D SuperLU_LIBRARY_DIRS:STRING="${SUPERLUDIR}/lib" \
 		\
+		    -D Trilinos_ASSERT_MISSING_PACKAGES=OFF \
 		    -D CMAKE_INSTALL_PREFIX:PATH=${INSTALL_DIR} \
 		\
 		$EXTRA_ARGS \
