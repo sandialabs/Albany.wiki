@@ -56,7 +56,7 @@ There are two configuration options available in this Albany branch that were no
 
 #####Basic build
 
-Instructions on how to modify your current Albany script to be able to build the new Albany can be found [here](https://github.com/gahansen/Albany/wiki/albany-branches/Building-new-Albany-if-you-can-already-build-old-Albany).
+Instructions on how to modify your current Albany script to be able to build the new Albany can be found [here](Building-new-Albany-if-you-can-already-build-old-Albany).
  
 
 #####Tpetra-only build
