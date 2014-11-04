@@ -21,5 +21,7 @@ or
 ```
 The second of these may not work yet, but it should soon. The first requires [building SuperLU](https://github.com/gahansen/Albany/wiki/T64-Rhel5-using-Gcc#superlu).
 
-A full instructional Trilinos configuration script is available in
-```Albany/doc/do-cmake-trilinos-instructional```
+A full instructional Trilinos configuration script is available at
+```
+    Albany/doc/do-cmake-trilinos-instructional
+```
