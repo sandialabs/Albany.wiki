@@ -270,6 +270,7 @@ release, so we are using the votd for now.
         -D Trilinos_ENABLE_MueLu:BOOL=ON \
         -D Teuchos_ENABLE_COMPLEX:BOOL=OFF \
 		\
+		-D Trilinos_ASSERT_MISSING_PACKAGES=OFF \
 		-D CMAKE_INSTALL_PREFIX:PATH=${INSTALL_DIR} \
 		\
 		$EXTRA_ARGS \
