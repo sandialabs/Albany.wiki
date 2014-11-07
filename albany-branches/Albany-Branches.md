@@ -5,7 +5,7 @@ Currently there are **three branches** of Albany.  As of Thursday, November 6, 2
 
 2. **The tpetra branch**: a branch of Albany, started in 2012, that allows the use of the "next-generation"  templated linear algebra capabilities in Trilinos based on the [Kokkos](http://trilinos.org/packages/kokkos/) performance-portable shared-memory parallel programming model and data containers.  These include the [Tpetra](http://trilinos.org/packages/tpetra/) package of Trilinos for distributed matrix/vector operations, the [Ifpack2](http://trilinos.org/packages/ifpack2/) and [MueLu](http://trilinos.org/packages/muelu/) packages of Trilinos for preconditioners, the [Zoltan2](http://trilinos.org/packages/zoltan2/) package of Trilinos for graph partitioning, and the [Amesos2](http://trilinos.org/packages/amesos2/) package of Trilinos for direct linear solvers.  This branch uses the STKClassic package of Trilinos for discretizations.  All Epetra-based packages available in the master branch of Albany exist in this branch in addition to their Tpetra counterparts.   
 
-3. [**The master branch**](Albany-Tpetra-STK-Branch-(new-master)) (a.k.a. "**new Albany**", formerly "temporary \_tpetra \_newSTK"): a branch of Albany with the same capabilities as the tpetra branch, but based on the STK package of Trilinos for discretizations.  
+3. [**The master branch**](New-Albany-Master-Branch) (a.k.a. "**new Albany**", formerly "temporary \_tpetra \_newSTK"): a branch of Albany with the same capabilities as the tpetra branch, but based on the STK package of Trilinos for discretizations. 
 
 
 
@@ -19,7 +19,7 @@ On Thursday, November 6, 2014, the following restructuring of Albany was done:
 
 **_A change to your Trilinos configuration scripts is required for you to build the "new" (current) master branch of Albany!_**  
 
-* More information  on the "new Albany" can be found [here](Albany-tpetra-branch-stk).   
+* More information  on the "new Albany" can be found [here](New-Albany-Master-Branch).   
 
 * Instructions on how to modify your current Albany script to be able to build the new Albany can be found [here](Building-new-Albany-if-you-can-already-build-old-Albany).
 
