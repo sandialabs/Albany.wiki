@@ -8,9 +8,7 @@ Currently there are **three branches** of Albany.  As of Thursday, November 6, 2
 3. [**The master branch**](New-Albany-Master-Branch) (a.k.a. "**new Albany**", formerly the "temporary \_tpetra \_newSTK" branch): a branch of Albany with the same capabilities as the tpetra branch, but based on the STK package of Trilinos for discretizations. 
 
 
-```
 **_We ask that Albany developers NOT commit to the tpetra or epetra branchs of Albany, which are deprecated as of Thursday, November 6, 2014.  All development should be done in the master branch ("new Albany")._**  
-```
 
 ####*Information on the "new" Albany (master branch)*  
 
