@@ -1,7 +1,6 @@
-###Albany temporary\_tpetra\_newSTK branch
 
 
-This branch of Albany, started in 2012, allows the use of the "next-generation"  templated linear algebra capabilities in Trilinos based on the [Kokkos](http://trilinos.org/packages/kokkos/) performance-portable shared-memory parallel programming model and data containers.  The use of the templated software stack of Trilinos will allow porting Albany to new-architecture machines, and with higher precision arithmetic (e.g., 64-bit integers).  
+The new master branch of Alban allows the use of the "next-generation"  templated linear algebra capabilities in Trilinos based on the [Kokkos](http://trilinos.org/packages/kokkos/) performance-portable shared-memory parallel programming model and data containers.  The use of the templated software stack of Trilinos will allow porting Albany to new-architecture machines, and with higher precision arithmetic (e.g., 64-bit integers).  
 
 
 ####Executables and capabilities
@@ -91,7 +90,7 @@ Note also that Trilinos must be configured with the following packages for the 6
 ####POCs if you experience problems
 
  
- If you encounter any problems, or have any questions/comments regarding the new "master" branch of Albany, please contact Andrew Bradley (ambradl@sandia.gov), who has graciously volunteered to be the first POC.  Additional POCs are: Irina Kalashnikova (ikalash@sandia.gov) and Glen Hansen (gahanse@sandia.gov).
+ If you encounter any problems, or have any questions/comments regarding the new "master" branch of Albany, please contact **Andrew Bradley** (ambradl@sandia.gov), who has graciously volunteered to be the first POC.  Additional POCs are: **Irina Kalashnikova** (ikalash@sandia.gov) and **Glen Hansen** (gahanse@sandia.gov).
 
 
 ####Contributors to the "tpetra-fication" of Albany
