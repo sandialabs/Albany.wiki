@@ -208,7 +208,11 @@ release, so we are using the votd for now.
 		EXTRA_ARGS=$@
 		
 		cmake \
+        -Wno-dev \
 		-D Trilinos_EXTRA_REPOSITORIES:STRING=SCOREC \
+		-D Trilinos_ENABLE_SCOREC:BOOL=ON \
+		-D SCOREC_DISABLE_STRONG_WARNINGS:BOOL=ON \
+		\
 		-D Trilinos_CONFIGURE_OPTIONS_FILE:FILEPATH=$TRILINOS_HOME/sampleScripts/AlbanySettings.cmake \
 		-D CMAKE_BUILD_TYPE:STRING=NONE \
 		-D TPL_FIND_SHARED_LIBS:BOOL=OFF \
@@ -221,10 +225,6 @@ release, so we are using the votd for now.
 		-D MPI_BASE_DIR:PATH=$MPI_BASE_DIR \
 		-D Trilinos_EXTRA_LINK_FLAGS:STRING="-ldl" \
 		\
-		-D CMAKE_VERBOSE_MAKEFILE:BOOL=OFF \
-		-D Trilinos_VERBOSE_CONFIGURE:BOOL=OFF \
-		\
-		-D TPL_ENABLE_Matio:BOOL=OFF \
 		-D SEACAS_ENABLE_SEACASSVDI:BOOL=OFF \
 		-D Trilinos_ENABLE_SEACASFastq:BOOL=OFF \
 		-D Trilinos_ENABLE_SEACASBlot:BOOL=OFF \
@@ -233,12 +233,16 @@ release, so we are using the votd for now.
 		\
 		-D Boost_INCLUDE_DIRS:PATH=$BOOST_DIR/include \
 		-D Boost_LIBRARY_DIRS:PATH=$BOOST_DIR/lib \
+		-D BoostLib_INCLUDE_DIRS:PATH=$BOOST_DIR/include \
+		-D BoostLib_LIBRARY_DIRS:PATH=$BOOST_DIR/lib \
 		-D BoostAlbLib_INCLUDE_DIRS:PATH=$BOOST_DIR/include \
 		-D BoostAlbLib_LIBRARY_DIRS:PATH=$BOOST_DIR/lib \
 		\
+		-D TPL_ENABLE_Netcdf:BOOL=ON \
 		-D Netcdf_INCLUDE_DIRS:PATH="${NETCDF}/include" \
 		-D Netcdf_LIBRARY_DIRS:PATH="${NETCDF}/lib" \
 		-D TPL_Netcdf_LIBRARIES:STRING="/home/ghansen/FASTMath/lib/libnetcdf.a;/home/ghansen/FASTMath/lib/libhdf5_hl.a;/home/ghansen/FASTMath/lib/libhdf5.a;/home/ghansen/FASTMath/lib/libz.a" \
+        \
 		-D TPL_ENABLE_HDF5:BOOL=ON \
 		-D HDF5_INCLUDE_DIRS:PATH="${HDFDIR}/include" \
 		-D HDF5_LIBRARY_DIRS:PATH="${HDFDIR}/lib" \
@@ -247,6 +251,7 @@ release, so we are using the votd for now.
 		-D Zlib_INCLUDE_DIRS:PATH="${HDFDIR}/include" \
 		-D Zlib_LIBRARY_DIRS:PATH="${HDFDIR}/lib" \
 		\
+		-D TPL_ENABLE_ParMETIS:STRING=ON \
 		-D ParMETIS_INCLUDE_DIRS:PATH="${PARMETISDIR}/include" \
 		-D ParMETIS_LIBRARY_DIRS:PATH="${PARMETISDIR}/lib" \
 		\
@@ -259,18 +264,6 @@ release, so we are using the votd for now.
 		-D TPL_ENABLE_LAPACK:STRING=ON \
 		-D LAPACK_LIBRARY_DIRS:FILEPATH="$LAPACK/lib" \
 		\
-		-D Zoltan_ENABLE_ULONG_IDS:BOOL=ON \
-		\
-		-D Trilinos_ENABLE_SCOREC:BOOL=ON \
-		-D SCOREC_DISABLE_STRONG_WARNINGS:BOOL=ON \
-		\
-        -D Trilinos_ENABLE_ThyraTpetraAdapters:BOOL=ON \
-        -D Trilinos_ENABLE_Ifpack2:BOOL=ON \
-        -D Trilinos_ENABLE_Amesos2:BOOL=ON \
-        -D Trilinos_ENABLE_MueLu:BOOL=ON \
-        -D Teuchos_ENABLE_COMPLEX:BOOL=OFF \
-		\
-		-D Trilinos_ASSERT_MISSING_PACKAGES=OFF \
 		-D CMAKE_INSTALL_PREFIX:PATH=${INSTALL_DIR} \
 		\
 		$EXTRA_ARGS \

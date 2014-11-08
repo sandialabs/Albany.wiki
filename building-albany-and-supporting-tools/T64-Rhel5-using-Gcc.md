@@ -12,7 +12,7 @@ depends on the final Albany configuration desired. These instructions build a su
 needed to support any Albany configuration.
 
 Notes: In this example
-* The TPLs are installed in `/usr/local` or '/opt/local'
+* The TPLs are installed in `/usr/local` or `/opt/local`
 
 ## Building ZLib
 
@@ -191,38 +191,16 @@ Trilinos build process. The commands to do this are
 		    -D Trilinos_ENABLE_SCOREC:BOOL=ON \
 		    -D SCOREC_DISABLE_STRONG_WARNINGS:BOOL=ON \
 		    -D CMAKE_BUILD_TYPE:STRING=RELEASE \
-		    -D Teuchos_ENABLE_COMPLEX:BOOL=OFF \
-		\
-		    -D Trilinos_ENABLE_ThyraTpetraAdapters:BOOL=ON \
-		    -D Trilinos_ENABLE_Ifpack2:BOOL=ON \
-		    -D Trilinos_ENABLE_Amesos2:BOOL=ON \
-		    -D Trilinos_ENABLE_MueLu:BOOL=ON \
 		\
 		    -D TPL_ENABLE_MPI:BOOL=ON \
 		    -D MPI_BASE_DIR:PATH=$MPI_BASE_DIR \
 		\
-		    -D Trilinos_ENABLE_Kokkos:BOOL=ON \
-		    -D Trilinos_ENABLE_KokkosCore:BOOL=ON \
-		    -D Trilinos_ENABLE_KokkosContainers:BOOL=ON \
-		    -D Trilinos_ENABLE_KokkosLinAlg:BOOL=ON \
-		    -D Trilinos_ENABLE_KokkosCompat:BOOL=ON \
-		    -D TPL_ENABLE_Pthread:BOOL=ON \
-		    -D TPL_ENABLE_Matio:BOOL=OFF \
-		\
-		    -D CMAKE_VERBOSE_MAKEFILE:BOOL=OFF \
-		    -D Trilinos_VERBOSE_CONFIGURE:BOOL=OFF \
-		\
-		    -D Zoltan_ENABLE_ULLONG_IDS:BOOL=ON \
-		    -D Teuchos_ENABLE_LONG_LONG_INT:BOOL=ON \
-		\
 		    -D Boost_INCLUDE_DIRS:PATH=$BOOST_DIR/include \
+		    -D BoostLib_INCLUDE_DIRS:PATH=$BOOST_DIR/include \
 		    -D BoostAlbLib_INCLUDE_DIRS:PATH=$BOOST_DIR/include \
 		    -D Boost_LIBRARY_DIRS:PATH=$BOOST_DIR/lib \
+		    -D BoostLib_LIBRARY_DIRS:PATH=$BOOST_DIR/lib \
 		    -D BoostAlbLib_LIBRARY_DIRS:PATH=$BOOST_DIR/lib \
-		\
-		    -D Trilinos_ENABLE_TriKota:BOOL=OFF \
-		    -D TriKota_ENABLE_DakotaCMake:BOOL=OFF \
-		    -D ENABLE_DAKOTA_TESTS:BOOL=OFF \
 		\
 		    -D TPL_ENABLE_Netcdf:STRING=ON \
 		    -D Netcdf_INCLUDE_DIRS:PATH="${NETCDF}/include" \
@@ -249,7 +227,6 @@ Trilinos build process. The commands to do this are
 		    -D LAPACK_LIBRARY_DIRS:STRING=$LABLAS_LIBRARY_DIRS \
 		    -D LAPACK_LIBRARY_NAMES:STRING=$LABLAS_LIBRARY_NAMES \
 		\
-		    -D Trilinos_ASSERT_MISSING_PACKAGES=OFF \
 		    -D CMAKE_INSTALL_PREFIX:PATH=${INSTALL_DIR} \
 		\
 		$EXTRA_ARGS \
