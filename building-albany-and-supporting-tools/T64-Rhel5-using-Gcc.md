@@ -143,6 +143,9 @@ Notes: In this example
 
 ## Build HWLOC
 
+* HWLOC is an optional package that can be used for thread pinning by Kokkos. If you are not building
+  Kokkos, or if you don't care about thread pinning, please skip.
+
 * Version 1.8
 
 		./configure CC=mpicc CXX=mpicxx --prefix=/usr/local

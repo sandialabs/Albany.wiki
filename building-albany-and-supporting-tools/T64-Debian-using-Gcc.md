@@ -167,6 +167,9 @@ release, so we are using the votd for now.
 
 ## Build HWLOC
 
+* HWLOC is an optional package that can be used for thread pinning by Kokkos. If you are not building
+  Kokkos, or if you don't care about thread pinning, please skip.
+
 * Version 1.9
 
 		wget https://www.open-mpi.org/software/hwloc/v1.9/downloads/hwloc-1.9.tar.gz
