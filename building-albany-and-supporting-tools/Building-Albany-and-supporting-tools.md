@@ -9,3 +9,5 @@
 [[Building Tpetra 64bit on AMOS (RPI Blue Gene/Q) using powerpc64-bgq-linux-gcc |t64-on-amos]]
 
 [[Building Tpetra 64bit on ALCF Vesta using powerpc64-bgq-linux-gcc |ALCF-Vesta]]
+
+[[Building master branch on Chama using Intel 12.1 |Chama]]
