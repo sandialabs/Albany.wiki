@@ -151,8 +151,17 @@ Cmake configure script for building Trilinos in this branch requires some additi
 
         
 
+
+
 _**List of the major changes to the Albany code, required during Kokkos refactoring:**_
-     
+    
+ 1) replace  PHX::TypeString<EvalT>::value with PHX::typeAsString<EvalT>();
+  
+     Example: 
+     this->setName("Gather Solution"+PHX::TypeString<EvalT>::value);
+     should be replaced with          
+     this->setName("Gather Solution"+PHX::typeAsString<EvalT>());
+            
 
     
    
