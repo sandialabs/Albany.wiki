@@ -31,7 +31,7 @@ Cmake configure script for building Trilinos in this branch requires some additi
 
      rm -rf CMakeFiles CMakeCache.txt
 
-     make \
+     cmake \
         -D Trilinos_DISABLE_ENABLED_FORWARD_DEP_PACKAGES=ON \
         -D CMAKE_INSTALL_PREFIX:PATH=/home/ipdemes/TrilinosDir/BuildTrilinos_Albany/install_OpenMP \
         -D CMAKE_BUILD_TYPE:STRING="NONE"  \
@@ -144,10 +144,10 @@ Cmake configure script for building Trilinos in this branch requires some additi
         -D Amesos2_ENABLE_KLU2:BOOL=ON \
         -D ENABLE_64BIT_INT:BOOL=ON \
         -D Trilinos_ENABLE_Export_Makefiles:BOOL=ON \
-   \  
-   \
-   $EXTRA_ARGS \
-   ${TRILINOS_HOME}
+       \  
+       \
+       $EXTRA_ARGS \
+       ${TRILINOS_HOME}
 
         
 
