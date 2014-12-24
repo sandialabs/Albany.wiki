@@ -155,14 +155,24 @@ Cmake configure script for building Trilinos in this branch requires some additi
 
 _**List of the major changes to the Albany code, required during Kokkos refactoring:**_
     
- 1) replace  PHX::TypeString<EvalT>::value with PHX::typeAsString<EvalT>();
+ 1) replaced  PHX::TypeString<EvalT>::value with PHX::typeAsString<EvalT>();
   
      Example: 
      this->setName("Gather Solution"+PHX::TypeString<EvalT>::value);
      should be replaced with          
      this->setName("Gather Solution"+PHX::typeAsString<EvalT>());
             
+ 2) There is no operator[] in Kokkos:View so we need to place usage of operator[] with something else.
 
+     Example
+     for (std::size_t i=0; i < Residual.size(); ++i) Residual[i]=0.0
+     should be replaced with 
+     Residual.deep_copy(0.0); 
+     or
+     for (int i=0; i<Residual.dimension(0); i++)
+        for (int j=0; j<Residual.dimension(0); j++)
+          Residual(i,j)=0.0;
+     
     
    
 
