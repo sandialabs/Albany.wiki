@@ -7,6 +7,8 @@ Currently there are **three branches** of Albany.  As of Thursday, November 6, 2
 
 3. [**The master branch**](New-Albany-Master-Branch) (a.k.a. "**new Albany**", formerly the "temporary \_tpetra \_newSTK" branch): a branch of Albany with the same capabilities as the tpetra branch, but based on the STK package of Trilinos for discretizations. 
 
+4. **The tpetra_kokkos branch** (Albany-Kokkos-Branch): a branch of Albany based on new Phalanx/Kokkos package, where Shards array's have been replaced with Kokkos:View's. More information can be find 
+
 
 **_We ask that Albany developers NOT commit to the tpetra or epetra branchs of Albany, which are deprecated as of Thursday, November 6, 2014.  All development should be done in the master branch ("new Albany")._**  
 
