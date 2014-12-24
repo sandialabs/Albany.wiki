@@ -20,4 +20,12 @@ git checkout --track roger/panzer_kokkos
 
 
 Cmake configure script for building Trilinos in this branch requires some additional cmake flags. Please use this configure script as a reference. 
+    `
+     TRILINOS_HOME=TrilinosDir/Trilinos
+     BOOSTDIR=/path_to_boost/boost_1_55
+     NETCDF=/path_to_netcdf/netcdf
+     HDFDIR=/path_to_hdf5/hdf5
+
+    `
+   
 
