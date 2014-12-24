@@ -185,6 +185,20 @@ _**List of the major changes to the Albany code, required during Kokkos refactor
         Example
           to be added soon
 
+ 4) MiniTensor changes:
+   
+     Tensor B(*A(i,j,0,0));
+     B.fill (*C(i,j,0,0));
+
+     should be replaced with:
+  
+     Tensor B(*A,i,j,0,0);
+     B.fill (*C,i,j,0,0);
+  
+  5) Teuchos::reduceAll call should be changed:
+
+     Example
+       to be added soon 
     
     
    
