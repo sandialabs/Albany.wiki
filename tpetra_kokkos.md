@@ -179,6 +179,13 @@ _**List of the major changes to the Albany code, required during Kokkos refactor
         for (int j=0; j<Residual.dimension(0); j++)
           Residual(i,j)=0.0;
      
+
+ 3) We can't use pointers with Kokkos data types, so we need to replace pointer usage with direct access 
+
+        Example
+          to be added soon
+
+    
     
    
 
