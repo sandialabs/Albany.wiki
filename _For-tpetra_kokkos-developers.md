@@ -1,1 +1,0 @@
-List of the major changes to the Albany code, required during Kokkos refactoring:
