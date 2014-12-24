@@ -4,7 +4,7 @@ _**This branch is till under development so please don't use it unless you are o
 
 In purpose to use this branch today you need to have an access to our collaboration repository of Trilinos with Phalanx/Kokkos and Intrepid/Kokkos packages (panzer_kokkos).
 
-_**Instructions for getting access to panzer_kokkos repository: **_
+**Instructions for getting access to panzer_kokkos repository:** 
 
 1) Please contact Roger Pawlowski (rppawlo@sandia.gov) or Irina Demeshko (ipdemes@sandia.gov) for getting access to the repositories. 
 
