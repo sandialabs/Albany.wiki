@@ -4,7 +4,7 @@ _**This branch is till under development so please don't use it unless you are o
 
 In purpose to use this branch today you need to have an access to our collaboration repository of Trilinos with Phalanx/Kokkos and Intrepid/Kokkos packages (panzer_kokkos).
 
-Instructions for getting access to panzer_kokkos repository: 
+_**Instructions for getting access to panzer_kokkos repository: **_
 
 1) Please contact Roger Pawlowski (rppawlo@sandia.gov) or Irina Demeshko (ipdemes@sandia.gov) for getting access to the repositories. 
 
@@ -151,7 +151,7 @@ Cmake configure script for building Trilinos in this branch requires some additi
 
         
 
-List of the major changes to the Albany code, required during Kokkos refactoring:
+_**List of the major changes to the Albany code, required during Kokkos refactoring:**_
      
 
     
