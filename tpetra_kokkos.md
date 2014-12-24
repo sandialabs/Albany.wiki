@@ -22,10 +22,137 @@ git checkout --track roger/panzer_kokkos
 Cmake configure script for building Trilinos in this branch requires some additional cmake flags. Please use this configure script as a reference. 
 
      TRILINOS_HOME=TrilinosDir/Trilinos
-
      BOOSTDIR=/path_to_boost/boost_1_55
      NETCDF=/path_to_netcdf/netcdf
      HDFDIR=/path_to_hdf5/hdf5
+     HWLOC_PATH="/path_to_hwloc/"
+     export BOOST_ROOT=$BOOST_DIR
+     EXTRA_ARGS=$@
+
+     rm -rf CMakeFiles CMakeCache.txt
+
+     make \
+        -D Trilinos_DISABLE_ENABLED_FORWARD_DEP_PACKAGES=ON \
+        -D CMAKE_INSTALL_PREFIX:PATH=/home/ipdemes/TrilinosDir/BuildTrilinos_Albany/install_OpenMP \
+        -D CMAKE_BUILD_TYPE:STRING="NONE"  \
+        -D BUILD_SHARED_LIBS:BOOL=ON \
+        -D Trilinos_ENABLE_ALL_PACKAGES:BOOL=OFF \
+        -D Trilinos_ENABLE_EXPLICIT_INSTANTIATION:BOOL=OFF \
+        -D Trilinos_WARNINGS_AS_ERRORS_FLAGS:STRING="" \
+        -D Trilinos_ENABLE_Teuchos:BOOL=ON \
+        -D Trilinos_ENABLE_Shards:BOOL=ON \
+        -D Trilinos_ENABLE_Epetra:BOOL=ON \
+        -D Trilinos_ENABLE_Tpetra:BOOL=ON \
+        -D Tpetra_ENABLE_Kokkos_Refactor:BOOL=ON \
+        -D Trilinos_ENABLE_EpetraExt:BOOL=ON \
+        -D Trilinos_ENABLE_Ifpack:BOOL=ON \
+        -D Trilinos_ENABLE_AztecOO:BOOL=ON \
+        -D Trilinos_ENABLE_Amesos:BOOL=ON \
+        -D Trilinos_ENABLE_Anasazi:BOOL=ON \
+        -D Trilinos_ENABLE_Belos:BOOL=ON \
+        -D Trilinos_ENABLE_ML:BOOL=ON \
+        -D Trilinos_ENABLE_Phalanx:BOOL=ON \
+        -D Phalanx_ENABLE_EXAMPLES:BOOL=ON \
+        -D Phalanx_ENABLE_TESTS:BOOL=OFF \
+        -D Phalanx_ENABLE_COMPILETIME_ARRAY_CHECK:BOOL=ON\
+        -D Phalanx_KOKKOS_DEVICE_TYPE:STRING="OPENMP" \
+        -D Phalanx_INDEX_SIZE_TYPE="UINT" \
+        -D Boost_INCLUDE_DIRS:PATH=$BOOSTDIR/include \
+        -D TPL_Boost_LIBRARY_DIRS:FILEPATH=$BOOSTDIR/lib \
+        -D TPL_ENABLE_BoostLib:BOOL=ON \
+        -D BoostLib_INCLUDE_DIRS:FILEPATH="$BOOSTDIR/include" \
+        -D BoostLib_LIBRARY_DIRS:FILEPATH="$BOOSTDIR/lib" \
+        -D Trilinos_ENABLE_Intrepid:BOOL=ON \
+        -D Intrepid_ENABLE_TESTS:BOOL=OFF \
+        -D Intrepid_ENABLE_EXAMPLES:BOOL=OFF \
+        -D HAVE_INTREPID_KOKKOSCORE:BOOL=ON \
+        -D Trilinos_ENABLE_NOX:BOOL=ON \
+        -D Trilinos_ENABLE_Stratimikos:BOOL=ON \
+        -D Trilinos_ENABLE_Thyra:BOOL=ON \
+        -D Trilinos_ENABLE_ThyraTpetraAdapters:BOOL=ON \
+        -D Trilinos_ENABLE_Rythmos:BOOL=ON \
+        -D Trilinos_ENABLE_MOOCHO:BOOL=OFF \
+        -D Trilinos_ENABLE_Stokhos:BOOL=ON \
+        -D Trilinos_ENABLE_Piro:BOOL=ON \
+        \
+        -D Trilinos_ENABLE_STKIO:BOOL=ON \
+        -D Trilinos_ENABLE_STKMesh:BOOL=ON \
+        -D Trilinos_ENABLE_Teko:BOOL=ON \
+        -D Trilinos_ENABLE_SEACASIoss:BOOL=ON \
+        -D Trilinos_ENABLE_SEACASExodus:BOOL=ON \
+        -D SEACASExodus_PARALLEL_AWARE:BOOL=OFF \
+        -D Trilinos_ENABLE_TriKota:BOOL=OFF \
+        -D TriKota_ENABLE_DakotaCMake:BOOL=OFF \
+        -D Trilinos_ENABLE_OpenMP:BOOL=ON \
+        -D TPL_ENABLE_OpenMP:BOOL=ON \
+        -D Trilinos_ENABLE_Kokkos:BOOL=ON \
+        -D Trilinos_ENABLE_KokkosClassic:BOOL=ON \
+        -D Trilinos_ENABLE_KokkosCore:BOOL=ON \
+        -D Trilinos_ENABLE_KokkosContainers:BOOL=ON \
+        -D Trilinos_ENABLE_KokkosCompat:BOOL=ON \
+        -D Trilinos_ENABLE_KokkosTPL:BOOL=ON \
+        -D Trilinos_ENABLE_KokkosLinAlg:BOOL=ON \
+        -D Trilinos_ENABLE_KokkosAlgorithms:BOOL=ON \
+        -D Trilinos_ENABLE_KokkosMpiComm:BOOL=ON \
+        -D Trilinos_ENABLE_KokkosExample:BOOL=OFF \
+        -D KokkosClassic_DefaultNode:STRING="Kokkos::Compat::KokkosOpenMPWrapperNode" \
+        -D TPL_HWLOC_LIBRARIES:PATHNAME="${HWLOC_PATH}/lib/libhwloc.so" \
+        -D TPL_HWLOC_INCLUDE_DIRS:PATHNAME="${HWLOC_PATH}/include" \
+        -D TPL_ENABLE_HWLOC:STRING=ON \
+        -D Trilinos_ENABLE_Sacado:BOOL=ON \
+        -D DAKOTA_ENABLE_TESTS:BOOL=OFF \
+        -D TPL_ENABLE_Boost:BOOL=ON \
+        -D TPL_ENABLE_Netcdf:BOOL=ON \
+        -D Netcdf_INCLUDE_DIRS:PATH="$NETCDF/include" \
+        -D Netcdf_LIBRARY_DIRS:PATH="$NETCDF/lib" \
+        -D TPL_ENABLE_HDF5:BOOL=OFF \
+        -D HDF5_INCLUDE_DIRS:PATH="$HDFDIR/include" \
+        -D HDF5_LIBRARY_DIRS:PATH="$HDFDIR/lib" \
+        -D Trilinos_ENABLE_Mesquite:BOOL=OFF \
+        -D Trilinos_ENABLE_EXAMPLES:BOOL=OFF \
+        -D Trilinos_ENABLE_TESTS:BOOL=OFF \
+        -D Piro_ENABLE_TESTS:BOOL=OFF \
+        -D TPL_ENABLE_BinUtils:BOOL=OFF \
+        -D TPL_ENABLE_MPI:BOOL=ON \
+        -D CMAKE_C_COMPILER="mpicc" \
+        -D CMAKE_CXX_COMPILER="mpicxx" \
+        -D CMAKE_Fortran_COMPILER="mpif90" \
+        -D TPL_ENABLE_CUSPARSE:STRING=OFF \
+        -D Kokkos_ENABLE_EXAMPLES:BOOL=OFF \
+        -D Kokkos_ENABLE_TESTS:BOOL=OFF \
+        -D Kokkos_ENABLE_CUDA:BOOL=OFF \
+        -D Kokkos_ENABLE_OpenMP:BOOL=ON \
+        -D Kokkos_ENABLE_Thrust=OFF \
+        -D TPL_ENABLE_CUDA:STRING=OFF \
+        -D CUDA_VERBOSE_BUILD:BOOL=OFF \
+        -D CUDA_PROPAGATE_HOST_FLAGS:BOOL=OFF \
+        -D CUDA_NVCC_FLAGS:STRING=${CUDA_NVCC_FLAGS} \
+        -D SEACASExodus_PARALLEL_AWARE:BOOL=OFF \
+        -D CMAKE_VERBOSE_MAKEFILE:BOOL=OFF \
+        -D CMAKE_CXX_FLAGS:STRING="-g -O3 -fno-var-tracking" \
+        -D BLAS_LIBRARY_NAMES:STRING="libf77blas.so.3" \
+        -D BLAS_LIBRARY_DIRS:PATH="/usr/lib64/atlas" \
+        -D LAPACK_LIBRARY_NAMES:STRING="liblapack.so.3" \
+        -D LAPACK_LIBRARY_DIRS:PATH="/usr/lib64/atlas" \
+        -D Trilinos_ENABLE_Panzer:BOOL=OFF \
+        -D Panzer_ENABLE_TESTS:BOOL=OFF \
+        -D Panzer_ENABLE_EXAMPLES:BOOL=OFF \
+        -D Panzer_ENABLE_EXPLICIT_INSTANTIATION:BOOL=ON \
+        -D Panzer_ENABLE_FADTYPE:STRING="Sacado::Fad::DFad<RealType>" \
+        -D Trilinos_ENABLE_CXX11:BOOL=ON \
+        -D Kokkos_ENABLE_CXX11:BOOL=ON \
+        -D Amesos2_ENABLE_KLU2:BOOL=ON \
+        -D ENABLE_64BIT_INT:BOOL=ON \
+        -D Trilinos_ENABLE_Export_Makefiles:BOOL=ON \
+   \  
+   \
+   $EXTRA_ARGS \
+   ${TRILINOS_HOME}
+
+        
+
+     
+     
 
     
    
