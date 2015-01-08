@@ -195,6 +195,20 @@ _**List of the major changes to the Albany code, required during Kokkos refactor
         force(cell,qp,0) =  40.0*muqp*(2.0*X1*X1 - 3.0*X1+1.0)*X1*(6.0*X0*X0 -6.0*X0 + 1.0)
                          + 120*muqp*(X0-1.0)*(X0-1.0)*X0*X0*(2.0*X1-1.0) 
 
+       Example 2:
+  
+        if (this->tensorRank == 2)       valptr = (this->valTensor[0])(cell,node,eq/numDim,eq%numDim);
+        else if (this->tensorRank == 1)  valptr = (this->valVec[0])(cell,node,eq);
+        else                             valptr = (this->val[eq])(cell,node);
+ 
+        could be replaced with 
+
+        typedef typename Kokkos::View<ScalarT***, PHX::Device>::reference_type refType;
+        refType valptr= (this->tensorRank == 2) ? (this->valTensor[0])(cell,node,eq/numDim,eq%numDim) :
+                        (this->tensorRank == 1) ? (this->valVec[0])(cell,node,eq) :
+                                                  (this->val[eq])(cell,node);
+    
+
  4) MiniTensor changes:
    
      Tensor B(*A(i,j,0,0));
