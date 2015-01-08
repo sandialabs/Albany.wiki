@@ -182,7 +182,7 @@ _**List of the major changes to the Albany code, required during Kokkos refactor
 
  3) We can't use pointers with Kokkos data types, so we need to replace pointer usage with direct access 
 
-        Example 1:
+      Example 1:
         
         MeshScalarT* X = &coordVec(cell,qp,0);
         f[0] =  40.0*muqp*(2.0*X[1]*X[1] - 3.0*X[1]+1.0)*X[1]*(6.0*X[0]*X[0] -6.0*X[0] + 1.0)
@@ -195,7 +195,8 @@ _**List of the major changes to the Albany code, required during Kokkos refactor
         force(cell,qp,0) =  40.0*muqp*(2.0*X1*X1 - 3.0*X1+1.0)*X1*(6.0*X0*X0 -6.0*X0 + 1.0)
                          + 120*muqp*(X0-1.0)*(X0-1.0)*X0*X0*(2.0*X1-1.0) 
 
-       Example 2:
+
+      Example 2:
   
         if (this->tensorRank == 2)       valptr = (this->valTensor[0])(cell,node,eq/numDim,eq%numDim);
         else if (this->tensorRank == 1)  valptr = (this->valVec[0])(cell,node,eq);
