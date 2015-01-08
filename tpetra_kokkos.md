@@ -164,7 +164,7 @@ _**List of the major changes to the Albany code, required during Kokkos refactor
 
      this->setName("Gather Solution"+PHX::typeAsString<EvalT>());
             
- 2) There is no operator[] in Kokkos:View so we need to place usage of operator[] with something else.
+ 2) There is no operator[] in Kokkos:View so we need to place usage of operator[] for MDField with something else.
 
      Example
      for (std::size_t i=0; i < Residual.size(); ++i) Residual[i]=0.0
