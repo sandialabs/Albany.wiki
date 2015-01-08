@@ -176,7 +176,7 @@ _**List of the major changes to the Albany code, required during Kokkos refactor
      or
 
      for (int i=0; i<Residual.dimension(0); i++)
-        for (int j=0; j<Residual.dimension(0); j++)
+        for (int j=0; j<Residual.dimension(1); j++)
           Residual(i,j)=0.0;
      
 
