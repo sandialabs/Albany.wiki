@@ -11,3 +11,9 @@
 [[Building Tpetra 64bit on ALCF Vesta using powerpc64-bgq-linux-gcc |ALCF-Vesta]]
 
 [[Building master branch on Chama using Intel 12.1 |Chama]]
+
+[[Building master branch on Curie using Cray compilers |Curie]]
+
+[[Building master branch on Shannon |Shannon]]
+
+[[Building master branch on Westley - RHEL6 and Intel 15.0.0 |Westley]]
