@@ -220,10 +220,19 @@ _**List of the major changes to the Albany code, required during Kokkos refactor
      Tensor B(*A,i,j,0,0);
      B.fill (*C,i,j,0,0);
   
-  5) Teuchos::reduceAll call should be changed:
+  5) Teuchos::reduceAll calls on MDFields should be changed. For example, this code:
 
-     Example
-       to be added soon 
+    Teuchos::RCP< Teuchos::ValueTypeSerializer<int,ScalarT> > serializer =
+      workset.serializerManager.template getValue<EvalT>();
+    Teuchos::reduceAll(
+      *workset.comm, *serializer, Teuchos::REDUCE_SUM,
+      this->global_response.size(), &this->global_response[0], 
+      &this->global_response[0]);
+
+becomes
+
+    PHAL::reduceAll<ScalarT>(*workset.comm, Teuchos::REDUCE_SUM,
+                             this->global_response);
     
   6) to be continued 
    
