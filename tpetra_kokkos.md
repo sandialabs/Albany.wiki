@@ -211,7 +211,7 @@ could be replaced with
            (this->tensorRank == 1) ? this->valVec[0](cell,node,eq) :
                                      this->val[eq](cell,node);
 
-In these examples, the syntax typename PHAL::Ref<ScalarT>::type evaluates to a type that is semantically like a reference. If ScalarT is a POD, then it is a reference; if it is a FadType, for example, then it is a Kokkos::View.
+In these examples, the syntax typename PHAL::Ref\<ScalarT\>::type evaluates to a type that is semantically like a reference. If ScalarT is a POD, then it is a reference; if it is a FadType, for example, then it is a Kokkos::View.
 
  4) MiniTensor changes:
    
