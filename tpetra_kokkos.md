@@ -190,27 +190,28 @@ _**List of the major changes to the Albany code, required during Kokkos refactor
         f[0] =  40.0*muqp*(2.0*X[1]*X[1] - 3.0*X[1]+1.0)*X[1]*(6.0*X[0]*X[0] -6.0*X[0] + 1.0)
                + 120*muqp*(X[0]-1.0)*(X[0]-1.0)*X[0]*X[0]*(2.0*X[1]-1.0) 
         
-        could be replaced with
+could be replaced with
         
-        MeshScalarT X0 = coordVec(cell,qp,0);
-        MeshScalarT X1 = coordVec(cell,qp,1);
+        typename PHAL::Ref<MeshScalarT>::type X0 = coordVec(cell,qp,0);
+        typename PHAL::Ref<MeshScalarT>::type X1 = coordVec(cell,qp,1);
         force(cell,qp,0) =  40.0*muqp*(2.0*X1*X1 - 3.0*X1+1.0)*X1*(6.0*X0*X0 -6.0*X0 + 1.0)
                          + 120*muqp*(X0-1.0)*(X0-1.0)*X0*X0*(2.0*X1-1.0) 
 
 
       Example 2:
   
-        if (this->tensorRank == 2)       valptr = (this->valTensor[0])(cell,node,eq/numDim,eq%numDim);
-        else if (this->tensorRank == 1)  valptr = (this->valVec[0])(cell,node,eq);
-        else                             valptr = (this->val[eq])(cell,node);
+        if (this->tensorRank == 2)       valptr = this->valTensor[0](cell,node,eq/numDim,eq%numDim);
+        else if (this->tensorRank == 1)  valptr = this->valVec[0](cell,node,eq);
+        else                             valptr = this->val[eq](cell,node);
  
-        could be replaced with 
+could be replaced with 
 
-        typedef typename Kokkos::View<ScalarT***, PHX::Device>::reference_type refType;
-        refType valptr= (this->tensorRank == 2) ? (this->valTensor[0])(cell,node,eq/numDim,eq%numDim) :
-                        (this->tensorRank == 1) ? (this->valVec[0])(cell,node,eq) :
-                                                  (this->val[eq])(cell,node);
-    
+        typename PHAL::Ref<ScalarT>::type valptr =
+           (this->tensorRank == 2) ? this->valTensor[0](cell,node,eq/numDim,eq%numDim) :
+           (this->tensorRank == 1) ? this->valVec[0](cell,node,eq) :
+                                     this->val[eq](cell,node);
+
+In these examples, the syntax typename PHAL::Ref<ScalarT>::type evaluates to a type that is semantically like a reference. If ScalarT is a POD, then it is a reference; if it is a FadType, for example, then it is a Kokkos::View.
 
  4) MiniTensor changes:
    
