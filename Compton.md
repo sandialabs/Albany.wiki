@@ -1,4 +1,4 @@
-### **# Building instructions for Compton**
+### ** Building instructions for Compton**
 
 
 
