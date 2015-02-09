@@ -1,4 +1,7 @@
-**# Building instructions for Compton**
+### **# Building instructions for Compton**
+
+
+
 
 
 In purpose to clone Albnay form the github you need to set up proxy:
