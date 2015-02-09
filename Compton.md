@@ -1,4 +1,4 @@
-### ** Building instructions for Compton**
+ # Building instructions for Compton (tpetra_kokkos branch) 
 
 
 ## Getting Albany repository
@@ -25,7 +25,7 @@ Once you have cloned Albany, checkout and switch to tpetra_kokkos:
    module load intel/experimental/13.SP1.3.174
    module load cmake 
 
-2) Build Trilinos with next configure script:
+2) Build Trilinos (panzer_kokkos branch) with next configure script:
  
        `BOOSTDIR=/home/ipdemes/install/boost_1_54`
 
