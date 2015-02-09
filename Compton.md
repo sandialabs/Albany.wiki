@@ -27,13 +27,13 @@ Once you have cloned Albany, checkout and switch to tpetra_kokkos:
 
 2) Build Trilinos with next configure script:
  
-  `BOOSTDIR=/home/ipdemes/install/boost_1_54`
+       `BOOSTDIR=/home/ipdemes/install/boost_1_54`
 
-  `NETCDF=/home/ipdemes/install/netcdf`
+       `NETCDF=/home/ipdemes/install/netcdf`
 
-  `HDFDIR=/home/ipdemes/install/hdf5`
+       `HDFDIR=/home/ipdemes/install/hdf5`
 
-  `EXTRA_ARGS=$@`
+       `EXTRA_ARGS=$@`
 
        `cmake \`
 
