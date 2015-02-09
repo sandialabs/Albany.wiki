@@ -39,9 +39,7 @@ Once you have cloned Albany, checkout and switch to tpetra_kokkos:
         `-D CMAKE_BUILD_TYPE:STRING="NONE"  \`
         `-D Trilinos_ENABLE_ALL_PACKAGES:BOOL=OFF \`
         `-D Trilinos_WARNINGS_AS_ERRORS_FLAGS:STRING="" \`
-
         `-D Trilinos_ENABLE_Teuchos:BOOL=ON \`
-
         `-D Trilinos_ENABLE_Shards:BOOL=ON \`
         `-D TPL_ENABLE_GLM=OFF \`
         `-D Trilinos_ENABLE_Sacado:BOOL=ON \`
