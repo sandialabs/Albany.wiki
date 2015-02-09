@@ -33,9 +33,7 @@ Once you have cloned Albany, checkout and switch to tpetra_kokkos:
   `EXTRA_ARGS=$@`
        `cmake \`
         `-D Trilinos_DISABLE_ENABLED_FORWARD_DEP_PACKAGES=ON \`
-
-        `-D CMAKE_INSTALL_PREFIX:PATH="/home/ipdemes/TrilinosDir/BuildTrilinos_Kokkos_SB/install"  \`
-
+        `-D CMAKE_INSTALL_PREFIX:PATH="path_to_install_dir"  \`
         `-D CMAKE_BUILD_TYPE:STRING="NONE"  \`
 
         `-D Trilinos_ENABLE_ALL_PACKAGES:BOOL=OFF \`
