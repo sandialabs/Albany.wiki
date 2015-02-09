@@ -32,6 +32,7 @@ Once you have cloned Albany, checkout and switch to tpetra_kokkos:
   `HDFDIR=/home/ipdemes/install/hdf5`
   `EXTRA_ARGS=$@`
        `cmake \`
+
         `-D Trilinos_DISABLE_ENABLED_FORWARD_DEP_PACKAGES=ON \`
         `-D CMAKE_INSTALL_PREFIX:PATH="path_to_install_dir"  \`
         `-D CMAKE_BUILD_TYPE:STRING="NONE"  \`
