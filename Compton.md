@@ -129,8 +129,8 @@ Once you have cloned Albany, checkout and switch to tpetra_kokkos:
         `-D Trilinos_ENABLE_CXX11:BOOL=ON \`
         `-D Kokkos_ENABLE_CXX11:BOOL=ON \`
         `-D Amesos2_ENABLE_KLU2:BOOL=ON \`
-   `\`
-   `\`
-   `$EXTRA_ARGS \`
-   `${TRILINOS_HOME}`
+        `\`
+        `\`
+        `$EXTRA_ARGS \`
+        `${TRILINOS_HOME}`
 
