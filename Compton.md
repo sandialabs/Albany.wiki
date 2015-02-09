@@ -134,3 +134,9 @@ Once you have cloned Albany, checkout and switch to tpetra_kokkos:
         `$EXTRA_ARGS \`
         `${TRILINOS_HOME}`
 
+  3) Build Albany 
+
+
+## Building for MIC
+
+to be added 
