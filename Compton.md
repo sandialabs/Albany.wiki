@@ -21,11 +21,11 @@ Once you have cloned Albany, checkout and switch to tpetra_kokkos:
 
 1) Load modules for SB:
 
-   module load intelmpi/intel64/4.1.3.045
+     module load intelmpi/intel64/4.1.3.045
 
-   module load intel/experimental/13.SP1.3.174
+     module load intel/experimental/13.SP1.3.174
 
-   module load cmake 
+     module load cmake 
 
 2) Build Trilinos (panzer_kokkos branch) with next configure script:
  
