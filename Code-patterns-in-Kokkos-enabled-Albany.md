@@ -1,15 +1,15 @@
  1) Replace  PHX::TypeString<EvalT>::value with PHX::typeAsString<EvalT>();
   
-     Example: 
+Example: 
+
      this->setName("Gather Solution"+PHX::TypeString<EvalT>::value);
 
-     should be replaced with          
+should be replaced with          
 
      this->setName("Gather Solution"+PHX::typeAsString<EvalT>());
             
  2) MDField no longer has operator[].
 
-Example
      for (std::size_t i=0; i < Residual.size(); ++i) Residual[i]=0.0
 
 should be replaced with 
@@ -29,7 +29,7 @@ or
 
  3) We can't use pointers with Kokkos data types, so we need to replace pointer usage with direct access 
 
-      Example 1:
+Example 1:
         
         MeshScalarT* X = &coordVec(cell,qp,0);
         f[0] =  40.0*muqp*(2.0*X[1]*X[1] - 3.0*X[1]+1.0)*X[1]*(6.0*X[0]*X[0] -6.0*X[0] + 1.0)
@@ -43,7 +43,7 @@ could be replaced with
                          + 120*muqp*(X0-1.0)*(X0-1.0)*X0*X0*(2.0*X1-1.0) 
 
 
-      Example 2:
+Example 2:
   
         if (this->tensorRank == 2)       valptr = this->valTensor[0](cell,node,eq/numDim,eq%numDim);
         else if (this->tensorRank == 1)  valptr = this->valVec[0](cell,node,eq);
