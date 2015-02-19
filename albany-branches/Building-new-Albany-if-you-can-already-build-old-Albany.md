@@ -1,4 +1,4 @@
-If you can already build the Epetra-only Albany, add these lines to your Trilinos configuration file to build the Tpetra-enabled Albany:
+(Nov 2014 transition) If you can already build the Epetra-only Albany, add these lines to your Trilinos configuration file to build the Tpetra-enabled Albany:
 ```
     -D Trilinos_ENABLE_Tpetra:BOOL=ON \
     -D Trilinos_ENABLE_Kokkos:BOOL=ON \
@@ -8,7 +8,7 @@ If you can already build the Epetra-only Albany, add these lines to your Trilino
     -D Trilinos_ENABLE_MueLu:BOOL=ON \
 ```
 
-If you then can build the Tpetra-enabled Albany, add these lines to build the basic Kokkos-enabled Albany:
+(Feb 2015 transition) If you then can build the Tpetra-enabled Albany, add these lines to build the basic Kokkos-enabled Albany:
 ```
     -D Trilinos_ENABLE_Kokkos:BOOL=ON \
     -D Trilinos_ENABLE_KokkosCore:BOOL=ON \
