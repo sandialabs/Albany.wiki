@@ -46,7 +46,7 @@ Notes: In this example
 
 * Build Netcdf using the following
 
-		./configure --prefix=/usr/local/parallel CC=mpicc FC=mpif90 CXX=mpicxx CFLAGS="-I/usr/local/parallel/include -O3" LDFLAGS=-L/usr/local/parallel/lib --disable-fsync --disable-cdmremote --disable-dap --disable-shared --disable-doxygen
+		./configure --prefix=/usr/local/parallel CC=mpicc FC=mpif90 CXX=mpicxx CFLAGS="-I/usr/local/parallel/include -O3" LDFLAGS=-L/usr/local/parallel/lib 
         make -j 4 
         make install
 
