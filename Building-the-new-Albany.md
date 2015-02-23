@@ -13,7 +13,8 @@
     -D Trilinos_ENABLE_Kokkos:BOOL=ON \
     -D Trilinos_ENABLE_KokkosCore:BOOL=ON \
     -D Phalanx_KOKKOS_DEVICE_TYPE:STRING="SERIAL" \
-    -D HAVE_INTREPID_KOKKOSCORE:BOOL=ON \
+    -D Phalanx_INDEX_SIZE_TYPE:STRING="INT" \
+    -D Phalanx_SHOW_DEPRECATED_WARNINGS:BOOL=OFF \
     -D Kokkos_ENABLE_Serial:BOOL=ON \
     -D Kokkos_ENABLE_OpenMP:BOOL=OFF \
     -D Kokkos_ENABLE_Pthread:BOOL=OFF \
@@ -142,12 +143,11 @@ cmake \
  -D Trilinos_ENABLE_Kokkos:BOOL=ON \
  -D Trilinos_ENABLE_KokkosCore:BOOL=ON \
  -D Phalanx_KOKKOS_DEVICE_TYPE:STRING="SERIAL" \
- -D HAVE_INTREPID_KOKKOSCORE:BOOL=ON \
+ -D Phalanx_INDEX_SIZE_TYPE:STRING="INT" \
+ -D Phalanx_SHOW_DEPRECATED_WARNINGS:BOOL=OFF \
  -D Kokkos_ENABLE_Serial:BOOL=ON \
  -D Kokkos_ENABLE_OpenMP:BOOL=OFF \
  -D Kokkos_ENABLE_Pthread:BOOL=OFF \
-\
- -D CMAKE_CXX_FLAGS:STRING="-Wno-deprecated-declarations" \
 \
  ../
 
