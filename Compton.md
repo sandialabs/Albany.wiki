@@ -141,4 +141,10 @@ Once you have cloned Albany, checkout and switch to tpetra_kokkos:
 
 ## Building for MIC
 
+1) Building supporting packages
+ 
+    Instructions on how to build hdf5 for MIC can be found here: http://linux4hippos.blogspot.com/2013/05/cross-compile-hdf5-for-intel-xeon-phi.html
+ 
+
+
 to be added 
