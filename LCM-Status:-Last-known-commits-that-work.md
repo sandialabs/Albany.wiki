@@ -2,8 +2,8 @@ On Fedora 21 using setup described in Albany/doc/LCM/build/INSTALL.pdf
 
 Trilinos:
 
-6751b34e8cf26b23ffd47a98cf24894ecd2ec408
+d70995562ff7b6654ac1ecb0503d11e433e297fc
 
 Albany:
 
-295490750fee4e0a4131c4418b2c3aa1bbddcfd6
+b4f43e72b0db88339914de9715d2a347eb0f66e3
