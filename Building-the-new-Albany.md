@@ -18,6 +18,7 @@
     -D Kokkos_ENABLE_Serial:BOOL=ON \
     -D Kokkos_ENABLE_OpenMP:BOOL=OFF \
     -D Kokkos_ENABLE_Pthread:BOOL=OFF \
+    -D HAVE_INTREPID_KOKKOSCORE:BOOL=ON \
 ```
 
 Optionally, you can enable MueLu by adding either of these:
@@ -148,6 +149,7 @@ cmake \
  -D Kokkos_ENABLE_Serial:BOOL=ON \
  -D Kokkos_ENABLE_OpenMP:BOOL=OFF \
  -D Kokkos_ENABLE_Pthread:BOOL=OFF \
+ -D HAVE_INTREPID_KOKKOSCORE:BOOL=ON \
 \
  ../
 
