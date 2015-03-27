@@ -200,3 +200,8 @@ cmake \
 #   -D CMAKE_BUILD_TYPE:STRING=DEBUG \
 #   -D CMAKE_CXX_FLAGS:STRING="-ggdb" \
 ```
+
+If you are developing Kokkos kernels in Albany, add the following flag to your Albany configuration:
+```
+    -D ENABLE_KOKKOS_UNDER_DEVELOPMENT \
+```
