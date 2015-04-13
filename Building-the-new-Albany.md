@@ -177,7 +177,7 @@ cmake \
 # debug-modify-build loop) are much faster: on average, perhaps 5x faster, and
 # often up to 20x faster. You will have to add -fPIC to the build flags for
 # TPLs to build shared libs.
-#   Tip: In SuperLU's make.inc, add -fPIC to these thre places:
+#   Tip: In SuperLU's make.inc, add -fPIC to these three places:
 #     CC           = gcc-4.7 -fPIC
 #     FFLAGS       = -O3 -fPIC
 #     LOADOPTS     = -fPIC
