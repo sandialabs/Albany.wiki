@@ -168,11 +168,6 @@ cmake \
 #   -D CMAKE_CXX_FLAGS:STRING="-ggdb" \
 ```
 
-If you are developing Kokkos kernels in Albany, add the following flag to your Albany configuration:
-```
-    -D ENABLE_KOKKOS_UNDER_DEVELOPMENT \
-```
-
 (Nov 2014 transition) If you can already build the Epetra-only Albany, add these lines to your Trilinos configuration file to build the Tpetra-enabled Albany:
 ```
     -D Trilinos_ENABLE_Tpetra:BOOL=ON \
@@ -209,3 +204,8 @@ or
     -D Amesos2_ENABLE_KLU2:BOOL=ON \
 ```
 The first requires [building SuperLU](https://github.com/gahansen/Albany/wiki/T64-Rhel5-using-Gcc#superlu).
+
+If you are developing Kokkos kernels in Albany, add the following flag to your Albany configuration:
+```
+    -D ENABLE_KOKKOS_UNDER_DEVELOPMENT \
+```
