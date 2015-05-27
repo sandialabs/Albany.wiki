@@ -1,4 +1,4 @@
-[[Instructions on how to configure Trilnos|Albany:-Building-Trilinos]]
+[[Instructions on how to configure Trilinos|albany:-building-trilinos]]
 
 [[Building on OSX Mountain Lion using Intel|mountain-lion-using-intel]]
 
