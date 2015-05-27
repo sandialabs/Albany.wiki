@@ -1,8 +1,8 @@
-A full instructional Trilinos configuration script is available at
+Most of the effort of building Albany is in configuring and building Trilinos. A full instructional Trilinos configuration script is available at
 ```
     Albany/doc/do-cmake-trilinos-instructional
 ```
-The current version follows.
+The current version follows. At the end of the script is a discussion of various options to speed up Albany build time.
 ```
 # Early Nov 2014. Instructional Trilinos configuration script for Tpetra-enabled
 #                 Albany.
@@ -167,6 +167,10 @@ cmake \
 #   -D CMAKE_BUILD_TYPE:STRING=DEBUG \
 #   -D CMAKE_CXX_FLAGS:STRING="-ggdb" \
 ```
+
+**Frequent Issues**
+
+**Build time**. If you find that rebuilding Albany after making a change to a source file is taking a long time (more than 15s to 1 minute, depending on file), there are typically two basic causes: (1) building Trilinos without explicit template instantiation (ETI) and (2) configuring Trilinos to build static instead of shared libraries. ETI compiles many of Trilinos's headers so that the Albany build does not have to. Building Albany against Trilinos shared libraries means that the linker does not have to build a large static executable. The runtime cost of using shared libraries is on the order of 1s at program startup.
 
 **Changes by large transition**
 
