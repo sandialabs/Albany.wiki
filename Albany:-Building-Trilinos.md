@@ -1,4 +1,4 @@
-Most of the effort of building Albany is in configuring and building Trilinos. A full instructional Trilinos configuration script is available at
+Most of the effort of building Albany is in configuring and building Trilinos. An instructional Trilinos configuration script is available at
 ```
     Albany/doc/do-cmake-trilinos-instructional
 ```
