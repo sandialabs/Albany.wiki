@@ -168,6 +168,10 @@ cmake \
 #   -D CMAKE_CXX_FLAGS:STRING="-ggdb" \
 ```
 
+**Changes by large transition**
+
+This is a summary of changes to the Trilinos configuration as a function of large software transitions. You don't need to read this summary if you're building Albany well after these transitions have occurred.
+
 (Nov 2014 transition) If you can already build the Epetra-only Albany, add these lines to your Trilinos configuration file to build the Tpetra-enabled Albany:
 ```
     -D Trilinos_ENABLE_Tpetra:BOOL=ON \
