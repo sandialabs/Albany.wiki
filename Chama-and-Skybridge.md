@@ -13,7 +13,7 @@ Trilinos now requires C++11 features, and the newest version of the Intel compil
 
 ## Install the required Third Party Libraries (TPLs) for Trilinos
 
-These install instructions assume that a base install directory of `/ascldap/users/$USER` is used
+These install instructions assume that a base install directory of `/ascldap/users/$USER` is used. For most setups, the expansion of the environment variable $USER should work just as is.
 
 ### Building ZLib
 
@@ -40,7 +40,7 @@ These install instructions assume that a base install directory of `/ascldap/use
 
 ## Building Netcdf
 
-* Version of the day from the git repository. Note that hdf5-1.8.13 made some changes that are not reflected in the latest release, so we are using the votd for now. Note also that you will need to have a GitHub account to use this cloning method. Otherwise clone by some other method, e.g. HTTPS.
+* Version of the day from the git repository. Note that hdf5-1.8.13 made some changes that are not reflected in the latest release, so we are using the VOTD for now. Note also that you will need to have a GitHub account to use this cloning method. Otherwise clone by some other method, e.g. HTTPS.
 
 		cd /ascldap/users/$USER/src/
 		git clone git@github.com:Unidata/netcdf-c.git
@@ -73,7 +73,7 @@ These install instructions assume that a base install directory of `/ascldap/use
 		#      SET(USE_PARALLEL_POSIX ON)
 		#    ENDIF()
 
-* Netcdf also incorrectly deduces that HDF5 version is too old. Disable the checks for the HDF5 version around lines 535 -- 544 to avoid this:
+* Netcdf also incorrectly deduces that the HDF5 version is too old. Disable the checks for the HDF5 version around lines 535 -- 544 to avoid this:
 
 		#  IF("${HDF5_VERSION}" STREQUAL "")
 		#    MESSAGE(STATUS "Unable to determine hdf5 version.  NetCDF requires at least version ${HDF5_VERSION_REQUIRED}")
