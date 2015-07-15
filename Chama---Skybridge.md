@@ -1,4 +1,5 @@
-## Set up your build environment
+## Set up your build environment.
+Listing the default modules will give the following:
 
 		module list
 		Currently Loaded Modulefiles:
@@ -171,7 +172,7 @@ These install instructions assume that a base install directory of `/ascldap/use
 
 * Version 4.24.1
 
-* These instructions are for the modified Lame tarball (contact Glen Hansen <gahanse@sandia.gov> for info)
+* These instructions are for the modified Lame tarball (contact Glen Hansen for info)
 
 		cd /ascldap/users/$USER/src/lame-4.24.1
 		mkdir build-intel
@@ -180,7 +181,7 @@ These install instructions assume that a base install directory of `/ascldap/use
 
 ## Build Trilinos
 
-* Clone Trilinos. Note that this command only works if you have an account on the developer machine `software.sandia.gov`.
+* Clone Trilinos. Note that this command only works if you have an account on the developer machine software.sandia.gov.
 
 		cd /ascldap/users/$USER/src
 		git clone $USER@software.sandia.gov:/git/Trilinos
@@ -197,148 +198,147 @@ These install instructions assume that a base install directory of `/ascldap/use
 		./trilinos-config.sh
 
 * Example `trilinos-config.sh` script executed above
+
 		#
 		#!/bin/sh
 		#
-		export TRILINOS_HOME=/ascldap/users/amota/src/Trilinos
+		export TRILINOS_HOME=/ascldap/users/$USER/src/Trilinos
 		BUILD_DIR=`pwd`
-		INSTALL_DIR=/ascldap/users/amota/trilinos-install-gcc-release
-		BOOST_DIR=/ascldap/users/amota
-LIB_DIR=$BOOST_DIR
-MPI_BASE_DIR=/opt/openmpi-1.8-gnu
-NETCDF=/ascldap/users/amota
-HDFDIR=/ascldap/users/amota
-PARMETISDIR=$BOOST_DIR
-SUPERLUDIR=$BOOST_DIR/SuperLU_4.3
-
-cmake \
-    -Wno-dev \
-    -D Trilinos_CONFIGURE_OPTIONS_FILE:FILEPATH=$TRILINOS_HOME/sampleScripts/AlbanySettings.cmake \
-    -D CMAKE_BUILD_TYPE:STRING=NONE \
-    -D CMAKE_CXX_FLAGS:STRING="-O3 -DNDEBUG" \
-    -D CMAKE_C_FLAGS:STRING="-O3 -DNDEBUG" \
-    -D CMAKE_Fortran_FLAGS:STRING="-O3 -DNDEBUG" \
-    -D Rythmos_ENABLE_DEBUG:BOOL=ON \
-\
-    -D TPL_ENABLE_MPI:BOOL=ON \
-    -D MPI_BASE_DIR:PATH=$MPI_BASE_DIR \
-\
-    -D TPL_ENABLE_Pthread:BOOL=ON \
-\
-    -D TPL_ENABLE_Boost:BOOL=ON \
-    -D TPL_ENABLE_BoostLib:BOOL=ON \
-    -D TPL_ENABLE_BoostAlbLib:BOOL=ON \
-    -D Boost_INCLUDE_DIRS:PATH=$BOOST_DIR/include \
-    -D Boost_LIBRARY_DIRS:PATH=$BOOST_DIR/lib \
-    -D BoostLib_INCLUDE_DIRS:PATH=$BOOST_DIR/include \
-    -D BoostLib_LIBRARY_DIRS:PATH=$BOOST_DIR/lib \
-    -D BoostAlbLib_INCLUDE_DIRS:PATH=$BOOST_DIR/include \
-    -D BoostAlbLib_LIBRARY_DIRS:PATH=$BOOST_DIR/lib \
-\
-    -D TPL_ENABLE_Netcdf:STRING=ON \
-    -D Netcdf_INCLUDE_DIRS:PATH=$NETCDF/include \
-    -D Netcdf_LIBRARY_DIRS:PATH=$NETCDF/lib \
-    -D TPL_ENABLE_HDF5:STRING=ON \
-    -D HDF5_INCLUDE_DIRS:PATH="${HDFDIR}/include" \
-    -D TPL_HDF5_LIBRARIES:PATH="${HDFDIR}/lib/libhdf5_hl.a;${HDFDIR}/lib/libhdf5.a;${HDFDIR}/lib/libz.a" \
-     -D Trilinos_EXTRA_LINK_FLAGS="-L${HDFDIR}/lib -ldl -lhdf5_hl -lhdf5 -lz -lm" \
-\
-    -D TPL_ENABLE_Zlib:STRING=ON \
-    -D Zlib_INCLUDE_DIRS:PATH=$HDFDIR/include \
-    -D TPL_Zlib_LIBRARIES:PATH="$HDFDIR/lib/libz.a" \
-\
-    -D TPL_ENABLE_BLAS:STRING=ON \
-    -D TPL_ENABLE_LAPACK:STRING=ON \
-\
- -D Trilinos_ASSERT_MISSING_PACKAGES:BOOL=OFF \
- -D Trilinos_ENABLE_ALL_OPTIONAL_PACKAGES:BOOL=OFF \
- -D Trilinos_ENABLE_ALL_PACKAGES:BOOL=OFF \
- -D Trilinos_ENABLE_CXX11:BOOL=ON \
- -D Trilinos_ENABLE_EXAMPLES:BOOL=OFF \
- -D Trilinos_ENABLE_EXPLICIT_INSTANTIATION:BOOL=ON \
- -D Trilinos_VERBOSE_CONFIGURE:BOOL=OFF \
- -D Trilinos_WARNINGS_AS_ERRORS_FLAGS:STRING="" \
-\
- -D HAVE_INTREPID_KOKKOSCORE:BOOL=ON \
- -D Kokkos_ENABLE_CXX11:BOOL=ON \
- -D Kokkos_ENABLE_Cuda_UVM=OFF \
- -D Kokkos_ENABLE_EXAMPLES:BOOL=OFF \
- -D Kokkos_ENABLE_OpenMP:BOOL=OFF \
- -D Kokkos_ENABLE_Pthread:BOOL=OFF \
- -D Kokkos_ENABLE_Serial:BOOL=ON \
- -D Kokkos_ENABLE_TESTS:BOOL=ON \
- -D TPL_ENABLE_CUDA:STRING=OFF \
- -D TPL_ENABLE_CUSPARSE:BOOL=OFF \
-\
- -D Amesos2_ENABLE_KLU2:BOOL=ON \
- -D EpetraExt_USING_HDF5:BOOL=OFF \
- -D Intrepid_ENABLE_TESTS:BOOL=OFF \
- -D Phalanx_INDEX_SIZE_TYPE:STRING="INT" \
- -D Phalanx_KOKKOS_DEVICE_TYPE:STRING="SERIAL" \
- -D Phalanx_SHOW_DEPRECATED_WARNINGS:BOOL=OFF \
- -D Sacado_ENABLE_COMPLEX:BOOL=ON \
- -D Teuchos_ENABLE_COMPLEX:BOOL=ON \
- -D Tpetra_ENABLE_Kokkos_Refactor:BOOL=ON \
- -D Tpetra_INST_PTHREAD:BOOL=OFF \
-\
- -D Trilinos_ENABLE_Amesos2:BOOL=ON \
- -D Trilinos_ENABLE_Amesos:BOOL=ON \
- -D Trilinos_ENABLE_Anasazi:BOOL=ON \
- -D Trilinos_ENABLE_AztecOO:BOOL=ON \
- -D Trilinos_ENABLE_Belos:BOOL=ON \
- -D Trilinos_ENABLE_EXAMPLES:BOOL=OFF \
- -D Trilinos_ENABLE_Epetra:BOOL=ON \
- -D Trilinos_ENABLE_EpetraExt:BOOL=ON \
- -D Trilinos_ENABLE_Ifpack2:BOOL=ON \
- -D Trilinos_ENABLE_Ifpack:BOOL=ON \
- -D Trilinos_ENABLE_Intrepid:BOOL=ON \
- -D Trilinos_ENABLE_Kokkos:BOOL=ON \
- -D Trilinos_ENABLE_KokkosAlgorithms:BOOL=ON \
- -D Trilinos_ENABLE_KokkosContainers:BOOL=ON \
- -D Trilinos_ENABLE_KokkosCore:BOOL=ON \
- -D Trilinos_ENABLE_KokkosExample:BOOL=OFF \
- -D Trilinos_ENABLE_ML:BOOL=ON \
- -D Trilinos_ENABLE_MOOCHO:BOOL=OFF \
- -D Trilinos_ENABLE_OpenMP:BOOL=OFF \
- -D Trilinos_ENABLE_MueLu:BOOL=ON \
- -D Trilinos_ENABLE_NOX:BOOL=ON \
- -D Trilinos_ENABLE_Pamgen:BOOL=ON \
- -D Trilinos_ENABLE_Phalanx:BOOL=ON \
- -D Trilinos_ENABLE_Piro:BOOL=ON \
- -D Trilinos_ENABLE_Rythmos:BOOL=ON \
- -D Trilinos_ENABLE_SEACAS:BOOL=ON \
- -D Trilinos_ENABLE_STK:BOOL=ON \
- -D Trilinos_ENABLE_STKClassic:BOOL=OFF \
- -D Trilinos_ENABLE_STKDoc_tests:BOOL=OFF \
- -D Trilinos_ENABLE_STKIO:BOOL=ON \
- -D Trilinos_ENABLE_STKMesh:BOOL=ON \
- -D Trilinos_ENABLE_STKSearch:BOOL=OFF \
- -D Trilinos_ENABLE_STKSearchUtil:BOOL=OFF \
- -D Trilinos_ENABLE_STKTopology:BOOL=ON \
- -D Trilinos_ENABLE_STKTransfer:BOOL=ON \
- -D Trilinos_ENABLE_STKUnit_tests:BOOL=OFF \
- -D Trilinos_ENABLE_STKUtil:BOOL=ON \
- -D Trilinos_ENABLE_Sacado:BOOL=ON \
- -D Trilinos_ENABLE_Shards:BOOL=ON \
- -D Trilinos_ENABLE_Stokhos:BOOL=ON \
- -D Trilinos_ENABLE_Stratimikos:BOOL=ON \
- -D Trilinos_ENABLE_TESTS:BOOL=OFF \
- -D Trilinos_ENABLE_Teko:BOOL=ON \
- -D Trilinos_ENABLE_Teuchos:BOOL=ON \
- -D Trilinos_ENABLE_ThreadPool:BOOL=ON \
- -D Trilinos_ENABLE_Thyra:BOOL=ON \
- -D Trilinos_ENABLE_Tpetra:BOOL=ON \
- -D Trilinos_ENABLE_Zoltan2:BOOL=ON \
- -D Trilinos_ENABLE_Zoltan:BOOL=ON \
-\
-    -D CMAKE_INSTALL_PREFIX:PATH=$INSTALL_DIR \
-\
-    -D Trilinos_ENABLE_TriKota:BOOL=OFF \
-\
-$EXTRA_ARGS \
-${TRILINOS_HOME}
-
-exit 0
+		INSTALL_DIR=/ascldap/users/$USER/trilinos-install-gcc-release
+		BOOST_DIR=/ascldap/users/$USER
+		LIB_DIR=$BOOST_DIR
+		MPI_BASE_DIR=/opt/openmpi-1.8-gnu
+		NETCDF=/ascldap/users/$USER
+		HDFDIR=/ascldap/users/$USER
+		
+		cmake \
+		    -Wno-dev \
+		    -D Trilinos_CONFIGURE_OPTIONS_FILE:FILEPATH=$TRILINOS_HOME/sampleScripts/AlbanySettings.cmake \
+		    -D CMAKE_BUILD_TYPE:STRING=NONE \
+		    -D CMAKE_CXX_FLAGS:STRING="-O3 -DNDEBUG" \
+		    -D CMAKE_C_FLAGS:STRING="-O3 -DNDEBUG" \
+		    -D CMAKE_Fortran_FLAGS:STRING="-O3 -DNDEBUG" \
+		    -D Rythmos_ENABLE_DEBUG:BOOL=ON \
+		\
+		    -D TPL_ENABLE_MPI:BOOL=ON \
+		    -D MPI_BASE_DIR:PATH=$MPI_BASE_DIR \
+		\
+		    -D TPL_ENABLE_Pthread:BOOL=ON \
+		\
+		    -D TPL_ENABLE_Boost:BOOL=ON \
+		    -D TPL_ENABLE_BoostLib:BOOL=ON \
+		    -D TPL_ENABLE_BoostAlbLib:BOOL=ON \
+		    -D Boost_INCLUDE_DIRS:PATH=$BOOST_DIR/include \
+		    -D Boost_LIBRARY_DIRS:PATH=$BOOST_DIR/lib \
+		    -D BoostLib_INCLUDE_DIRS:PATH=$BOOST_DIR/include \
+		    -D BoostLib_LIBRARY_DIRS:PATH=$BOOST_DIR/lib \
+		    -D BoostAlbLib_INCLUDE_DIRS:PATH=$BOOST_DIR/include \
+		    -D BoostAlbLib_LIBRARY_DIRS:PATH=$BOOST_DIR/lib \
+		\
+		    -D TPL_ENABLE_Netcdf:STRING=ON \
+		    -D Netcdf_INCLUDE_DIRS:PATH=$NETCDF/include \
+		    -D Netcdf_LIBRARY_DIRS:PATH=$NETCDF/lib \
+		    -D TPL_ENABLE_HDF5:STRING=ON \
+		    -D HDF5_INCLUDE_DIRS:PATH="${HDFDIR}/include" \
+		    -D TPL_HDF5_LIBRARIES:PATH="${HDFDIR}/lib/libhdf5_hl.a;${HDFDIR}/lib/libhdf5.a;${HDFDIR}/lib/libz.a" \
+		    -D Trilinos_EXTRA_LINK_FLAGS="-L${HDFDIR}/lib -ldl -lhdf5_hl -lhdf5 -lz -lm" \
+		\
+		    -D TPL_ENABLE_Zlib:STRING=ON \
+		    -D Zlib_INCLUDE_DIRS:PATH=$HDFDIR/include \
+		    -D TPL_Zlib_LIBRARIES:PATH="$HDFDIR/lib/libz.a" \
+		\
+		    -D TPL_ENABLE_BLAS:STRING=ON \
+		    -D TPL_ENABLE_LAPACK:STRING=ON \
+		\
+		    -D Trilinos_ASSERT_MISSING_PACKAGES:BOOL=OFF \
+		    -D Trilinos_ENABLE_ALL_OPTIONAL_PACKAGES:BOOL=OFF \
+		    -D Trilinos_ENABLE_ALL_PACKAGES:BOOL=OFF \
+		    -D Trilinos_ENABLE_CXX11:BOOL=ON \
+		    -D Trilinos_ENABLE_EXAMPLES:BOOL=OFF \
+		    -D Trilinos_ENABLE_EXPLICIT_INSTANTIATION:BOOL=ON \
+		    -D Trilinos_VERBOSE_CONFIGURE:BOOL=OFF \
+		    -D Trilinos_WARNINGS_AS_ERRORS_FLAGS:STRING="" \
+		\
+		    -D HAVE_INTREPID_KOKKOSCORE:BOOL=ON \
+		    -D Kokkos_ENABLE_CXX11:BOOL=ON \
+		    -D Kokkos_ENABLE_Cuda_UVM=OFF \
+		    -D Kokkos_ENABLE_EXAMPLES:BOOL=OFF \
+		    -D Kokkos_ENABLE_OpenMP:BOOL=OFF \
+		    -D Kokkos_ENABLE_Pthread:BOOL=OFF \
+		    -D Kokkos_ENABLE_Serial:BOOL=ON \
+		    -D Kokkos_ENABLE_TESTS:BOOL=ON \
+		    -D TPL_ENABLE_CUDA:STRING=OFF \
+		    -D TPL_ENABLE_CUSPARSE:BOOL=OFF \
+		\
+		    -D Amesos2_ENABLE_KLU2:BOOL=ON \
+		    -D EpetraExt_USING_HDF5:BOOL=OFF \
+		    -D Intrepid_ENABLE_TESTS:BOOL=OFF \
+		    -D Phalanx_INDEX_SIZE_TYPE:STRING="INT" \
+		    -D Phalanx_KOKKOS_DEVICE_TYPE:STRING="SERIAL" \
+		    -D Phalanx_SHOW_DEPRECATED_WARNINGS:BOOL=OFF \
+		    -D Sacado_ENABLE_COMPLEX:BOOL=ON \
+		    -D Teuchos_ENABLE_COMPLEX:BOOL=ON \
+		    -D Tpetra_ENABLE_Kokkos_Refactor:BOOL=ON \
+		    -D Tpetra_INST_PTHREAD:BOOL=OFF \
+		\
+		    -D Trilinos_ENABLE_Amesos2:BOOL=ON \
+		    -D Trilinos_ENABLE_Amesos:BOOL=ON \
+		    -D Trilinos_ENABLE_Anasazi:BOOL=ON \
+		    -D Trilinos_ENABLE_AztecOO:BOOL=ON \
+		    -D Trilinos_ENABLE_Belos:BOOL=ON \
+		    -D Trilinos_ENABLE_EXAMPLES:BOOL=OFF \
+		    -D Trilinos_ENABLE_Epetra:BOOL=ON \
+		    -D Trilinos_ENABLE_EpetraExt:BOOL=ON \
+		    -D Trilinos_ENABLE_Ifpack2:BOOL=ON \
+		    -D Trilinos_ENABLE_Ifpack:BOOL=ON \
+		    -D Trilinos_ENABLE_Intrepid:BOOL=ON \
+		    -D Trilinos_ENABLE_Kokkos:BOOL=ON \
+		    -D Trilinos_ENABLE_KokkosAlgorithms:BOOL=ON \
+		    -D Trilinos_ENABLE_KokkosContainers:BOOL=ON \
+		    -D Trilinos_ENABLE_KokkosCore:BOOL=ON \
+		    -D Trilinos_ENABLE_KokkosExample:BOOL=OFF \
+		    -D Trilinos_ENABLE_ML:BOOL=ON \
+		    -D Trilinos_ENABLE_MOOCHO:BOOL=OFF \
+		    -D Trilinos_ENABLE_OpenMP:BOOL=OFF \
+		    -D Trilinos_ENABLE_MueLu:BOOL=ON \
+		    -D Trilinos_ENABLE_NOX:BOOL=ON \
+		    -D Trilinos_ENABLE_Pamgen:BOOL=ON \
+		    -D Trilinos_ENABLE_Phalanx:BOOL=ON \
+		    -D Trilinos_ENABLE_Piro:BOOL=ON \
+		    -D Trilinos_ENABLE_Rythmos:BOOL=ON \
+		    -D Trilinos_ENABLE_SEACAS:BOOL=ON \
+		    -D Trilinos_ENABLE_STK:BOOL=ON \
+		    -D Trilinos_ENABLE_STKClassic:BOOL=OFF \
+		    -D Trilinos_ENABLE_STKDoc_tests:BOOL=OFF \
+		    -D Trilinos_ENABLE_STKIO:BOOL=ON \
+		    -D Trilinos_ENABLE_STKMesh:BOOL=ON \
+		    -D Trilinos_ENABLE_STKSearch:BOOL=OFF \
+		    -D Trilinos_ENABLE_STKSearchUtil:BOOL=OFF \
+		    -D Trilinos_ENABLE_STKTopology:BOOL=ON \
+		    -D Trilinos_ENABLE_STKTransfer:BOOL=ON \
+		    -D Trilinos_ENABLE_STKUnit_tests:BOOL=OFF \
+		    -D Trilinos_ENABLE_STKUtil:BOOL=ON \
+		    -D Trilinos_ENABLE_Sacado:BOOL=ON \
+		    -D Trilinos_ENABLE_Shards:BOOL=ON \
+		    -D Trilinos_ENABLE_Stokhos:BOOL=ON \
+		    -D Trilinos_ENABLE_Stratimikos:BOOL=ON \
+		    -D Trilinos_ENABLE_TESTS:BOOL=OFF \
+		    -D Trilinos_ENABLE_Teko:BOOL=ON \
+		    -D Trilinos_ENABLE_Teuchos:BOOL=ON \
+		    -D Trilinos_ENABLE_ThreadPool:BOOL=ON \
+		    -D Trilinos_ENABLE_Thyra:BOOL=ON \
+		    -D Trilinos_ENABLE_Tpetra:BOOL=ON \
+		    -D Trilinos_ENABLE_Zoltan2:BOOL=ON \
+		    -D Trilinos_ENABLE_Zoltan:BOOL=ON \
+		\
+		    -D CMAKE_INSTALL_PREFIX:PATH=$INSTALL_DIR \
+		\
+		    -D Trilinos_ENABLE_TriKota:BOOL=OFF \
+		\
+		$EXTRA_ARGS \
+		${TRILINOS_HOME}
+		
+		exit 0
 
 * Example `trilinos-config.sh` to execute if building with the SCOREC tools. WARNING: Needs to be updated.
 
@@ -423,19 +423,50 @@ exit 0
 
 ## Build Albany
 
-* Clone the repo
+* Clone the repository
 
-		cd /ascldap/users/gahanse/src
+		cd /ascldap/users/$USER/src
 		git clone git@github.com:gahansen/Albany.git
 		cd Albany
 
 * Configure the Albany build
 
-		mkdir build
-		cd build
-		./do-configure
+		cd /ascldap/users/$USER
+		mkdir albany-build-gcc-release
+		cd albany-build-gcc-release
+		./albany-config.sh
 
-* CMake configure script `./do-configure`:
+* CMake configure script `./albany-config.sh`:
+
+		#!/bin/bash
+		
+		if [ -f ./CMakeCache.txt ]; then
+		    rm CMakeCache.txt
+		fi
+		
+		# The Trilinos Dir is the same as the PREFIX entry from the
+		# Trilinos configuration script
+		
+		cmake \
+		 -D ALBANY_TRILINOS_DIR:FILEPATH=~/trilinos-install-gcc-release \
+		 -D CMAKE_VERBOSE_MAKEFILE:BOOL=OFF \
+		 -D ENABLE_LCM:BOOL=ON \
+		 -D ENABLE_ATO:BOOL=OFF \
+		 -D ENABLE_QCAD:BOOL=OFF \
+		 -D ENABLE_MOR:BOOL=OFF \
+		 -D ENABLE_SG:BOOL=OFF \
+		 -D ENABLE_ENSEMBLE:BOOL=OFF \
+		 -D ENABLE_FELIX:BOOL=OFF \
+		 -D ENABLE_LAME:BOOL=OFF \
+		 -D ENABLE_LAMENT:BOOL=OFF \
+		 -D ENABLE_CHECK_FPE:BOOL=OFF \
+		 -D ENABLE_KOKKOS_UNDER_DEVELOPMENT:BOOL=OFF \
+		 -D ALBANY_ENABLE_FORTRAN:BOOL=OFF \
+		 -D ENABLE_SLFAD:BOOL=OFF \
+		  \
+		 ~/src/Albany
+
+* CMake configure script for building Albany with SCOREC tools. WARNING: Needs to be updated.
 
 		#!/bin/sh
 		
