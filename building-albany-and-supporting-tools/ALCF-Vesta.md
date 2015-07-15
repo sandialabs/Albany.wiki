@@ -1,3 +1,160 @@
+# Instructions for 2015
+
+This year, we do not need to build any of our own TPLs. We need to be careful about mixing C++11 and Fortran. Add this to your .soft file:
+```
++mpiwrapper-bgclang
++cmake-3.0.2
+```
+Configure Trilinos as follows.
+```
+# July 2015.
+#   Need cmake:
+#     => Use this line in your .soft file:
+#          +cmake-3.0.2
+#   C++11 requirement in Trilinos, especially in Kokkos:
+#     => Use bgclang.
+#     => Use this line in your .soft file:
+#          +mpiwrapper-bgclang
+#   However, (i) bgclang has no Fortran equivalent, and (ii) XL's
+# binaries appear not to be compatible with bgclang's:
+#     => Use the CMAKE_Fortran_COMPILER flag to point to gcc's Fortran compiler.
+
+# Install next to the build directory.
+TRILINSTALLDIR=../install
+
+# The TPLs are already built for us.
+BOOSTDIR=/soft/libraries/boost/current/cnk-bgclang++11/current
+NETCDFDIR=/soft/libraries/netcdf/current/cnk-gcc/current
+PNETCDFDIR=/soft/libraries/alcf/current/gcc/PNETCDF
+HDF5DIR=/soft/libraries/hdf5/current/cnk-gcc/current
+ZLIBDIR=/soft/libraries/alcf/current/gcc/ZLIB
+BLASDIR=/soft/libraries/alcf/current/gcc/BLAS
+LAPACKDIR=/soft/libraries/alcf/current/gcc/LAPACK
+PARMETISDIR=/soft/libraries/alcf/current/gcc/PARMETIS
+METISDIR=/soft/libraries/alcf/current/gcc/METIS
+
+# netcdf and hdf5 ordering are wrong for static linking. Fix with the
+# usual hack of appending these as extra link flags. List libz.a
+# specifically so libz.so is not used.
+EXTRA_LINK_FLAGS="${HDF5DIR}/lib/libhdf5_hl.a;${HDF5DIR}/lib/libhdf5.a;${ZLIBDIR}/lib/libz.a"
+
+# Turn on for a 64-bit local ordinal.
+HAVE_LL=OFF
+
+rm -f CMakeCache.txt;
+
+cmake \
+    -D Trilinos_DISABLE_ENABLED_FORWARD_DEP_PACKAGES=ON \
+    -D CMAKE_INSTALL_PREFIX:PATH=${TRILINSTALLDIR} \
+    -D CMAKE_BUILD_TYPE:STRING="" \
+    -D TPL_ENABLE_MPI:BOOL=ON \
+    -D CMAKE_VERBOSE_MAKEFILE:BOOL=OFF \
+    -D BUILD_SHARED_LIBS:BOOL=OFF \
+    -D Trilinos_ENABLE_SECONDARY_TESTED_CODE:BOOL=OFF \
+    \
+    -D Trilinos_ENABLE_ALL_PACKAGES:BOOL=OFF \
+    -D Trilinos_WARNINGS_AS_ERRORS_FLAGS:STRING="" \
+    -D Trilinos_ENABLE_Teuchos:BOOL=ON \
+    -D Trilinos_ENABLE_Shards:BOOL=ON \
+    -D Trilinos_ENABLE_Sacado:BOOL=ON \
+    -D Trilinos_ENABLE_Epetra:BOOL=ON \
+    -D Trilinos_ENABLE_EpetraExt:BOOL=ON \
+    -D Trilinos_ENABLE_Ifpack:BOOL=ON \
+    -D Trilinos_ENABLE_AztecOO:BOOL=ON \
+    -D Trilinos_ENABLE_Amesos:BOOL=ON \
+    -D Trilinos_ENABLE_Anasazi:BOOL=ON \
+    -D Trilinos_ENABLE_Belos:BOOL=ON \
+    -D Trilinos_ENABLE_ML:BOOL=ON \
+    -D Trilinos_ENABLE_Phalanx:BOOL=ON \
+    -D Trilinos_ENABLE_Intrepid:BOOL=ON \
+    -D Trilinos_ENABLE_NOX:BOOL=ON \
+    -D Trilinos_ENABLE_Stratimikos:BOOL=ON \
+    -D Trilinos_ENABLE_Thyra:BOOL=ON \
+    -D Trilinos_ENABLE_Rythmos:BOOL=ON \
+    -D Trilinos_ENABLE_MOOCHO:BOOL=ON \
+    -D Trilinos_ENABLE_Stokhos:BOOL=ON \
+    -D Trilinos_ENABLE_Piro:BOOL=ON \
+    -D Trilinos_ENABLE_Teko:BOOL=ON \
+    -D Trilinos_ENABLE_Moertel:BOOL=ON \
+    \
+    -D Trilinos_ENABLE_STKIO:BOOL=ON \
+    -D Trilinos_ENABLE_STKMesh:BOOL=ON \
+    -D TPL_ENABLE_Boost:BOOL=ON \
+    -D Boost_INCLUDE_DIRS:FILEPATH="$BOOSTDIR/include" \
+    -D Boost_LIBRARY_DIRS:FILEPATH="$BOOSTDIR/lib" \
+    -D TPL_ENABLE_BoostLib:BOOL=ON \
+    -D BoostLib_INCLUDE_DIRS:FILEPATH="$BOOSTDIR/include" \
+    -D BoostLib_LIBRARY_DIRS:FILEPATH="$BOOSTDIR/lib" \
+    \
+    -D Trilinos_ENABLE_SEACAS:BOOL=ON \
+    -D TPL_ENABLE_X11:BOOL=OFF \
+    -D TPL_ENABLE_Matio:BOOL=OFF \
+    -D Trilinos_ENABLE_SEACASIoss:BOOL=ON \
+    -D Trilinos_ENABLE_SEACASExodus:BOOL=ON \
+    \
+    -D TPL_ENABLE_Netcdf:BOOL=ON \
+    -D Netcdf_INCLUDE_DIRS:PATH="$NETCDFDIR/include" \
+    -D TPL_Netcdf_LIBRARIES="$NETCDFDIR/lib/libnetcdf.a;$PNETCDFDIR/lib/libpnetcdf.a" \
+    -D Netcdf_LIBRARY_DIRS:PATH="$NETCDFDIR/lib" \
+    -D TPL_ENABLE_HDF5:BOOL=ON \
+    -D TPL_HDF5_LIBRARIES="$HDF5DIR/lib/libhdf5_hl.a;$HDF5DIR/lib/libhdf5.a;$ZLIBDIR/lib/libz.a" \
+    -D HDF5_INCLUDE_DIRS:PATH="$HDF5DIR/include" \
+    \
+    -D Trilinos_ENABLE_Tpetra:BOOL=ON \
+    -D Trilinos_ENABLE_Kokkos:BOOL=ON \
+    -D Trilinos_ENABLE_Ifpack2:BOOL=ON \
+    -D Trilinos_ENABLE_Amesos2:BOOL=ON \
+    -D Trilinos_ENABLE_Zoltan2:BOOL=ON \
+    -D Trilinos_ENABLE_MueLu:BOOL=ON \
+    -D Amesos2_ENABLE_KLU2:BOOL=ON \
+    \
+    -D Trilinos_EXTRA_REPOSITORIES:STRING=SCOREC \
+    -D Trilinos_ENABLE_SCOREC:BOOL=ON \
+    -D SCOREC_DISABLE_STRONG_WARNINGS:BOOL=ON \
+    -D Trilinos_ENABLE_EXPORT_MAKEFILES:BOOL=OFF \
+    -D Trilinos_ASSERT_MISSING_PACKAGES:BOOL=OFF \
+    \
+    -D TPL_ENABLE_ParMETIS:STRING=ON \
+    -D ParMETIS_INCLUDE_DIRS:PATH="${PARMETISDIR}/include" \
+    -D ParMETIS_LIBRARY_DIRS:PATH="${PARMETISDIR}/lib" \
+    -D TPL_ENABLE_METIS:STRING=ON \
+    -D METIS_INCLUDE_DIRS:PATH="${METISDIR}/include" \
+    -D METIS_LIBRARY_DIRS:PATH="${METISDIR}/lib" \
+    -D Zoltan_ENABLE_ULLONG_IDS:BOOL=ON \
+    -D Teuchos_ENABLE_LONG_LONG_INT:BOOL=$HAVE_LL \
+    \
+    -D Trilinos_ENABLE_EXPLICIT_INSTANTIATION:BOOL=ON \
+    -D Tpetra_INST_FLOAT=OFF \
+    -D Tpetra_INST_INT_INT=ON \
+    -D Tpetra_INST_DOUBLE=ON \
+    -D Tpetra_INST_COMPLEX_FLOAT=OFF \
+    -D Tpetra_INST_COMPLEX_DOUBLE=OFF \
+    -D Tpetra_INST_INT_LONG=OFF \
+    -D Tpetra_INST_INT_UNSIGNED=OFF \
+    -D Tpetra_INST_INT_LONG_LONG=$HAVE_LL \
+    \
+    -D Trilinos_ENABLE_Kokkos:BOOL=ON \
+    -D Trilinos_ENABLE_KokkosCore:BOOL=ON \
+    -D Phalanx_KOKKOS_DEVICE_TYPE:STRING="SERIAL" \
+    -D Phalanx_INDEX_SIZE_TYPE:STRING="INT" \
+    -D Phalanx_SHOW_DEPRECATED_WARNINGS:BOOL=OFF \
+    -D Kokkos_ENABLE_Serial:BOOL=ON \
+    -D Kokkos_ENABLE_OpenMP:BOOL=OFF \
+    -D Kokkos_ENABLE_Pthread:BOOL=OFF \
+    \
+    -D CMAKE_CXX_FLAGS:STRING="-Wno-deprecated-declarations -Wno-sign-compare" \
+    -D TPL_BLAS_LIBRARIES="$BLASDIR/lib/libblas.a" \
+    -D TPL_LAPACK_LIBRARIES="$LAPACKDIR/lib/liblapack.a;$LAPACKDIR/lib/libtmglib.a" \
+    -D CMAKE_Fortran_COMPILER="/soft/compilers/wrappers/gcc/mpif90" \
+    -D Trilinos_EXTRA_LINK_FLAGS:STRING=${EXTRA_LINK_FLAGS} \
+    \
+    ../
+```
+
+# Instructions for 2014
+
+What follows are instructions for the 2014 ATPESC build.
+
 ## Set up your build environment
 
 Please place the following lines in your `~/.soft` file:
