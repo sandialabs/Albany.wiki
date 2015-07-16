@@ -31,7 +31,7 @@ These install instructions assume that a base install directory of `/ascldap/use
 * Version 1.8.14
 
 		cd /ascldap/users/$USER/src/
-		curl http://www.hdfgroup.org/ftp/HDF5/current/src/hdf5-1.8.14.tar.gz -O
+		curl https://www.hdfgroup.org/ftp/HDF5/releases/hdf5-1.8.14/src/hdf5-1.8.14.tar.gz -O
 		tar -xvf hdf5-1.8.14.tar.gz
 		cd hdf5-1.8.14
 		./configure CC=mpicc FC=mpif90 CXX=mpicxx CXXFLAGS="-fPIC -O3" CFLAGS="-fPIC -O3" FCFLAGS="-fPIC -O3" --enable-parallel --enable-shared=no --with-zlib=/ascldap/users/$USER --prefix=/ascldap/users/$USER
