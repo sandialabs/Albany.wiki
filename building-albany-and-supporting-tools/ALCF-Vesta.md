@@ -22,7 +22,7 @@ Configure Trilinos as follows.
 # Install next to the build directory.
 TRILINSTALLDIR=../install
 
-# The TPLs are already built for us.
+# These TPLs are already built for us.
 NETCDFDIR=/soft/libraries/netcdf/current/cnk-gcc/current
 PNETCDFDIR=/soft/libraries/alcf/current/gcc/PNETCDF
 HDF5DIR=/soft/libraries/hdf5/current/cnk-gcc/current
