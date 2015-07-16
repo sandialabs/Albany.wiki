@@ -23,7 +23,6 @@ Configure Trilinos as follows.
 TRILINSTALLDIR=../install
 
 # The TPLs are already built for us.
-BOOSTDIR=/soft/libraries/boost/current/cnk-bgclang++11/current
 NETCDFDIR=/soft/libraries/netcdf/current/cnk-gcc/current
 PNETCDFDIR=/soft/libraries/alcf/current/gcc/PNETCDF
 HDF5DIR=/soft/libraries/hdf5/current/cnk-gcc/current
@@ -32,6 +31,10 @@ BLASDIR=/soft/libraries/alcf/current/gcc/BLAS
 LAPACKDIR=/soft/libraries/alcf/current/gcc/LAPACK
 PARMETISDIR=/soft/libraries/alcf/current/gcc/PARMETIS
 METISDIR=/soft/libraries/alcf/current/gcc/METIS
+BOOSTDIR=/soft/libraries/boost/current/cnk-gcc-4.7.2/current
+
+# Make Trilinos choose the .a rather than .so files.
+BOOST_LIBS="$BOOSTDIR/lib/libboost_program_options.a;$BOOSTDIR/lib/libboost_system.a"
 
 # netcdf and hdf5 ordering are wrong for static linking. Fix with the
 # usual hack of appending these as extra link flags. List libz.a
@@ -81,10 +84,10 @@ cmake \
     -D Trilinos_ENABLE_STKMesh:BOOL=ON \
     -D TPL_ENABLE_Boost:BOOL=ON \
     -D Boost_INCLUDE_DIRS:FILEPATH="$BOOSTDIR/include" \
-    -D Boost_LIBRARY_DIRS:FILEPATH="$BOOSTDIR/lib" \
+    -D TPL_Boost_LIBRARIES=${BOOST_LIBS} \
     -D TPL_ENABLE_BoostLib:BOOL=ON \
     -D BoostLib_INCLUDE_DIRS:FILEPATH="$BOOSTDIR/include" \
-    -D BoostLib_LIBRARY_DIRS:FILEPATH="$BOOSTDIR/lib" \
+    -D TPL_BoostLib_LIBRARIES=${BOOST_LIBS} \
     \
     -D Trilinos_ENABLE_SEACAS:BOOL=ON \
     -D TPL_ENABLE_X11:BOOL=OFF \
@@ -95,7 +98,6 @@ cmake \
     -D TPL_ENABLE_Netcdf:BOOL=ON \
     -D Netcdf_INCLUDE_DIRS:PATH="$NETCDFDIR/include" \
     -D TPL_Netcdf_LIBRARIES="$NETCDFDIR/lib/libnetcdf.a;$PNETCDFDIR/lib/libpnetcdf.a" \
-    -D Netcdf_LIBRARY_DIRS:PATH="$NETCDFDIR/lib" \
     -D TPL_ENABLE_HDF5:BOOL=ON \
     -D TPL_HDF5_LIBRARIES="$HDF5DIR/lib/libhdf5_hl.a;$HDF5DIR/lib/libhdf5.a;$ZLIBDIR/lib/libz.a" \
     -D HDF5_INCLUDE_DIRS:PATH="$HDF5DIR/include" \
@@ -142,11 +144,22 @@ cmake \
     -D Kokkos_ENABLE_OpenMP:BOOL=OFF \
     -D Kokkos_ENABLE_Pthread:BOOL=OFF \
     \
+    -D Trilinos_ENABLE_Zoltan:BOOL=ON \
+    -D Zoltan_ENABLE_TESTS:BOOL=ON \
+    -D Zoltan_ENABLE_EXAMPLES:BOOL=ON \
+    -D Zoltan_ENABLE_F90INTERFACE:BOOL=ON \
+    -D Zoltan_ENABLE_ParMETIS:BOOL=ON \
+    -D Zoltan_ENABLE_Scotch:BOOL=OFF \
+    -D Scotch_LIBRARY_DIRS:FILEPATH="/Users/kddevin/InstalledSoftware/scotch_6.0.3_clang/32bit/lib" \
+    -D Scotch_INCLUDE_DIRS:FILEPATH="/Users/kddevin/InstalledSoftware/scotch_6.0.3_clang/32bit/include" \
+    \
     -D CMAKE_CXX_FLAGS:STRING="-Wno-deprecated-declarations -Wno-sign-compare" \
     -D TPL_BLAS_LIBRARIES="$BLASDIR/lib/libblas.a" \
     -D TPL_LAPACK_LIBRARIES="$LAPACKDIR/lib/liblapack.a;$LAPACKDIR/lib/libtmglib.a" \
     -D CMAKE_Fortran_COMPILER="/soft/compilers/wrappers/gcc/mpif90" \
     -D Trilinos_EXTRA_LINK_FLAGS:STRING=${EXTRA_LINK_FLAGS} \
+    -D F77_FUNC:STRING="(name,NAME) name" \
+    -D F77_FUNC_:STRING="(name,NAME) name" \
     \
     ../
 ```
