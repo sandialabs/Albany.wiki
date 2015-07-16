@@ -1,6 +1,6 @@
 # Instructions for 2015
 
-This year, we do not need to build any of our own TPLs. We need to be careful about mixing C++11 and Fortran. Add this to your .soft file:
+Add this to your .soft file:
 ```
 +mpiwrapper-bgclang
 +cmake-3.0.2
