@@ -32,6 +32,8 @@ LAPACKDIR=/soft/libraries/alcf/current/gcc/LAPACK
 PARMETISDIR=/soft/libraries/alcf/current/gcc/PARMETIS
 METISDIR=/soft/libraries/alcf/current/gcc/METIS
 BOOSTDIR=/soft/libraries/boost/current/cnk-gcc-4.7.2/current
+# These are not.
+MYTPLDIR=/home/ambradl/tpl
 
 # Make Trilinos choose the .a rather than .so files.
 BOOST_LIBS="$BOOSTDIR/lib/libboost_program_options.a;$BOOSTDIR/lib/libboost_system.a"
@@ -149,9 +151,9 @@ cmake \
     -D Zoltan_ENABLE_EXAMPLES:BOOL=ON \
     -D Zoltan_ENABLE_F90INTERFACE:BOOL=ON \
     -D Zoltan_ENABLE_ParMETIS:BOOL=ON \
-    -D Zoltan_ENABLE_Scotch:BOOL=OFF \
-    -D Scotch_LIBRARY_DIRS:FILEPATH="/Users/kddevin/InstalledSoftware/scotch_6.0.3_clang/32bit/lib" \
-    -D Scotch_INCLUDE_DIRS:FILEPATH="/Users/kddevin/InstalledSoftware/scotch_6.0.3_clang/32bit/include" \
+    -D Zoltan_ENABLE_Scotch:BOOL=ON \
+    -D Scotch_LIBRARY_DIRS:FILEPATH="$MYTPLDIR/lib" \
+    -D Scotch_INCLUDE_DIRS:FILEPATH="$MYTPLDIR/include" \
     \
     -D CMAKE_CXX_FLAGS:STRING="-Wno-deprecated-declarations -Wno-sign-compare" \
     -D TPL_BLAS_LIBRARIES="$BLASDIR/lib/libblas.a" \
