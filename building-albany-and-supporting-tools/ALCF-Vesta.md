@@ -5,7 +5,7 @@ Add this to your .soft file:
 +mpiwrapper-bgclang
 +cmake-3.0.2
 ```
-Configure Trilinos as follows.
+Configure Trilinos as follows. (The block starting with Trilinos_ENABLE_Zoltan is for another user of this Trilinos build and can be omitted in a build meant only for Albany.)
 ```
 # July 2015.
 #   Need cmake:
