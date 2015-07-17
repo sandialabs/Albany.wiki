@@ -528,4 +528,3 @@ These install instructions assume that a base install directory of `/ascldap/use
 * Build Albany
     
         make -j 8
-        make install
