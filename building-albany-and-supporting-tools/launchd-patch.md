@@ -1,3 +1,4 @@
+```
 diff --git a/clientloop.c b/clientloop.c
 index 59ad3a2..724acf4 100644
 --- a/clientloop.c
@@ -104,3 +105,4 @@ index 9efe89c..07153aa 100644
  	}
  #endif
  	/*
+```
