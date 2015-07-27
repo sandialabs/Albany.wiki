@@ -287,7 +287,7 @@ to
 
 * Edit source according to https://trac.macports.org/browser/trunk/dports/net/openssh/files/launchd.patch?rev=121205
 
-  [Download patch file](/building-albany-and-supporting-tools/launchd-patch.md)
+  [[Download patch file|launchd-patch]]
 
 * Build OpenSSH
 
