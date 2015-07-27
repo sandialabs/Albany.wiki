@@ -1,7 +1,7 @@
 # Mac OSX Yosemite 10.10.4
 
 * Apple LLVM version 7.0.0 (clang-700.0.53.3)
-* XCode Version 7.0 beta
+* XCode Version 7.0
 * Use GNU Fortran (GCC) 5.1.0
 
 ## Building MPICH
@@ -46,7 +46,7 @@
         make -j 4 
         make install
 
-## Building boost
+## Building Boost
 
 * Version 1.58.0
 
@@ -278,3 +278,19 @@ to
 		make -j 4
 
 * Copy *macvim/src/MacVim/build/Release/MacVim.app* to *Applications* folder
+
+## OpenSSH (SFTP) with History and Filename Completion
+
+* Get OpenSSH 6.9p1 
+
+		wget http://openbsd.mirrorcatalogs.com/pub/OpenBSD/OpenSSH/portable/openssh-6.9p1.tar.gz
+
+* Edit source according to https://trac.macports.org/browser/trunk/dports/net/openssh/files/launchd.patch?rev=121205
+
+  [Download patch file](launch.patch)
+
+* Build OpenSSH
+
+		./configure --with-zlib=/usr/local/mpich-3.1.4/lib --prefix=/usr/local --with-xauth=/opt/X11/bin/xauth --with-libedit
+		make -j 4
+		make -j 4 install
