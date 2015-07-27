@@ -21,3 +21,5 @@
 [[Building master branch on Westley - RHEL6 and Intel 15.0.0 |Westley]]
 
 [[Building master branch on Mac OS X (Mavericks) using GCC |BuildTrilinosAlbanyMacOSX.pdf]]
+
+[[Building master branch on Westley - RHEL6 and Intel 15.0.0 - MIC card |Westley-mic]]
