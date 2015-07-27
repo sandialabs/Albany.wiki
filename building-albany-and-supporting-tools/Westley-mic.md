@@ -1,11 +1,11 @@
 ## Set up your build environment
 
 		. /opt/intel/bin/compilervars.sh intel64
-		export PATH=/opt/intel/bin:/usr/local/share/cmake-3.1/bin:/usr/lib64/qt-3.3/bin:/usr/local/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/sbin::$HOME/bin
-		. /opt/intel/impi/5.0.1.035/mic/bin/mpivars.sh
+		export PATH=/opt/intel/impi/5.0.3.048/intel64/bin:/usr/local/trilinos/MPI_REL/bin:/opt/intel/bin:/usr/lib64/qt-3.3/bin:/usr/local/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/sbin::$HOME/bin
+		. /opt/intel/impi/5.0.3.048/mic/bin/mpivars.sh
 
 
-These install directions assume that a base install directory of `/usr/local/host` is used
+These install directions assume that a base install directory of `/usr/local/mic` is used
 
 ## Install the required Third Party Libraries (TPLs) for Trilinos
 
@@ -20,8 +20,7 @@ These install directions assume that a base install directory of `/usr/local/hos
 		wget http://www.open-mpi.org/software/hwloc/v1.10/downloads/hwloc-1.10.0.tar.bz2
 		tar -xvf hwloc-1.10.0.tar.bz2
 		cd hwloc-1.10.0
-        ./configure CC=mpiicc CFLAGS="-O3 -mmic -fopenmp" CXX=mpiicpc CXXFLAGS="-O3 -mmic -fopenmp" \
-		    --host=x86_64-k1om-linux --enable-shared=no --enable-static=yes --prefix=/usr/local/mic
+		./configure CC=mpiicc CFLAGS="-O3 -mmic -fopenmp" CXX=mpiicpc CXXFLAGS="-O3 -mmic -fopenmp" LDFLAGS=-static --host=x86_64-k1om-linux --enable-shared=no --enable-static=yes --prefix=/usr/local/mic
         make -j 8
         make install
 
@@ -94,17 +93,19 @@ release, so we are using the votd for now.
 		mkdir build
 		cd build
 		cmake \
-		-DCMAKE_C_COMPILER=mpiicc \
+		-DCMAKE_C_COMPILER=/opt/intel/impi/5.0.3.048/intel64/bin/mpiicc \
+		-DHDF5_LIB=/usr/local/mic/lib/libhdf5.a \
+		-DHDF5_HL_LIB=/usr/local/mic/lib/libhdf5_hl.a \
+		-DHDF5_INCLUDE_DIR=/usr/local/mic/include \
 		-DCMAKE_C_FLAGS="-I/usr/local/mic/include -O3 -mmic -fopenmp" \
 		-DCMAKE_EXE_LINKER_FLAGS="-L/usr/local/mic/lib -O3 -mmic -fopenmp" \
 		-DCMAKE_INSTALL_PREFIX=/usr/local/mic \
-		-DENABLE_DAP=OFF -DBUILD_SHARED_LIBS=OFF -DENABLE_FSYNC=OFF -DENABLE_CDMREMOTE=OFF \
+		-DENABLE_DAP=OFF -DENABLE_CDMREMOTE=OFF \
 		-DENABLE_DOXYGEN=OFF -DENABLE_NETCDF_4=ON -DCMAKE_BUILD_TYPE=RELEASE -DENABLE_EXAMPLES=OFF \
-		-DENABLE_TESTS=OFF -DCMAKE_SKIP_INSTALL_RPATH=ON \
+		-DENABLE_TESTS=OFF -DENABLE_PARALLEL=ON -DBUILD_SHARED_LIBS=OFF \
 		-DZLIB_INCLUDE_DIRS=/usr/local/mic/include \
 		-DZLIB_LIBRARY=/usr/local/mic/lib/libz.a \
 		-DBUILD_UTILITIES=OFF \
-		-DHAVE_FILE_LENGTH_I64=OFF \
 		..
 
         make -j 8 
@@ -112,21 +113,18 @@ release, so we are using the votd for now.
 
 ## Building boost
 
-* Version 1.57.0
+* Version 1.58.0
 
 		cd /usr/local/src/
-		wget http://sourceforge.net/projects/boost/files/boost/1.57.0/boost_1_57_0.tar.gz/download
-		tar -xvf boost_1_57_0.tar.gz
-		cd boost_1_57_0
+		wget http://sourceforge.net/projects/boost/files/boost/1.58.0/boost_1_58_0.tar.gz/download
+		tar -xvf boost_1_58_0.tar.gz
+		cd boost_1_58_0
 
 * Build boost with the commands
 
-        echo "using intel : host : : <cxxflags>-O3 ;" \
+        echo "using intel : mic : : <cxxflags>\"-O3 -mmic -fopenmp\" ;" \
 			> ~/user-config.jam
-        echo "using intel : mic  : : <cxxflags>\"-O3 -mmic -fopenmp\" ;" \
-			>> ~/user-config.jam
-			>> ~/user-config.jam
-        echo "using mpi : /opt/intel/impi/5.0.1.035/intel64/bin/mpiicpc : <cxxflags>\"-I/opt/intel/impi/5.0.1.035/intel64/include -O3 -mmic -fopenmp\" ;" \
+        echo "using mpi : /opt/intel/impi/5.0.3.048/intel64/bin/mpiicpc : <cxxflags>\"-I/opt/intel/impi/5.0.3.048/intel64/include -O3 -mmic -fopenmp\" ;" \
 			>> ~/user-config.jam
         ./bootstrap.sh \
 		--with-libraries=signals,regex,filesystem,system,mpi,serialization,thread,program_options,exception \
