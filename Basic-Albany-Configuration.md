@@ -35,5 +35,7 @@ There are numerous options in the Albany configuration to enable or disable vari
     [...]
 
 To enable an option, such as QCAD, add 
+
      -D ENABLE_QCAD=ON \
+
 to the cmake configuration script.
