@@ -8,6 +8,7 @@ The Trilinos installation path should match the $TRILINSTALLDIR from the [[Trili
 
 There are numerous options in the Albany configuration to enable or disable various physics sets and algorithmic options. These choices are all echoed to the screen during the cmake step.
 
+    [...]
     Checking which Albany physics sets are enabled:
     -- DEMO_PDES is Enabled, compiling with -DALBANY_DEMO_PDES
     -- LCM       is Enabled, compiling with -DALBANY_LCM
@@ -31,6 +32,7 @@ There are numerous options in the Albany configuration to enable or disable vari
     -- SG        is NOT Enabled.
     -- ENSEMBLE  is NOT Enabled.
     -- CONTACT   is NOT Enabled.
+    [...]
 
 To enable an option, such as QCAD, add 
      -D ENABLE_QCAD=ON \
