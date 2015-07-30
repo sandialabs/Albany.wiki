@@ -1,6 +1,6 @@
 [[Instructions on how to configure Trilinos|albany:-building-trilinos]]
 
-[[TEST|simple-albany-configuration]]
+[[Simple Albany Configuration|simple-albany-configuration]]
 
 [[Building on OSX Mountain Lion using Intel|mountain-lion-using-intel]]
 
