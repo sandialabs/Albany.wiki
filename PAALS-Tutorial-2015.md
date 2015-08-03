@@ -27,11 +27,11 @@
   * Algorithms
     * [Parallel Mesh Generation]
 * Source code
-  * <code>/projects/FASTMath/ATPESC-2014/install/scorec/src/generate.cc</code>
+  * <code>/projects/FASTMath/ATPESC-2015/install/pumi/src/generate.cc</code>
 * Example data files
-  * Executable: <code>/projects/FASTMath/ATPESC-2014/install/scorec/bin/generate</code>
-  * Input files: <code>/projects/FASTMath/ATPESC-2014/examples/paals/ex1/upright.smd</code>
-  * Output files: <code>/projects/FASTMath/ATPESC-2014/examples/paals/ex1/out/</code>
+  * Executable: <code>/projects/FASTMath/ATPESC-2015/install/pumi/bin/generate</code>
+  * Input files: <code>/projects/FASTMath/ATPESC-2015/examples/paals/ex1/upright.smd</code>
+  * Output files: <code>/projects/FASTMath/ATPESC-2015/examples/paals/ex1/out/</code>
 * Executing the example
   * Execution time: ~6 minutes 
   * Number of cores: 128
@@ -45,7 +45,7 @@ cd ex1
 </pre>
   * Run the mesh generation tools and write scorec mesh files and paraview files.
 <pre>
-qsub -A ATPESC2014 -q Q.ATPESC -O generate -n 16 --mode c8 --proccount 128 -t 10 ./generate upright.smd 13M
+qsub -A ATPESC2015 -q Q.ATPESC -O generate -n 16 --mode c8 --proccount 128 -t 10 ./generate upright.smd 13M
 </pre>
 * Examining results
   * Follow the output as the example runs <code>tail -f generate.output</code>, hold <code>Ctrl</code> then press <code>c</code> to exit.
