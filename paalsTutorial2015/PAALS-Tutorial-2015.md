@@ -89,7 +89,7 @@ qsub -A ATPESC2015 -q Q.ATPESC -O generate -n 16 --mode c8 --proccount 128 -t 10
 cd $HOME/paals
 cp -r /projects/FASTMath/ATPESC-2015/examples/paals/ex3 .
 cd ex3
-tar xzf 13M.tar.gz
+tar xf 13M.tar.gz
 </pre>
   * Run the partitioning tools and write Parview (<code>*vtu</code>) files.<pre>
 cd $HOME/paals/ex3
@@ -173,7 +173,7 @@ begins to fail in the ligament (the area shown in red in the "onset of necking" 
 cd $HOME/paals
 cp -r /projects/FASTMath/ATPESC-2015/examples/paals/ex5/ .
 cd ex5
-tar xzf mesh.tar.gz</pre>
+tar xf mesh.tar.gz</pre>
   * Run PAALS<pre>
 qsub -A ATPESC2014 -q Q.ATPESC -O albany --proccount 1024 -n 64 -t 30 --mode c16 ./AlbanyT</pre>
 * Examining results
