@@ -83,7 +83,7 @@ qsub -A ATPESC2014 -q Q.ATPESC -O generate -n 16 --mode c8 --proccount 128 -t 10
   * Output files: <code>/projects/FASTMath/ATPESC-2014/examples/paals/ex3/out/</code>
 * Executing the example
   * Execution time: ~5 mins
-  * Number of cores: 128
+  * Number of cores: 512
   * Number of nodes: 16
   * Setup <pre>
 cd $HOME/paals
@@ -93,7 +93,7 @@ tar xzf 13M.tar.gz
 </pre>
   * Run the partitioning tools and write Parview (<code>*vtu</code>) files.<pre>
 cd $HOME/paals/ex3
-qsub -A ATPESC2014 -q Q.ATPESC -O zsplit -n 16 --mode c8 --proccount 128 -t 20 ./zsplit upright.smd 13M/ 13M512p 4
+qsub -A ATPESC2014 -q Q.ATPESC -O zsplit -n 16 --mode c32 --proccount 512 -t 20 ./zsplit upright.smd 13M/ 13M512/ 13M512 4
 </pre>
 * Examining results
   * Compare <code>zsplit.output</code> to <code>out/out.txt</code>.
