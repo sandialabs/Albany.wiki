@@ -97,8 +97,9 @@ qsub -A ATPESC2015 -q ATPESC2015 -O zsplit -n 16 --mode c8 --proccount 128 -t 20
 </pre>
 * Examining results
   * Compare <code>zsplit.output</code> to <code>out/out.txt</code>.
-  * Partition quality statistics are output for the initial partition and the final partition; respectively marked with 'Pre' and 'Post'.  The number of disconnected components, neighbors, and shared vertices have all decreased with the Zoltan partition.  Also note the reduction of the 175% (2.75) element imbalance to 5% (1.05).  
-  * _Optional_ - Transfer the <code>*vtu</code> files as was done in Exercise 2.  Note the differences in shape and connectedness between the initial partition and the Zoltan/ParMETIS partition.
+  * Partition quality statistics are output for the initial, RIB, final ParMA partition; respectively marked with 'Initial', 'afterSplit', and 'final'.  After RIB the number of disconnected components (<code>disconnected <max avg></code>) increases, indicating degraded part connectivity, but the vertex and element imbalance (the first and forth value on the line <code>entity imbalance <v e f r></code>) has decreased from 130%(2.30) to 34%(1.34) and 175%(2.75) to perfectly balanced(1.00), respectively.  After ParMA improvement the average number of disconnected components per part is reduced from 4.8 to 0.316, entity imbalances are at most 6%(1.06), and the total number of vertices in the mesh (the first value on the line <code>weighted vtx <tot max min avg></code>) is reduced by 0.6%.
+  * Bonus question ( a cookie will be mailed to your home address if you can answer this... maybe ).  How can the total number of vertices change after partitioning?  Hint: think about the common/shared boundary of the parts.
+  * _Optional_ - Generate <code>*vtu</code> files via the <code>render</code> tool using the command XYZ and visualized following the steps described in Exercise 2.  Note the differences in shape and connectedness between the initial partition and the RIB+ParMA partition.
 
 ## Exercise 4 - Weld Failure: Motivation for the use of Mesh Adaptation
 
