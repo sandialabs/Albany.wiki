@@ -8,7 +8,7 @@
 [Zoltan]: http://www.cs.sandia.gov/Zoltan/
 [ParMetis]: http://glaros.dtc.umn.edu/gkhome/views/metis
 [Multi-level graph partitioning]: http://glaros.dtc.umn.edu/gkhome/node/82
-[Recursive Inertial Bisection (RIB)]: http://www.cs.sandia.gov/Zoltan/ug_html/ug_alg_rib.html)
+[Recursive Inertial Bisection (RIB)]: http://www.cs.sandia.gov/Zoltan/ug_html/ug_alg_rib.html
 [Unstructured mesh based diffusive improvement (ParMA)]: https://www.scorec.rpi.edu/reports/view_report.php?id=665
 [PAALS]: http://www.fastmath-scidac.org/research/parallel-albany-adaptive-loop-scorec.html
 [Albany]: https://gahansen.github.io/Albany/
