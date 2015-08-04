@@ -95,16 +95,16 @@ cd ex3
 tar xzf 13M.tar.gz
 </pre>
   * Run the partitioning tools and write mesh (<code>*smb</code>) files.<pre>
+  ** The arguments are <code>model inputMesh outputMesh partitionFactor partitionMethod partitionApproach doLocalPartitioning</code> 
 cd $HOME/paals/ex3
 qsub -A ATPESC2015 -q ATPESC2015 -O ptnParma -n 16 --mode c32 --proccount 512 -t 20 ./ptnParma_nothread upright.smd 13M/ 13M512p/ 4 rib reptn 0
-  ** The arguments are <code>model inputMesh outputMesh partitionFactor partitionMethod partitionApproach doLocalPartitioning</code> 
 </pre>
 * Examining results
   * Compare <code>ptnParma.output</code> to <code>out/out.txt</code>.
   * Partition quality statistics are output for the initial, RIB, final ParMA partition; respectively marked with 'Initial', 'afterSplit', and 'final'.  After RIB the number of disconnected components (<code>disconnected \<max avg\></code>) increases, indicating degraded part connectivity, but the vertex and element imbalance (the first and forth value on the line <code>entity imbalance \<v e f r\></code>) has decreased from 130%(2.30) to 34%(1.34) and 175%(2.75) to perfectly balanced(1.00), respectively.  After ParMA improvement the average number of disconnected components per part is reduced from 4.8 to 0.316, entity imbalances are at most 6%(1.06), and the total number of vertices in the mesh (the first value on the line <code>weighted vtx \<tot max min avg\></code>) is reduced by 0.6%.
   * Bonus question ( a cookie will be mailed to your home address if you can answer this... maybe ).  How can the total number of vertices change after partitioning?  Hint: think about the common/shared boundary of the parts.
   * _Optional_ - Run <code>ptnParma_nothread</code> with the <code>partitionMethod</code> set to 'pmetis' and examine the results.  How much longer did partitioning take (look for output lines 'planned Zoltan split factor' and 'elapsed migration time')?  How does the partition quality compare to RIB?
-  * _Optional_ - Generate <code>*vtu</code> files via the <code>render</code> tool using the command XYZ and visualized following the steps described in Exercise 2.  Note the differences in shape and connectedness between the initial partition and the RIB+ParMA partition.
+  * _Optional_ - Generate <code>*vtu</code> files via the <code>render</code> tool using the command <code>mkdir vtu; qsub -A ATPESC2015 -q ATPESC2015 -O render -n 16 --mode c32 --proccount 512 -t 20 ./render upright.smd 13M512p/ vtu/13M512p</code> and visualize them following the steps described in Exercise 2.  Note the differences in shape and connectedness between the initial partition and the RIB+ParMA partition.
 
 ## Exercise 4 - Weld Failure: Motivation for the use of Mesh Adaptation
 
