@@ -185,8 +185,8 @@ src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/CanStress.png">
 <table align="right">
 <caption align="bottom">Cauchy stress movie.</caption>
 <tr><td>
-<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/Cauchy.avi"><img width=600 align="right" 
-src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/Cauchy.avi"></a>
+<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/Cauchy.gif"><img width=600 align="right" 
+src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/Cauchy.gif"></a>
 </td></tr></table> 
 
 <table align="right">
@@ -199,8 +199,8 @@ src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/closeup.png"></
 <table align="right">
 <caption align="bottom">Temperature movie.</caption>
 <tr><td>
-<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/Temp.avi"><img width=600 align="right" 
-src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/Temp.avi"></a>
+<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/Temp.gif"><img width=600 align="right" 
+src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/Temp.gif"></a>
 </td></tr></table> 
 
 
