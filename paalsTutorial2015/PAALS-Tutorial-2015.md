@@ -225,6 +225,10 @@ src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/Temp.gif"></a>
     we have just undertaken here. Mesh adaptation allows us to manage the spatial discretization error of the simulation
     as it evolves.
 
+  * The Albany multiphysics code is open source, and is available at http://gahansen.github.io/Albany
+
+    [Albany]: https://gahansen.github.io/Albany/
+
 
 ## Additional References
 

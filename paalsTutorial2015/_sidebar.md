@@ -4,9 +4,7 @@
 
 [[Exercise 3|PAALS-Tutorial-2015#exercise-3---partitioning]]
 
-[[Exercise 4|PAALS-Tutorial-2015#exercise-4---weld-failure-motivation-for-the-use-of-mesh-adaptation]]
-
-[[Exercise 5|PAALS-Tutorial-2015#exercise-5---adaptive-j2-plasticity]]
+[[Exercise 4|PAALS-Tutorial-2015#exercise-4---thermomechanical-response-of-a-heated-can]]
 
 [[Additional References|PAALS-Tutorial-2015#additional-references]]
 
