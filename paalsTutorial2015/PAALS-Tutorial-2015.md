@@ -106,54 +106,45 @@ qsub -A ATPESC2015 -q ATPESC2015 -O ptnParma -n 16 --mode c32 --proccount 512 -t
   * _Optional_ - Run <code>ptnParma_nothread</code> with the <code>partitionMethod</code> set to 'pmetis' and examine the results.  How much longer did partitioning take (look for output lines 'planned Zoltan split factor' and 'elapsed migration time')?  How does the partition quality compare to RIB?
   * _Optional_ - Generate <code>*vtu</code> files via the <code>render</code> tool using the command <code>mkdir vtu; qsub -A ATPESC2015 -q ATPESC2015 -O render -n 16 --mode c32 --proccount 512 -t 20 ./render upright.smd 13M512p/ vtu/13M512p</code> and visualize them following the steps described in Exercise 2.  Note the differences in shape and connectedness between the initial partition and the RIB+ParMA partition.
 
-## Exercise 4 - Weld Failure: Motivation for the use of Mesh Adaptation
+## Exercise 4 - Thermomechanical response of a heated can
 
 <table align="right">
-<caption align="bottom">Load-displacement behavior showing the failure of a welded joint.</caption>
+<caption align="bottom">Heating of the can drives a decomposition process that pressurizes the can.</caption>
 <tr><td>
-<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/ExpFailure.png"><img width=600 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/ExpFailure.png"></a>
+<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/CanTemp.png"><img width=600 align="right" 
+src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/CanTemp.png"></a>
 </td></tr></table> 
 
-* Motivational exercise: predict (computationally) the peak strength of the welded joint, 
-and the drop in the load-bearing capacity of the joint as the weld fails.
-  * The inset pictures show the state of the welded joint at various locations on the load-displacement
-diagram.
-
-<table align="right">
-<caption align="bottom">Comparison of the computed load-displacement curve vs. experiment.</caption>
-<tr><td>
-<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/VoidConv.png"><img width=600 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/VoidConv.png"></a>
-</td></tr></table> 
-
-* Note that none of the simulations match the experimental data beyond a displacement of 0.4 mm.
-  * The simulation without synthetic voids (blue curve) shows that the simulated joint is significantly stronger than the
-actual welded joint. The presence of porosity in the actual weld makes it weaker.
-* We then attempt to increase the fidelity of the simulation by adding synthetic voids that approximate the porosity present in 
-the actual weld.
-  * All simulations containing voids, whether fine or coarse mesh, fail to predict the load shedding behavior as the joint 
-begins to fail in the ligament (the area shown in red in the "onset of necking" diagram).
-  * Even more problematic, the linear solver in the simulation code fails to converge near the apex of the loading curve, ending the simulation prematurely.
-* What might be the cause of this inability to predict the load shedding behavior in the simulations with voids?
-* What might be responsible for the lack of convergence of the linear solver?
-* How might these issues be mitigated?
-
-## Exercise 5 - Adaptive J2 Plasticity
-<table align="right"><caption align="bottom">Initial curved mesh with 170k tets (left) and detail of mesh (right).</caption> <tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upQuadInit_wbox.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upQuadInit_wbox.png"></a></td> <td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upQuadInit_detail.png"><img style='border:1px solid red' width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upQuadInit_detail.png"></a></td></tr> </table> 
+* Background: The above figure shows the can near thermal equilibrium at 700 K. The can starts at room
+temperature and is heated in a fire. As the heating proceeds, material within the can decomposes and pressurizes
+the can. The thin wall deforms under pressure and stresses the weld at the top, where the can wall is welded to
+the lid.
+* Question: Do stresses in the weld reach the point of causing the weld to fail and vent the contents of the
+can into the atmosphere?
 
 * Problem Description
-  * Upright geometry
+  * Can geometry
+  * Initial conditions:
+    * Uniform temperature of 300 K
+    * Zero stress state, all displacements set to zero, zero traction and pressure
   * Boundary conditions:
-    * Max y face: Zero x,y, and z displacement
-    * Min y face: Applied y displacement over 5 load steps
-      * u_y = {-.001,-.002,-.003,-.004,-.005}
-  * Maximum strain of 2.5% in y-direction
-  * J2 Plasticity Model (isotropic hardening)
-    * Elastic Modulus: 1 GPa
-    * Poisson's Ratio: 0.3
-    * Yield Strength: 50 MPa
-    * Hardening Modulus: 100 Mpa
+    * Top of lid: Zero x,y, and z displacement
+    * Center of can: Symmetry condition of zero axial displacement
+    * Can bottom: Temperature starts at 300 K and ramps up to 800 K
+    * Can pressure: Begins at 0 and stops at 160 MPa - developed by heat driven chemical
+      decomposition of can contents
+  * Linear elastic mechanics (thermo-elasticity)
+    * Elastic Modulus: 170.3 GPa
+      * Linear temperature coefficient: -0.01
+    * Poisson's Ratio: 0.32
+    * Thermal Conductivity: 45.0
+    * Density: 45.0
+    * Thermal transient coefficient: 1.0
+    * Thermal expansion coefficient: 1.0e-05
+    * Heat capacity: 500.0
 * Demonstrates
-  * PAALS adaptive loop using a plasticity model
+  * PAALS adaptive loop driven by complex thermoelastic physics
+  * Superconvergent patch recovery based error indicator driven adaptation, based on Cauchy stresses (Zienkiewicz-Zhu)
   * Software
     * [PAALS]
       * [Albany]
@@ -164,33 +155,54 @@ begins to fail in the ligament (the area shown in red in the "onset of necking" 
         * [Zoltan]
         * [ParMetis]
   * Features
-    * Quadratic mesh adaptation
+    * General mesh adaptation
     * SPR based error estimation
-    * Transfer of history dependent state variables
 * Example data files
-  * Executable: <code>/projects/FASTMath/ATPESC-2015/examples/paals/ex5/AlbanyT</code>
-  * Input files: <code>/projects/FASTMath/ATPESC-2015/examples/paals/ex5/</code>
-  * Output files: <code>/projects/FASTMath/ATPESC-2015/examples/paals/ex5/out/</code>
+  * Executable: <code>/projects/FASTMath/ATPESC-2015/examples/paals/ex4/AlbanyT</code>
+  * Input files: <code>/projects/FASTMath/ATPESC-2015/examples/paals/ex4/</code>
+  * Output files: <code>/projects/FASTMath/ATPESC-2015/examples/paals/ex4/out/</code>
 * Executing the example
-  * Execution time: 20 mins 
+  * Execution time: 30 mins 
   * Number of cores: 1024
   * Number of nodes: 64
   * Setup <pre>
+mkdir $HOME/paals
 cd $HOME/paals
-cp -r /projects/FASTMath/ATPESC-2015/examples/paals/ex5/ .
-cd ex5
+cp -r /projects/FASTMath/ATPESC-2015/examples/paals/ex4/ .
+cd ex4
 tar xf mesh.tar.gz</pre>
   * Run PAALS<pre>
-qsub -A ATPESC2015 -q ATPESC2015 -O albany --proccount 1024 -n 64 -t 30 --mode c16 ./AlbanyT</pre>
+qsub -A ATPESC2015 -q ATPESC2015 -O albany --proccount 1024 -n 64 -t 59 --mode c16 ./AlbanyT MechanicsWithTemperatureT.xml</pre>
 * Examining results
-  * Compare <code>albany.output</code> to <code>out/out.txt</code>.
-  * Load the out.vtd file following Exercise 2 to visualize the analysis output.  Note, loading the out.vtd file loads all five time steps.  The time steps can be controlled using the controls shown below. <table><caption align="bottom">Paraview step controls.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/vcrControls.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/vcrControls.png"></a></td></tr></table> 
 
-| **1** | **2** | **3** | **4** | **5** |
-|:--:|:--:|:--:|:--:|:--:|
-|<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0001.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0001.jpg"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0002.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0002.jpg"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0003.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0003.jpg"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0004.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0004.jpg"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0005.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0005.jpg"></a>|
+<table align="right">
+<caption align="bottom">Heating and pressurization drives an evolution of stress in the root of the weld.</caption>
+<tr><td>
+<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/CanStress.png"><img width=600 align="right" 
+src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/CanStress.png"></a>
+</td></tr></table> 
 
-The yy component of the Cauchy stress tensor at the first five load steps. 
+<table align="right">
+<caption align="bottom">Cauchy stress movie.</caption>
+<tr><td>
+<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/Cauchy.avi"><img width=600 align="right" 
+src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/Cauchy.avi"></a>
+</td></tr></table> 
+
+<table align="right">
+<caption align="bottom">Cauchy stress closeup still.</caption>
+<tr><td>
+<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/closeup.png"><img width=600 align="right" 
+src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/closeup.png"></a>
+</td></tr></table> 
+
+<table align="right">
+<caption align="bottom">Temperature movie.</caption>
+<tr><td>
+<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/Temp.avi"><img width=600 align="right" 
+src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/Temp.avi"></a>
+</td></tr></table> 
+
 
 ## Additional References
 
