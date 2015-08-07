@@ -20,20 +20,17 @@ Configure Trilinos as follows. (The block starting with Trilinos_ENABLE_Zoltan i
 #     => Use the CMAKE_Fortran_COMPILER flag to point to gcc's Fortran compiler.
 
 # Install next to the build directory.
-TRILINSTALLDIR=../install
+TRILINSTALLDIR=../install-atpesc
 
 # These TPLs are already built for us.
-NETCDFDIR=/soft/libraries/netcdf/current/cnk-gcc/current
-PNETCDFDIR=/soft/libraries/alcf/current/gcc/PNETCDF
-HDF5DIR=/soft/libraries/hdf5/current/cnk-gcc/current
-ZLIBDIR=/soft/libraries/alcf/current/gcc/ZLIB
-BLASDIR=/soft/libraries/alcf/current/gcc/BLAS
-LAPACKDIR=/soft/libraries/alcf/current/gcc/LAPACK
-PARMETISDIR=/soft/libraries/alcf/current/gcc/PARMETIS
-METISDIR=/soft/libraries/alcf/current/gcc/METIS
-BOOSTDIR=/soft/libraries/boost/current/cnk-gcc-4.7.2/current
+NETCDFDIR=/projects/FASTMath/install/netcdf/4.3.0/linux-rhel_6-ppc64-gcc-4.4.6
+HDF5DIR=/projects/FASTMath/install/hdf5/1.8.11/linux-rhel_6-ppc64-gcc-4.4.6
+ZLIBDIR=/projects/FASTMath/install/zlib/1.2.8/linux-rhel_6-ppc64-gcc-4.4.6
+BLASDIR=/projects/FASTMath/install/blas/19Apr11/linux-rhel_6-ppc64-gcc-4.4.6
+LAPACKDIR=/projects/FASTMath/install/lapack/3.4.2/linux-rhel_6-ppc64-gcc-4.4.6
+BOOSTDIR=/projects/FASTMath/install/boost/1.54.0/linux-rhel_6-ppc64-gcc-4.4.6
 # These are not.
-MYTPLDIR=/home/ambradl/tpl
+MYTPLDIR=/projects/FASTMath/ATPESC-2015/install/Trilinos/tpl
 
 # Make Trilinos choose the .a rather than .so files.
 BOOST_LIBS="$BOOSTDIR/lib/libboost_program_options.a;$BOOSTDIR/lib/libboost_system.a"
@@ -99,7 +96,7 @@ cmake \
     \
     -D TPL_ENABLE_Netcdf:BOOL=ON \
     -D Netcdf_INCLUDE_DIRS:PATH="$NETCDFDIR/include" \
-    -D TPL_Netcdf_LIBRARIES="$NETCDFDIR/lib/libnetcdf.a;$PNETCDFDIR/lib/libpnetcdf.a" \
+    -D TPL_Netcdf_LIBRARIES="$NETCDFDIR/lib/libnetcdf.a" \
     -D TPL_ENABLE_HDF5:BOOL=ON \
     -D TPL_HDF5_LIBRARIES="$HDF5DIR/lib/libhdf5_hl.a;$HDF5DIR/lib/libhdf5.a;$ZLIBDIR/lib/libz.a" \
     -D HDF5_INCLUDE_DIRS:PATH="$HDF5DIR/include" \
@@ -111,19 +108,20 @@ cmake \
     -D Trilinos_ENABLE_Zoltan2:BOOL=ON \
     -D Trilinos_ENABLE_MueLu:BOOL=ON \
     -D Amesos2_ENABLE_KLU2:BOOL=ON \
+    -D Amesos2_ENABLE_Basker:BOOL=ON \
     \
-    -D Trilinos_EXTRA_REPOSITORIES:STRING=SCOREC \
     -D Trilinos_ENABLE_SCOREC:BOOL=ON \
     -D SCOREC_DISABLE_STRONG_WARNINGS:BOOL=ON \
     -D Trilinos_ENABLE_EXPORT_MAKEFILES:BOOL=OFF \
     -D Trilinos_ASSERT_MISSING_PACKAGES:BOOL=OFF \
+    -D MDS_ID_TYPE:STRING="int" \
     \
     -D TPL_ENABLE_ParMETIS:STRING=ON \
-    -D ParMETIS_INCLUDE_DIRS:PATH="${PARMETISDIR}/include" \
-    -D ParMETIS_LIBRARY_DIRS:PATH="${PARMETISDIR}/lib" \
+    -D ParMETIS_INCLUDE_DIRS:PATH="${MYTPLDIR}/include" \
+    -D ParMETIS_LIBRARY_DIRS:PATH="${MYTPLDIR}/lib" \
     -D TPL_ENABLE_METIS:STRING=ON \
-    -D METIS_INCLUDE_DIRS:PATH="${METISDIR}/include" \
-    -D METIS_LIBRARY_DIRS:PATH="${METISDIR}/lib" \
+    -D METIS_INCLUDE_DIRS:PATH="${MYTPLDIR}/include" \
+    -D METIS_LIBRARY_DIRS:PATH="${MYTPLDIR}/lib" \
     -D Zoltan_ENABLE_ULLONG_IDS:BOOL=ON \
     -D Teuchos_ENABLE_LONG_LONG_INT:BOOL=$HAVE_LL \
     \
@@ -152,8 +150,8 @@ cmake \
     -D Zoltan_ENABLE_F90INTERFACE:BOOL=ON \
     -D Zoltan_ENABLE_ParMETIS:BOOL=ON \
     -D Zoltan_ENABLE_Scotch:BOOL=ON \
-    -D Scotch_LIBRARY_DIRS:FILEPATH="$MYTPLDIR/lib" \
-    -D Scotch_INCLUDE_DIRS:FILEPATH="$MYTPLDIR/include" \
+    -D Scotch_LIBRARY_DIRS:FILEPATH="${MYTPLDIR}/lib" \
+    -D Scotch_INCLUDE_DIRS:FILEPATH="${MYTPLDIR}/include" \
     \
     -D CMAKE_CXX_FLAGS:STRING="-Wno-deprecated-declarations -Wno-sign-compare" \
     -D TPL_BLAS_LIBRARIES="$BLASDIR/lib/libblas.a" \
