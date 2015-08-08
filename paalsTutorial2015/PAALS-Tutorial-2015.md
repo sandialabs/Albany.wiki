@@ -41,7 +41,7 @@
 ```
 mkdir $HOME/paals
 cd $HOME/paals
-cp -r /projects/FASTMath/ATPESC-2015/examples/paals/ex1/ . zzzzfjahogeirh fieofjeioae jajioajva 
+cp -r /projects/FASTMath/ATPESC-2015/examples/paals/ex1/ .
 cd ex1
 ```
   * Run the mesh generation tools and write scorec mesh files and paraview files.
@@ -81,24 +81,28 @@ qsub -A ATPESC2015 -q ATPESC2015 -O generate -n 16 --mode c8 --proccount 128 -t 
 * Source code
   * <code>/projects/FASTMath/ATPESC-2015/install/pumi/src/ptnParma_nothread.cc</code>
 * Example data files
-  * Executable: <code>/projects/FASTMath/ATPESC-2015/installs/paals/ptnParma_nothread</code>
+  * Executable: `/projects/FASTMath/ATPESC-2015/installs/paals/ptnParma_nothread`
   * Input files: <code>/projects/FASTMath/ATPESC-2015/examples/paals/ex3</code>
   * Output files: <code>/projects/FASTMath/ATPESC-2015/examples/paals/ex3/out/</code>
 * Executing the example
   * Execution time: ~5 mins
   * Number of cores: 512
   * Number of nodes: 16
-  * Setup <pre>
+  * Setup
+
+```
 cd $HOME/paals
 cp -r /projects/FASTMath/ATPESC-2015/examples/paals/ex3 .
 cd ex3
 tar xzf 13M.tar.gz
-</pre>
+```
+
   * Run the partitioning tools and write mesh (<code>*smb</code>) files.<pre>
-  ** The arguments are <code>model inputMesh outputMesh partitionFactor partitionMethod partitionApproach doLocalPartitioning</code> 
+    * The arguments are `model inputMesh outputMesh partitionFactor partitionMethod partitionApproach doLocalPartitioning`
+```
 cd $HOME/paals/ex3
 qsub -A ATPESC2015 -q ATPESC2015 -O ptnParma -n 16 --mode c32 --proccount 512 -t 20 ./ptnParma_nothread upright.smd 13M/ 13M512p/ 4 rib reptn 0
-</pre>
+```
 * Examining results
   * Compare <code>ptnParma.output</code> to <code>out/out.txt</code>.
   * Partition quality statistics are output for the initial, RIB, final ParMA partition; respectively marked with 'Initial', 'afterSplit', and 'final'.  After RIB the number of disconnected components (<code>disconnected \<max avg\></code>) increases, indicating degraded part connectivity, but the vertex and element imbalance (the first and forth value on the line <code>entity imbalance \<v e f r\></code>) has decreased from 130%(2.30) to 34%(1.34) and 175%(2.75) to perfectly balanced(1.00), respectively.  After ParMA improvement the average number of disconnected components per part is reduced from 4.8 to 0.316, entity imbalances are at most 6%(1.06), and the total number of vertices in the mesh (the first value on the line <code>weighted vtx \<tot max min avg\></code>) is reduced by 0.6%.
@@ -167,18 +171,20 @@ can into the atmosphere?
   * Number of nodes: 64
   * Setup:
 
-		mkdir $HOME/paals
-		mkdir $HOME/paals/ex4
-		cd $HOME/paals
-		cp /projects/FASTMath/ATPESC-2015/examples/paals/ex4/mesh.tar.gz ex4
-		ln -s /projects/FASTMath/ATPESC-2015/install/Albany/bin/AlbanyT ex4
-		cd ex4
-		tar xf mesh.tar.gz
+```
+mkdir $HOME/paals
+mkdir $HOME/paals/ex4
+cd $HOME/paals
+cp /projects/FASTMath/ATPESC-2015/examples/paals/ex4/mesh.tar.gz ex4
+ln -s /projects/FASTMath/ATPESC-2015/install/Albany/bin/AlbanyT ex4
+cd ex4
+tar xf mesh.tar.gz
+```
 
   * Run PAALS
-
-		qsub -A ATPESC2015 -q ATPESC2015 -O albany --proccount 1024 -n 64 -t 59 --mode c16 ./AlbanyT MechanicsWithTemperatureT.xml
-
+```
+qsub -A ATPESC2015 -q ATPESC2015 -O albany --proccount 1024 -n 64 -t 59 --mode c16 ./AlbanyT MechanicsWithTemperatureT.xml
+```
 * Examining results
 
 <table align="right">
