@@ -168,7 +168,8 @@ can into the atmosphere?
   * Setup <pre>
 mkdir $HOME/paals
 cd $HOME/paals
-cp -r /projects/FASTMath/ATPESC-2015/examples/paals/ex4/ .
+cp /projects/FASTMath/ATPESC-2015/examples/paals/ex4/mesh.tar.gz ex4
+ln -s /projects/FASTMath/ATPESC-2015/install/Albany/bin/AlbanyT ex4
 cd ex4
 tar xf mesh.tar.gz</pre>
   * Run PAALS<pre>
