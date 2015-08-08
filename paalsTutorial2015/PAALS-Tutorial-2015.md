@@ -38,16 +38,16 @@
   * Number of cores: 128
   * Number of nodes: 16
   * Setup
-<pre>
+```
 mkdir $HOME/paals
 cd $HOME/paals
 cp -r /projects/FASTMath/ATPESC-2015/examples/paals/ex1/ . zzzzfjahogeirh fieofjeioae jajioajva 
 cd ex1
-</pre>
+```
   * Run the mesh generation tools and write scorec mesh files and paraview files.
-
-		qsub -A ATPESC2015 -q ATPESC2015 -O generate -n 16 --mode c8 --proccount 128 -t 10 ./generate upright.smd 13M
-
+```
+qsub -A ATPESC2015 -q ATPESC2015 -O generate -n 16 --mode c8 --proccount 128 -t 10 ./generate upright.smd 13M
+```
 * Examining results
   * Follow the output as the example runs <code>tail -f generate.output</code>, hold <code>Ctrl</code> then press <code>c</code> to exit.
   * Compare <code>generate.output</code> to <code>out/out.txt</code>.
