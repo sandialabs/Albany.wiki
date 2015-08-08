@@ -29,10 +29,6 @@
     * [Parallel Mesh Generation]
 * Source code
   * <code>/projects/FASTMath/ATPESC-2015/install/pumi/src/generate.cc</code>
-* Example data files
-  * Executable: <code>/projects/FASTMath/ATPESC-2015/install/pumi/bin/generate</code>
-  * Input files: <code>/projects/FASTMath/ATPESC-2015/examples/paals/ex1/upright.smd</code>
-  * Output files: <code>/projects/FASTMath/ATPESC-2015/examples/paals/ex1/out/</code>
 * Executing the example
   * Execution time: ~6 minutes 
   * Number of cores: 128
