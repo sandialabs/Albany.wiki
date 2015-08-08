@@ -165,16 +165,16 @@ can into the atmosphere?
   * Execution time: 30 mins 
   * Number of cores: 1024
   * Number of nodes: 64
-  * Setup <pre>
-mkdir $HOME/paals
-mkdir $HOME/paals/ex4
-cd $HOME/paals
-cp /projects/FASTMath/ATPESC-2015/examples/paals/ex4/mesh.tar.gz ex4
-ln -s /projects/FASTMath/ATPESC-2015/install/Albany/bin/AlbanyT ex4
-cd ex4
-tar xf mesh.tar.gz</pre>
-  * Run PAALS<pre>
-qsub -A ATPESC2015 -q ATPESC2015 -O albany --proccount 1024 -n 64 -t 59 --mode c16 ./AlbanyT MechanicsWithTemperatureT.xml</pre>
+  * Setup:
+		mkdir $HOME/paals
+		mkdir $HOME/paals/ex4
+		cd $HOME/paals
+		cp /projects/FASTMath/ATPESC-2015/examples/paals/ex4/mesh.tar.gz ex4
+		ln -s /projects/FASTMath/ATPESC-2015/install/Albany/bin/AlbanyT ex4
+		cd ex4
+		tar xf mesh.tar.gz</pre>
+  * Run PAALS
+		qsub -A ATPESC2015 -q ATPESC2015 -O albany --proccount 1024 -n 64 -t 59 --mode c16 ./AlbanyT MechanicsWithTemperatureT.xml
 * Examining results
 
 <table align="right">
