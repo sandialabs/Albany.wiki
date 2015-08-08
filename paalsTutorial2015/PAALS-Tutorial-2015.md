@@ -81,7 +81,10 @@ qsub -A ATPESC2015 -q ATPESC2015 -O generate -n 16 --mode c8 --proccount 128 -t 
 * Source code
   * <code>/projects/FASTMath/ATPESC-2015/install/pumi/src/ptnParma_nothread.cc</code>
 * Example data files
-  * Executable: `/projects/FASTMath/ATPESC-2015/installs/paals/ptnParma_nothread`
+  * Executable: 
+```
+/projects/FASTMath/ATPESC-2015/installs/paals/ptnParma_nothread
+```
   * Input files: <code>/projects/FASTMath/ATPESC-2015/examples/paals/ex3</code>
   * Output files: <code>/projects/FASTMath/ATPESC-2015/examples/paals/ex3/out/</code>
 * Executing the example
@@ -97,8 +100,12 @@ cd ex3
 tar xzf 13M.tar.gz
 ```
 
-  * Run the partitioning tools and write mesh (<code>*smb</code>) files.<pre>
-    * The arguments are `model inputMesh outputMesh partitionFactor partitionMethod partitionApproach doLocalPartitioning`
+  * Run the partitioning tools and write mesh (<code>*smb</code>) files.
+    * The arguments are 
+```
+model inputMesh outputMesh partitionFactor partitionMethod partitionApproach doLocalPartitioning
+```
+
 ```
 cd $HOME/paals/ex3
 qsub -A ATPESC2015 -q ATPESC2015 -O ptnParma -n 16 --mode c32 --proccount 512 -t 20 ./ptnParma_nothread upright.smd 13M/ 13M512p/ 4 rib reptn 0
