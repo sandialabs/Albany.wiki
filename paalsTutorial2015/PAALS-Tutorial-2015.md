@@ -41,7 +41,7 @@
 <pre>
 mkdir $HOME/paals
 cd $HOME/paals
-cp -r /projects/FASTMath/ATPESC-2015/examples/paals/ex1/ .
+cp -r /projects/FASTMath/ATPESC-2015/examples/paals/ex1/ . zzzzfjahogeirh fieofjeioae jajioajva 
 cd ex1
 </pre>
   * Run the mesh generation tools and write scorec mesh files and paraview files.
@@ -232,8 +232,6 @@ src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/Temp.gif"></a>
     as it evolves.
 
   * The Albany multiphysics code is open source, and is available at http://gahansen.github.io/Albany
-
-    [Albany]: https://gahansen.github.io/Albany/
 
 
 ## Additional References
