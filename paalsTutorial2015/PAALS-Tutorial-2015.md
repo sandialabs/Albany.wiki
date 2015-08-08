@@ -45,9 +45,9 @@ cp -r /projects/FASTMath/ATPESC-2015/examples/paals/ex1/ .
 cd ex1
 </pre>
   * Run the mesh generation tools and write scorec mesh files and paraview files.
-<pre>
-qsub -A ATPESC2015 -q ATPESC2015 -O generate -n 16 --mode c8 --proccount 128 -t 10 ./generate upright.smd 13M
-</pre>
+
+		qsub -A ATPESC2015 -q ATPESC2015 -O generate -n 16 --mode c8 --proccount 128 -t 10 ./generate upright.smd 13M
+
 * Examining results
   * Follow the output as the example runs <code>tail -f generate.output</code>, hold <code>Ctrl</code> then press <code>c</code> to exit.
   * Compare <code>generate.output</code> to <code>out/out.txt</code>.
@@ -166,15 +166,19 @@ can into the atmosphere?
   * Number of cores: 1024
   * Number of nodes: 64
   * Setup:
+
 		mkdir $HOME/paals
 		mkdir $HOME/paals/ex4
 		cd $HOME/paals
 		cp /projects/FASTMath/ATPESC-2015/examples/paals/ex4/mesh.tar.gz ex4
 		ln -s /projects/FASTMath/ATPESC-2015/install/Albany/bin/AlbanyT ex4
 		cd ex4
-		tar xf mesh.tar.gz</pre>
+		tar xf mesh.tar.gz
+
   * Run PAALS
+
 		qsub -A ATPESC2015 -q ATPESC2015 -O albany --proccount 1024 -n 64 -t 59 --mode c16 ./AlbanyT MechanicsWithTemperatureT.xml
+
 * Examining results
 
 <table align="right">
