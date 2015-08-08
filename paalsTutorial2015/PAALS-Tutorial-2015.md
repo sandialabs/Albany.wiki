@@ -101,7 +101,6 @@ tar xzf 13M.tar.gz
   * Run the partitioning tools and write mesh (<code>*smb</code>) files.
     * The arguments are `model` `inputMesh` `outputMesh` `partitionFactor` `partitionMethod` `partitionApproach` `doLocalPartitioning`
 ```
-cd $HOME/paals/ex3
 qsub -A ATPESC2015 -q ATPESC2015 -O ptnParma -n 16 --mode c32 --proccount 512 -t 20 ./ptnParma_nothread upright.smd 13M/ 13M512p/ 4 rib reptn 0
 ```
 * Examining results
