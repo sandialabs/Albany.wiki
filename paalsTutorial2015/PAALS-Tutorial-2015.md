@@ -82,9 +82,7 @@ qsub -A ATPESC2015 -q ATPESC2015 -O generate -n 16 --mode c8 --proccount 128 -t 
   * <code>/projects/FASTMath/ATPESC-2015/install/pumi/src/ptnParma_nothread.cc</code>
 * Example data files
   * Executable: 
-```
-/projects/FASTMath/ATPESC-2015/installs/paals/ptnParma_nothread
-```
+`/projects/FASTMath/ATPESC-2015/installs/paals/ptnParma_nothread`
   * Input files: <code>/projects/FASTMath/ATPESC-2015/examples/paals/ex3</code>
   * Output files: <code>/projects/FASTMath/ATPESC-2015/examples/paals/ex3/out/</code>
 * Executing the example
