@@ -167,6 +167,7 @@ can into the atmosphere?
   * Number of nodes: 64
   * Setup <pre>
 mkdir $HOME/paals
+mkdir $HOME/paals/ex4
 cd $HOME/paals
 cp /projects/FASTMath/ATPESC-2015/examples/paals/ex4/mesh.tar.gz ex4
 ln -s /projects/FASTMath/ATPESC-2015/install/Albany/bin/AlbanyT ex4
