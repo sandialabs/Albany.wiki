@@ -167,8 +167,8 @@ can into the atmosphere?
   * Output files: <code>/projects/FASTMath/ATPESC-2015/examples/paals/ex4/out/</code>
 * Executing the example
   * Execution time: 30 mins 
-  * Number of cores: 1024
-  * Number of nodes: 64
+  * Number of cores: 64
+  * Number of nodes: 4
   * Setup:
 
 ```
@@ -183,7 +183,7 @@ tar xf mesh.tar.gz
 
   * Run PAALS
 ```
-qsub -A ATPESC2015 -q ATPESC2015 -O albany --proccount 1024 -n 64 -t 59 --mode c16 ./AlbanyT MechanicsWithTemperatureT.xml
+qsub -A ATPESC2015 -q ATPESC2015 -O albany -n 4 -t 59 --mode c16 ./AlbanyT MechanicsWithTemperatureT.xml
 ```
 * Examining results
 
