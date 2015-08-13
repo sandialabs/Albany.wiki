@@ -209,7 +209,7 @@ Next we enable and disable specific libraries that Albany/LCM require. Piro, Pha
 ..
 
 #Done with CMake command
-
+make -j8 install
 popd
 ```
 
@@ -270,6 +270,7 @@ Next we enable LCM and disable other parts of Albany to speed up compile time. Y
 ..
 
 #End of CMake command
+make -j8
 popd
 ```
 
