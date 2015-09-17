@@ -1,18 +1,22 @@
-The following script uses a MPI enabled build of ```pvpython``` to extract the surface of each part in a embarrassingly parallel way.
+An embarrassingly parallel part surface extraction script using a MPI enabled build of ```pvpython``` follows.  Copy this code into a file named ```extractSurface.py``` and run it with the command:
+
+```
+mpirun -np numProcesses pvpython ./extractSurface.py /path/to/input/dir/someMesh.pvtu /path/to/output/dir
+```
 
 ```
 #### import the simple module from the paraview
 from paraview.simple import *
-import sys 
+import sys
 import os
-from mpi4py import MPI 
+from mpi4py import MPI
 
 #### disable automatic camera reset on 'Show'
 paraview.simple._DisableFirstRenderCameraReset()
 
-f = open(sys.argv[1],'r')
 inputDir = sys.argv[2]
 outputDir = sys.argv[3]
+f = open(inputDir+'/'+sys.argv[1],'r')
 
 def setUpPVTP(piece):
   # create a new 'XML Unstructured Grid Reader'
@@ -69,10 +73,10 @@ for line in lines:
     pieces.append(line[15:-4])
 f.close()
 
-if(rank == 0):  
+if(rank == 0):
   setUpPVTP(pieces[0])
 
-if(rank == 0): 
+if(rank == 0):
   numDir = int(len(pieces)/1000)
   if not os.path.exists(outputDir):
     os.makedirs(outputDir)
@@ -91,9 +95,9 @@ for i in range(n):
 # include the remainder on the last core
 procSplit[n-1] = (procSplit[n-2][1],len(pieces))
 
-extractSet(pieces,procSplit[rank][0],procSplit[rank][1]) 
+extractSet(pieces,procSplit[rank][0],procSplit[rank][1])
 
-if(rank == 0): 
+if(rank == 0):
   temp = open('temp.pvtp','r')
   templines = temp.readlines()
   pvtp = open(outputDir+'/'+sys.argv[1][:-5]+'.pvtp','w')
