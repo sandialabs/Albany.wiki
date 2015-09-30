@@ -61,7 +61,7 @@ Use the configure script provided by [Albany:Building Trilinos](https://github.c
     cd $HOME/Albany
     mkdir build
     cd build
-Modify the following script to reflect how you will use Albany.
+Modify the following `configureAlbany.sh` script to reflect how you will use Albany.
 
     #!/bin/bash
 
@@ -94,5 +94,9 @@ Modify the following script to reflect how you will use Albany.
     -D ENABLE_MPAS_INTERFACE:BOOL=OFF \
     -D ENABLE_CISM_INTERFACE:BOOL=OFF \
     ..
+
+Back in terminal,
+
+    ./configureAlbany.sh
 
 Building Albany requires _a lot_ of memory.  If you build with `make -j 8` on the login node, you may require more memory than the login node allows, and the compiler may output a `core dump` error.  If this happens, use fewer than 8 tasks for a parallel build or use a serial build.
