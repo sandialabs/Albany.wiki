@@ -25,6 +25,7 @@ Back in terminal, build and install with `b2`.
     ./b2 install
 
 ### Building HDF5 
+
     mkdir $HOME/hdf5-1.8.12-intel
     tar xzvf $HOME/hdf5-1.8.12.tar.gz
     cd $HOME/hdf5-1.8.12
@@ -58,6 +59,7 @@ Use the configure script provided by [Albany:Building Trilinos](https://github.c
     HDF5DIR=$HOME/hdf5-1.8.12-intel
 
 Back in terminal,
+
     ./configureTrilinosForAlbany-kokkosSerial.sh
     make -j 8
     make install 
