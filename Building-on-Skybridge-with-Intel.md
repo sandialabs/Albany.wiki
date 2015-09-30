@@ -51,7 +51,11 @@ Use the configure script provided by [Albany:Building Trilinos](https://github.c
     HDF5DIR=$HOME/hdf5-1.8.12-intel
 
 ### Building Albany
+    cd $HOME/Albany
+    mkdir build
+    cd build
 Modify the following script to reflect how you will use Albany.
+
     #!/bin/bash
 
     rm -rf CMakeFiles/ CMakeCache.txt
