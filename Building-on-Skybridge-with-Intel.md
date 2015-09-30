@@ -42,9 +42,21 @@ If you find linking problems while building HDF5, try using the CMake GUI.
 Edit the individual lines to show the correct paths and options.
 
 ### Building NetCDF
+
     mkdir $HOME/netcdf-4.3.2-intel
     tar xzvf $HOME/netcdf-4.3.2.tar.gz
     cd $HOME/netcdf-4.3.2.tar.gz
+
+Edit `include/netcdf.h` to change the following lines (near line 232):
+
+    #define NC_MAX_DIMS      65536    /* max dimensions per file */
+    #define NC_MAX_ATTRS      8192    
+    #define NC_MAX_VARS     524288    /* max variables per file */
+    #define NC_MAX_NAME        256 
+    #define NC_MAX_VAR_DIMS      8    /* max per variable dimensions */
+
+Back in terminal,
+
     ./configure --prefix=$HOME/netcdf-4.3.2-intel --enable-netcdf-4 --disable-dap CC=mpicc CXX=mpicxx FC=mpifort CPPFLAGS="-I$HOME/hdf5-1.8.12-intel/include" CFLAGS=-fpic LDFLAGS="-L$HOME/hdf5-1.8.12-intel/lib" CXXFLAGS=-fpic FCFLAGS=-fpic
     make -j 8
     make install
