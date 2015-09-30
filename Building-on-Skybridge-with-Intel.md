@@ -52,7 +52,7 @@ Edit the individual lines to show the correct paths and options.
 Use the configure script provided by [Albany:Building Trilinos](https://github.com/gahansen/Albany/wiki/Albany:-Building-Trilinos).  Note that SuperLU is not required.  Edit the paths near the top of the configure script file to reflect the paths of your Boost, HDF5, and NetCDF libraries.
 
     # Modify these paths for your system.
-    TRILINSTALLDIR=$HOME/trilinos-intel-kokkosSerial
+    TRILINSTALLDIR=$HOME/trilinos-intel-kokkosSerial/install
     BOOSTDIR=$HOME/boost-1.54-intel
     NETCDFDIR=$HOME/netcdf-4.3.2-intel
     HDF5DIR=$HOME/hdf5-1.8.12-intel
