@@ -49,7 +49,7 @@ Edit the individual lines to show the correct paths and options.
     make install
 
 ### Building Trilinos
-Use the configure script provided by [Albany:Building Trilinos](https://github.com/gahansen/Albany/wiki/Albany:-Building-Trilinos).  Note that SuperLU is not required.  Edit the paths near the top of the configure script file to reflect the paths of your Boost, HDF5, and NetCDF libraries.
+Use the configure script provided by [Albany:Building Trilinos](https://github.com/gahansen/Albany/wiki/Albany:-Building-Trilinos).  Save it in `configureTrilinosForAlbany-kokkosSerial.sh`.  Note that SuperLU is not required.  Edit the paths near the top of the configure script file to reflect the paths of your Boost, HDF5, and NetCDF libraries.
 
     # Modify these paths for your system.
     TRILINSTALLDIR=$HOME/trilinos-intel-kokkosSerial/install
@@ -57,10 +57,17 @@ Use the configure script provided by [Albany:Building Trilinos](https://github.c
     NETCDFDIR=$HOME/netcdf-4.3.2-intel
     HDF5DIR=$HOME/hdf5-1.8.12-intel
 
+Back in terminal,
+    ./configureTrilinosForAlbany-kokkosSerial.sh
+    make -j 8
+    make install 
+
 ### Building Albany
+
     cd $HOME/Albany
     mkdir build
     cd build
+
 Modify the following `configureAlbany.sh` script to reflect how you will use Albany.
 
     #!/bin/bash
@@ -100,3 +107,5 @@ Back in terminal,
     ./configureAlbany.sh
 
 Building Albany requires _a lot_ of memory.  If you build with `make -j 8` on the login node, you may require more memory than the login node allows, and the compiler may output a `core dump` error.  If this happens, use fewer than 8 tasks for a parallel build or use a serial build.
+
+    make 
