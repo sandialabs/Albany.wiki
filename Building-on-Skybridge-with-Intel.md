@@ -17,7 +17,7 @@ Edit the `project-config.jam` text file to add the MPI line below:
     if ! intel-linux in [ feature.values <toolset> ]
     {
         using intel-linux ;
-        using mli : /opt/openmpi-1.8-intel/bin/mpicxx ;
+        using mpi : /opt/openmpi-1.8-intel/bin/mpicxx ;
     }
 Back in terminal, build and install with `b2`.
     ./b2 -j 8
