@@ -95,3 +95,4 @@ Modify the following script to reflect how you will use Albany.
     -D ENABLE_CISM_INTERFACE:BOOL=OFF \
     ..
 
+Building Albany requires _a lot_ of memory.  If you build with `make -j 8` on the login node, you may require more memory than the login node allows, and the compiler may output a `core dump` error.  If this happens, use fewer than 8 tasks for a parallel build or use a serial build.
