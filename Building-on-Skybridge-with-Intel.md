@@ -6,11 +6,14 @@ Building Trilinos/Albany on Skybridge with Intel requires third-party libraries 
 
 ### Building Boost
 Boost versions >= 1.55 don't mix with Intel 14.0, so we use Boost v1.54.
+
     mkdir $HOME/boost-1.54-intel
     tar xzvf $HOME/boost_1_54_0.tar.gz
     cd $HOME/boost_1_54_0
     ./bootstrap.sh --prefix=$HOME/boost-1.54-intel --with-toolset=intel-linux
+
 Edit the `project-config.jam` text file to add the MPI line below:
+
     if ! intel-linux in [ feature.values <toolset> ]
     {
         using intel-linux ;
