@@ -43,4 +43,44 @@ Edit the individual lines to show the correct paths and options.
     make install
 
 ### Building Trilinos
-Use the configure script provided by [Albany:Building Trilinos](https://github.com/gahansen/Albany/wiki/Albany:-Building-Trilinos).
+Use the configure script provided by [Albany:Building Trilinos](https://github.com/gahansen/Albany/wiki/Albany:-Building-Trilinos).  Note that SuperLU is not required.  Edit the paths near the top of the configure script file to reflect the paths of your Boost, HDF5, and NetCDF libraries.
+    # Modify these paths for your system.
+    TRILINSTALLDIR=$HOME/trilinos-intel-kokkosSerial
+    BOOSTDIR=$HOME/boost-1.54-intel
+    NETCDFDIR=$HOME/netcdf-4.3.2-intel
+    HDF5DIR=$HOME/hdf5-1.8.12-intel
+
+### Building Albany
+Modify the following script to reflect how you will use Albany.
+    #!/bin/bash
+
+    rm -rf CMakeFiles/ CMakeCache.txt
+
+    BUILD_DIR=`pwd`
+
+    TRILINOS_INSTALL_DIR=$HOME/trilinos-intel-kokkosSerial/install
+
+    cmake \
+    -D ALBANY_TRILINOS_DIR=$TRILINOS_INSTALL_DIR \
+    -D CMAKE_VERBOSE_MAKEFILE:BOOL=ON \
+    -D CMAKE_CXX_FLAGS:STRING="-std=c++11 -g" \
+    -D ENABLE_LCM:BOOL=OFF \
+    -D ENABLE_MOR:BOOL=OFF \
+    -D ENABLE_ALBANY_EPETRA_EXE:BOOL=OFF \
+    -D ENABLE_FELIX:BOOL=OFF \
+    -D ENABLE_HYDRIDE:BOOL=OFF \
+    -D ENABLE_SEE:BOOL=OFF \
+    -D ENABLE_AMP:BOOL=OFF \
+    -D ENABLE_SCOREC:BOOL=OFF \
+    -D ENABLE_QCAD:BOOL=OFF \
+    -D ENABLE_SG_MP:BOOL=OFF \
+    -D ENABLE_ASCR:BOOL=OFF \
+    -D ENABLE_AERAS:BOOL=ON \
+    -D ENABLE_64BIT_INT:BOOL=OFF \
+    -D ENABLE_INSTALL:BOOL=OFF \
+    -D CMAKE_INSTALL_PREFIX:PATH=$BUILD_DIR/install \
+    -D ENABLE_DEMO_PDES:BOOL=ON \
+    -D ENABLE_MPAS_INTERFACE:BOOL=OFF \
+    -D ENABLE_CISM_INTERFACE:BOOL=OFF \
+    ..
+
