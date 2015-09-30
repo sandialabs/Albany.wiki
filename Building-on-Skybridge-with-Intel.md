@@ -43,4 +43,4 @@ Edit the individual lines to show the correct paths and options.
     make install
 
 ### Building Trilinos
-Use the configure script provided by 
+Use the configure script provided by [Albany:Building Trilinos](https://github.com/gahansen/Albany/wiki/Albany:-Building-Trilinos).
