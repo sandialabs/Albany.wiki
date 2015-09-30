@@ -67,7 +67,7 @@ Modify the following script to reflect how you will use Albany.
     cmake \
     -D ALBANY_TRILINOS_DIR=$TRILINOS_INSTALL_DIR \
     -D CMAKE_VERBOSE_MAKEFILE:BOOL=ON \
-    -D CMAKE_CXX_FLAGS:STRING="-std=c++11 -g" \
+    -D CMAKE_CXX_FLAGS:STRING="-std=c++11" \
     -D ENABLE_LCM:BOOL=OFF \
     -D ENABLE_MOR:BOOL=OFF \
     -D ENABLE_ALBANY_EPETRA_EXE:BOOL=OFF \
