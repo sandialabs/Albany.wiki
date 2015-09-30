@@ -33,9 +33,11 @@ Back in terminal, build and install with `b2`.
     make install
 
 If you find linking problems while building HDF5, try using the CMake GUI.
+
     mkdir build
     cd build
     ccmake ..
+
 Edit the individual lines to show the correct paths and options.
 
 ### Building NetCDF
