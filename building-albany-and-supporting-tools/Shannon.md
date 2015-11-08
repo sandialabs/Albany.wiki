@@ -1,28 +1,38 @@
 ## These are the build instructions for Shannon
 
-Curie is a Cray XK4
-* Installed 1/2013	
-* 52 compute nodes
-* 16-core  2.1GHz 64bit AMD Opteron 6200 CPU's (Interlagos)
-* 32 GB - 4 channels of DDR3 memory per compute node
-* NVIDIA K20x (Kepler)
-* 6GB integrated RDDR5 memory
+Shannon is integrated by Appro
+* Current configuration installed 9/2014	
+* 22 compute nodes 
+* Each node has two 8 core Sandy Bridge Xeon E5-2670 processors @ 2.6 GHz
+* Each node has 128 GB - DDR3 memory 1600 MHz
+* 6 nodes have 2x NVIDIA K20x (Kepler), 12 have 4x K20x, 4 have 4x K40m, and 9 have 2x K80s
 * 2688 732MHz cores
-* Gemini 1.2
-* SLES11
+* Mellanox QDR Infiniband
 
 ## Set up your build environment
 
 Here is the module load sequence used
 
 		module purge
-		module load openmpi/1.8.2/gnu/4.8.3/cuda/6.5.14
-		module load cmake/2.8.11.2
+		module load cuda/7.5.7
+		module load gcc/4.9.0
 		export CUDA_LAUNCH_BLOCKING=1
+
+## Building MPICH
+
+* Version 3.1.4
+
+		cd /home/gahanse/src/
+		wget http://www.mpich.org/static/downloads/3.1.4/mpich-3.1.4.tar.gz
+		tar -xvf mpich-3.1.4.tar.gz
+		cd mpich-3.1.4
+        ./configure --prefix=/home/gahanse/gcc-4.9.0/mpich-3.1.4
+        make -j 8
+        make install
 
 ## Install the required Third Party Libraries (TPLs) for Trilinos
 
-These install directions assume that a base install directory of `/home/gahanse` is used
+These install directions assume that a base install directory of `/home/gahanse/gcc-4.9.0/mpich-3.1.4` is used
 
 ### Building ZLib
 
@@ -32,14 +42,14 @@ These install directions assume that a base install directory of `/home/gahanse`
 		wget http://zlib.net/zlib-1.2.8.tar.gz
 		tar -xvf zlib-1.2.8.tar.gz
 		cd zlib-1.2.8
-		CC=mpicc CFLAGS="-O3" ./configure --prefix=/home/gahanse --static
+		CC=mpicc CFLAGS="-O3" ./configure --prefix=/home/gahanse/gcc-4.9.0/mpich-3.1.4
         make install
 
 ### Building HWLOC
 
 * Version 1.9
 
-		./configure --prefix=/home/gahanse CC=/home/projects/x86-64/openmpi/1.8.2/gnu/4.8.3/cuda/6.5.14/bin/mpicc CXX=/home/projects/x86-64/openmpi/1.8.2/gnu/4.8.3/cuda/6.5.14/bin/mpicxx --enable-static
+		./configure --prefix=/home/gahanse/gcc-4.9.0/mpich-3.1.4 CC=mpicc CXX=mpicxx
 
 ## Building HDF5
 
@@ -50,18 +60,18 @@ These install directions assume that a base install directory of `/home/gahanse`
 		tar -xvf hdf5-1.8.13.tar.gz
 		cd hdf5-1.8.13
         ./configure CC=mpicc FC=mpif90 CXX=mpicxx CXXFLAGS="-fPIC -O3" CFLAGS="-fPIC -O3" FCFLAGS="-fPIC -O3" \
-		--enable-parallel --enable-shared=no --with-zlib=/home/gahanse --prefix=/home/gahanse
+		--enable-parallel --with-zlib=/home/gahanse/gcc-4.9.0/mpich-3.1.4 --prefix=/home/gahanse/gcc-4.9.0/mpich-3.1.4
         make -j 8
         make install
 
 ## Building Netcdf
 
-* Version of the day from the git repo. Note that hdf5-1.8.13 made some changes that are not reflected in the latest
-release, so we are using the votd for now.
+* Version 4.3.3.1
 
-		cd /ascldap/users/gahanse/src/
-		git clone git@github.com:Unidata/netcdf-c.git
-		cd netcdf-c
+		cd /home/gahanse/src/
+		wget ftp://ftp.unidata.ucar.edu/pub/netcdf/netcdf-4.3.3.1.tar.gz
+		tar -xvf netcdf-4.3.3.1.tar.gz
+		cd netcdf-4.3.3.1
 
 * Edit the file `include/netcdf.h`. Make the following edits near line 228:
 
@@ -73,29 +83,32 @@ release, so we are using the votd for now.
 
 * Now, configure build:
 
-		./configure --prefix=/home/gahanse CC=mpicc FC=mpifort CXX=mpicxx CFLAGS="-I/home/gahanse/include -O3" \
-		LDFLAGS="-L/home/gahanse/lib -O3" --disable-fsync --disable-cdmremote --disable-dap --disable-shared \
-		--disable-doxygen --enable-netcdf-4
+		./configure --prefix=/home/gahanse/gcc-4.9.0/mpich-3.1.4 CC=mpicc FC=mpifort CXX=mpicxx \
+        CFLAGS="-I/home/gahanse/gcc-4.9.0/mpich-3.1.4/include -fpic -O3" \
+        CXXFLAGS="-I/home/gahanse/gcc-4.9.0/mpich-3.1.4/include -fPIC -O3" \
+        LDFLAGS=-L/home/gahanse/gcc-4.9.0/mpich-3.1.4/lib \
+        FCFLAGS="-fPIC -O3" --disable-fsync --disable-cdmremote --disable-dap --disable-doxygen --enable-netcdf-4
 
         make -j 8 
         make install
 
 ## Building boost
 
-* Version 1.57.0
+* Version 1.59.0
 
 		cd /home/gahanse/src/
-		wget http://sourceforge.net/projects/boost/files/boost/1.57.0/boost_1_57_0.tar.gz/download
-		tar -xvf boost_1_57_0.tar.gz
-		cd boost_1_57_0
+		wget http://sourceforge.net/projects/boost/files/boost/1.59.0/boost_1_59_0.tar.gz/download
+		tar -xvf boost_1_59_0.tar.gz
+		cd boost_1_59_0
 
 * Build boost with the commands
 
-		echo "using gcc : 4.8.3 : /home/projects/x86-64/gcc/4.8.3/bin/gcc ;" > ~/user-config.jam
-		echo "using mpi : /home/projects/x86-64/openmpi/1.8.2/gnu/4.8.3/cuda/6.5.14/bin/mpicxx ;" >> ~/user-config.jam
+		echo "using gcc :  4.9.0 : /home/projects/gcc/4.9.0/bin/g++ ;" > ~/user-config.jam
+		echo "using mpi : /home/gahanse/gcc-4.9.0/mpich-3.1.4/bin/mpicxx ;" >> ~/user-config.jam
         ./bootstrap.sh \
 		--with-libraries=signals,regex,filesystem,system,mpi,serialization,thread,program_options,exception \
-		--prefix=/home/gahanse
+		--prefix=/home/gahanse/gcc-4.9.0/mpich-3.1.4
+
         ./b2 -j 8
         ./b2 -j 8 install
 
@@ -122,85 +135,32 @@ release, so we are using the votd for now.
 		export metis=/home/gahanse/src/parmetis-4.0.3/metis
 
 		cmake \
-		-DCMAKE_INSTALL_PREFIX=/home/gahanse \
+		-DCMAKE_INSTALL_PREFIX=/home/gahanse/gcc-4.9.0/mpich-3.1.4 \
 		-DMETIS_PATH=$metis \
 		-DGKLIB_PATH=$metis/GKlib \
-		-DCMAKE_C_COMPILER=/home/projects/x86-64/openmpi/1.8.2/gnu/4.8.3/cuda/6.5.14/bin/mpicc \
-		-DCMAKE_CXX_COMPILER=/home/projects/x86-64/openmpi/1.8.2/gnu/4.8.3/cuda/6.5.14/bin/mpicxx \
-		-DMPI_INCLUDE_PATH=/home/projects/x86-64/openmpi/1.8.2/gnu/4.8.3/cuda/6.5.14/include \
+		-DCMAKE_C_COMPILER=mpicc \
+		-DCMAKE_CXX_COMPILER=mpicxx \
+		-DMPI_INCLUDE_PATH=/home/gahanse/gcc-4.9.0/mpich-3.1.4/include \
+		-DCMAKE_C_FLAGS="-fPIC -O3" \
+		-DCMAKE_CXX_FLAGS="-fPIC -O3" \
 		..
 
 		make -j 8
 		make install
 
-		cp libmetis/libmetis.a /home/gahanse/lib
-		cp $metis/include/metis.h /home/gahanse/include
-
-## SuperLU
-
-* Version 4.3
-
-		cd /home/gahanse/src
-		wget http://crd-legacy.lbl.gov/~xiaoye/SuperLU/superlu_4.3.tar.gz
-		tar -xvf superlu_4.3.tar.gz
-		cd SuperLU_4.3
-
-        mkdir /home/gahanse/SuperLU_4.3
-        mkdir /home/gahanse/SuperLU_4.3/include
-        mkdir /home/gahanse/SuperLU_4.3/lib
-
-* Edit `make.inc` for your machine and environment
-
-        PLAT = _linux
-        SuperLUroot = /home/gahanse/SuperLU_4.3
-        SUPERLULIB      = $(SuperLUroot)/lib/libsuperlu_4.3.a
-        TMGLIB          = libtmglib.a
-        BLASDEF     = -DUSE_VENDOR_BLAS
-		BLASLIB     = -L/opt/intel/mkl/lib/intel64 -lmkl_intel_lp64 -lmkl_sequential -lmkl_core
-        LIBS        = $(SUPERLULIB) $(BLASLIB)
-        ARCH         = ar
-        ARCHFLAGS    = cr
-        RANLIB       = ranlib
-        CC           = /home/projects/x86-64/openmpi/1.8.2/gnu/4.8.3/cuda/6.5.14/bin/mpicxx
-        CFLAGS       = -DPRNTlevel=0 -O3
-        NOOPTS       =
-        FORTRAN      = /home/projects/x86-64/openmpi/1.8.2/gnu/4.8.3/cuda/6.5.14/bin/mpifort
-        FFLAGS       = -O3
-        LOADER       = $(CC)
-        LOADOPTS     =
-        CDEFS        = -DAdd_
-        MATLAB       =
-
-* Build SuperLU
-
-        make -j 4
-        cd SRC
-        cp *.h /home/gahanse/SuperLU_4.3/include
-        ar d home/gahanse/SuperLU_4.3/lib/libsuperlu_4.3.a dlamch.o slamch.o
-
-* The last command deletes the `dlamch` and `slamch` objects, which already exist in the LAPACK library on Vesta
-
-## Building Lame (optional)
-
-* Version 4.24.1
-
-* These instructions are for the modified Lame tarball (contact gahanse for info)
-
-		cd /ascldap/users/gahanse/src/lame-4.24.1
-		mkdir build-intel
-		../do-cmake-lame-intel
-		make -j 8
+		cp libmetis/libmetis.a /home/gahanse/gcc-4.9.0/mpich-3.1.4/lib
+		cp $metis/include/metis.h /home/gahanse/gcc-4.9.0/mpich-3.1.4/include
 
 ## Build Trilinos
 
 * Download Trilinos
 
-		cd /ascldap/users/gahanse/src
+		cd /home/gahanse/src
 		git clone gahanse@software.sandia.gov:/git/Trilinos
 
 * Download SCOREC
 
-		cd /ascldap/users/gahanse/src/Trilinos
+		cd /home/gahanse/src/Trilinos
 		git clone git@github.com:SCOREC/core.git SCOREC
 
 * Configure the Trilinos build
