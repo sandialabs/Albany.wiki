@@ -163,8 +163,8 @@ on how one would build these libraries if they do not exist. We mark these as (o
 
 * Example `do-configure` script executed above
 
-#!/bin/sh
-#
+		\#!/bin/sh
+		\#
 
 		export TRILINOS_HOME=/home/gahanse/Codes/Trilinos
 		BUILD_DIR=`pwd`
@@ -305,8 +305,8 @@ on how one would build these libraries if they do not exist. We mark these as (o
 
 * CMake configure script `./do-configure`:
 
-		#!/bin/sh
-		#
+		\#!/bin/sh
+		\#
 		
 		export TRILINOS_HOME=/home/gahanse/trilinos/MPI_CUVM
 		
