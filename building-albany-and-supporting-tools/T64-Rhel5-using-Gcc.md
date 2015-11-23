@@ -65,33 +65,21 @@ Notes: In this example
 
 * Version 4.0.3
 
+        cd /usr/local/src/
+        wget http://glaros.dtc.umn.edu/gkhome/fetch/sw/parmetis/parmetis-4.0.3.tar.gz
+        tar -xvf parmetis-4.0.3.tar.gz
+
 * Edit `metis.h` to use an `IDXTYPEWIDTH` of 64
 
 		cd parmetis-4.0.3/metis/include
 		vi metis.h
 		#define IDXTYPEWIDTH 64
-
-* Run CMake to build `metis`
-
-		cd /usr/local/src/parmetis-4.0.3/metis
-		mkdir build
-		cd build
-		export metis=/usr/local/src/parmetis-4.0.3/metis
-		cmake \
-		-DCMAKE_INSTALL_PREFIX=/usr/local/parmetis-4.0.3 \
-		-DMETIS_PATH=$metis \
-		-DGKLIB_PATH=$metis/GKlib \
-		-DCMAKE_C_COMPILER=mpicc \
-		-DCMAKE_CXX_COMPILER=mpicxx \
-		..
-		make -j 4
-		make install
+        #define REALTYPEWIDTH 64
 
 * Run CMake to build `parmetis`
 
 		cd /usr/local/src/parmetis-4.0.3 
-		mkdir builddir
-		cd builddir
+		cd build
 		export metis=/usr/local/src/parmetis-4.0.3/metis/  
 		cmake \
 		-DCMAKE_INSTALL_PREFIX=/usr/local/parmetis-4.0.3 \
@@ -103,15 +91,18 @@ Notes: In this example
 		make -j 4
 		make install
 
-## SuperLU
+        cp libmetis/libmetis.a /usr/local/parmetis-4.0.3/lib
+        cp $metis/include/metis.h /usr/local/parmetis-4.0.3/include
+
+## SuperLU (optional)
 
 * Version 4.3
 
 * Build paths
 
-		mkdir /usr/local/xcode/SuperLU_4.3
-		mkdir /usr/local/xcode/SuperLU_4.3/include
-		mkdir /usr/local/xcode/SuperLU_4.3/lib
+		mkdir /usr/local/SuperLU_4.3
+		mkdir /usr/local/SuperLU_4.3/include
+		mkdir /usr/local/SuperLU_4.3/lib
 
 * Edit `make.inc` for your machine and environment
 
@@ -190,7 +181,6 @@ Trilinos build process. The commands to do this are
 		EXTRA_ARGS=$@
 		cmake \
 		    -D Trilinos_CONFIGURE_OPTIONS_FILE:FILEPATH=$TRILINOS_HOME/sampleScripts/AlbanySettings.cmake \
-		    -D Trilinos_EXTRA_REPOSITORIES:STRING=SCOREC \
 		    -D Trilinos_ENABLE_SCOREC:BOOL=ON \
 		    -D SCOREC_DISABLE_STRONG_WARNINGS:BOOL=ON \
 		    -D CMAKE_BUILD_TYPE:STRING=RELEASE \

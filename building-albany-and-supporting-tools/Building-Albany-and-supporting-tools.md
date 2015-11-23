@@ -16,14 +16,21 @@
 
 [[Building Tpetra 64bit on ALCF Vesta using powerpc64-bgq-linux-gcc |ALCF-Vesta]]
 
-[[Building master branch on Chama using Intel 12.1 |Chama]]
+[[Building on Chama using Intel 12.1 |Chama-and-Skybridge]]
 
-[[Building master branch on Curie using Cray compilers |Curie]]
+[[Building on Skybridge using Intel 14.0 |Building-on-Skybridge-with-Intel]]
 
-[[Building master branch on Shannon |Shannon]]
+[[Building on Curie using Cray compilers |Curie]]
 
-[[Building master branch on Westley - RHEL6 and Intel 15.0.0 |Westley]]
+[[Building on Shannon |Shannon]]
+
+[[Building LCM with Kokkos CUDA on Shannon |LCM-with-Kokkos-CUDA-support-on-Shannon]]
+
+[[Building on Compton MIC |Compton]]
+
+[[Building master branch on Westley MIC - RHEL6 and Intel 15.0.0 |Westley]]
 
 [[Building master branch on Mac OS X (Mavericks) using GCC |BuildTrilinosAlbanyMacOSX.pdf]]
 
-[[Building master branch on Westley - RHEL6 and Intel 15.0.0 - MIC card |Westley-mic]]
+[[Building Tpetra Kokkos build |tpetra_kokkos]]
+
