@@ -204,3 +204,5 @@
 
     add " /usr/lib64/libxml*.a /usr/lib64/libpciaccess.a -static-libstdc++ -static-libgcc" to the end of the CMakeFiles/Albany.dir/link.txt
     vi CMakeFiles/Albany.dir/link.txt
+
+    copy all the linking script from the CMakeFiles/Albany.dir/link.txt and paste into the terminal
