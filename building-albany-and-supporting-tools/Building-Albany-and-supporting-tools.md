@@ -8,7 +8,9 @@
 
 [[Building on OSX Yosemite using Clang|yosemite-clang]]
 
-[[Building Tpetra 64bit on RHEL5 using gcc|t64-rhel5-using-gcc]]
+[[Building on RHEL6 using gcc|rhel6-using-gcc]]
+
+[[Building on RHEL6 using Intel 15.0|rhel6-using-intel]]
 
 [[Building Tpetra 64bit on Debian using gcc|t64-debian-using-gcc]]
 

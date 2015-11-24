@@ -1,9 +1,11 @@
-This set of build instructions builds the `tpetra` branch of Albany in 64 bit mode,
-in other words with support of a > 2.1 billion word address space to handle problems
-with very large numbers of degrees of freedom.
+This set of build instructions is for the Albany suite on Rhel6 linux.
 
-The compilers are gcc 4.7.2, OpenMPI 1.6.5, and RHEL 5 linux.
+The compilers are gcc 5.2.0, OpenMPI 1.8.5, and RHEL 6 linux.
 
+Modules on CEE:
+
+module load sierra-devel/gcc-5.2.0-openmpi-1.8.5
+module load sierra-mkl/15.0-2015.3.187
 
 # Build supporting packages
 
@@ -20,21 +22,21 @@ Notes: In this example
 
 * Note: We install the libraries into /opt/local rather than /usr/local to avoid conflicts with RHEL dependencies on the system-default /usr/local/libz.so.
 
-		CC=gcc CXX=g++ CFLAGS=-O3 CXXFLAGS=-O3 ./configure --prefix=/opt/local
+		CC=mpicc CFLAGS=-O3 ./configure --64 --archs="-arch x86_64" --prefix=/opt/local
         make -j 4
         make install
 
 ## Building HDF5
 
-* Version 1.8.11
+* Version 1.8.15-patch1
 
-		./configure CC=mpicc FC=mpif90 CXX=mpicxx CXXFLAGS="-fPIC -O3" CFLAGS="-fPIC -O3" FCFLAGS="-fPIC -O3" --enable-parallel --with-zlib=/opt/local -prefix=/usr/local/parallel
+		./configure CC=mpicc FC=mpif90 CXX=mpicxx CXXFLAGS="-fPIC -O3" CFLAGS="-fPIC -O3" FCFLAGS="-fPIC -O3" --enable-parallel --with-zlib=/opt/local -prefix=/usr/local
         make -j 4
         make install
 
 ## Building Netcdf
 
-* Version 4.3.0
+* Version 4.3.3.1
 
 * Edit the file `include/netcdf.h`. Make the following edits near line 191:
 
@@ -46,7 +48,25 @@ Notes: In this example
 
 * Build Netcdf using the following
 
-		./configure --prefix=/usr/local/parallel CC=mpicc FC=mpif90 CXX=mpicxx CFLAGS="-I/usr/local/parallel/include -O3" LDFLAGS=-L/usr/local/parallel/lib 
+		mkdir build
+		cd build
+
+		cmake \
+		-DCMAKE_C_COMPILER=mpicc \
+		-DCMAKE_C_FLAGS="-I/usr/local/include -O3 -fPIC" \
+		-DCMAKE_EXE_LINKER_FLAGS="-L/usr/local/lib -O3 -fPIC" \
+		-DCMAKE_INSTALL_PREFIX=/usr/local \
+		-DENABLE_DAP=OFF -DBUILD_SHARED_LIBS=ON -DENABLE_FSYNC=OFF -DENABLE_CDMREMOTE=OFF \
+		-DENABLE_DOXYGEN=OFF -DENABLE_NETCDF_4=ON -DCMAKE_BUILD_TYPE=RELEASE -DENABLE_EXAMPLES=OFF \
+		-DENABLE_TESTS=OFF -DCMAKE_SKIP_INSTALL_RPATH=ON \
+		-DHDF5_INCLUDE_DIR=/use/local/include \
+		-DHDF5_LIB=/usr/local/lib/libhdf5.a \
+		-DHDF5_HL_LIB=/usr/local/lib/libhdf5_hl.a \
+		-DZLIB_INCLUDE_DIRS=/projects/albany/intel5.0/include \
+		-DZLIB_LIBRARY=/opt/local/lib/libz.a \
+		-DBUILD_UTILITIES=OFF \
+		..
+
         make -j 4 
         make install
 
@@ -56,7 +76,8 @@ Notes: In this example
 
 * Build boost with the commands
 
-		echo "using mpi : /usr/local/bin/mpicxx ;" >> ./tools/build/v2/user-config.jam
+		echo "using mpi : /sierra/sntools/SDK/mpi/openmpi/1.8.5-gcc-5.2.0-RHEL6/bin/mpicxx ;" >> ./tools/build/v2/user-config.jam
+		echo "using gcc : /sierra/sntools/SDK/compilers/gcc/5.2.0-RHEL6/bin/g++ ;" >> ./tools/build/v2/user-config.jam
 		./bootstrap.sh --with-libraries=signals,regex,filesystem,system,mpi,serialization,thread,program_options,exception --prefix=/usr/local
 		./b2 -j 4
 		./b2 -j 4 install
@@ -87,6 +108,8 @@ Notes: In this example
 		-DGKLIB_PATH=$metis/GKlib \
 		-DCMAKE_C_COMPILER=mpicc \
 		-DCMAKE_CXX_COMPILER=mpicxx \
+		-DCMAKE_C_FLAGS=-O3  \
+		-DCMAKE_CXX_FLAGS=-O3  \
 		..
 		make -j 4
 		make install
@@ -149,7 +172,7 @@ Notes: In this example
 * The Trilinos source is installed in `/home/gahanse/Codes/Trilinos`, using a command like
 
 		cd /home/gahanse/Codes
-		git clone https://software.sandia.gov/trilinos/repositories/publicTrilinos
+		git clone git@github.com:trilinos/Trilinos.git
 
 * The SCOREC tools are installed as a subdirectory of Trilinos, and are build automatically by the
 Trilinos build process. The commands to do this are
@@ -163,71 +186,98 @@ Trilinos build process. The commands to do this are
 
 		#!/bin/sh
 		#
-		export TRILINOS_HOME=/home/gahanse/Codes/Trilinos
+		export TRILINOS_HOME=/projects/albany/src/Trilinos
 		BUILD_DIR=`pwd`
-		INSTALL_DIR=/usr/local/trilinos/MPI_REL_64
-		BOOST_DIR=/usr/local
-		MPI_BASE_DIR=/usr/local
-		NETCDF=/usr/local/parallel
-		HDFDIR=/usr/local/parallel
-		ZDIR=/opt/local
-		PARMETISDIR=/usr/local/parmetis-4.0.3
-		SUPERLUDIR=/usr/local/SuperLU_4.3
-		MKL_PATH=/opt/intel
-		LABLAS_LIBRARY_DIRS="$MKL_PATH/mkl/lib/intel64;/usr/lib64"
-		LABLAS_LIBRARY_NAMES="mkl_intel_lp64;mkl_gnu_thread;mkl_core;pthread"
+		INSTALL_DIR=/projects/albany/trilinos/MPI_REL
+		BOOST_DIR=/projects/albany
+		LIB_DIR=/projects/albany
+		MPI_BASE_DIR=/sierra/sntools/SDK/mpi/openmpi/1.8.5-gcc-5.2.0-RHEL6
+		NETCDF=/projects/albany
+		HDFDIR=/projects/albany
+		PARMETISDIR=/projects/albany
+		MKL_PATH=/sierra/sntools/SDK/compilers/intel/composer_xe_2015.3.187
+		HWLOC_PATH=/projects/albany
+		LABLAS_LIBRARIES="-L$MKL_PATH/lib/intel64 -Wl,--start-group $MKL_PATH/mkl/lib/intel64/libmkl_intel_lp64.a $MKL_PATH/mkl/lib/intel64/libmkl_core.a $MKL_PATH/mkl/lib/intel64/libmkl_sequential.a -Wl,--end-group"
 		
-		export BOOST_ROOT=$BOOST_DIR
-		EXTRA_ARGS=$@
 		cmake \
+		    -Wno-dev \
 		    -D Trilinos_CONFIGURE_OPTIONS_FILE:FILEPATH=$TRILINOS_HOME/sampleScripts/AlbanySettings.cmake \
 		    -D Trilinos_ENABLE_SCOREC:BOOL=ON \
 		    -D SCOREC_DISABLE_STRONG_WARNINGS:BOOL=ON \
-		    -D CMAKE_BUILD_TYPE:STRING=RELEASE \
+		    -D CMAKE_BUILD_TYPE:STRING=NONE \
+		    -D CMAKE_CXX_FLAGS:STRING="-O3 -march=native -DNDEBUG" \
+		    -D CMAKE_C_FLAGS:STRING="-O3 -march=native -DNDEBUG" \
+		    -D CMAKE_Fortran_FLAGS:STRING="-O3 -march=native -DNDEBUG" \
+		    -D Rythmos_ENABLE_DEBUG:BOOL=ON \
+		    -D KokkosClassic_DefaultNode:STRING="Kokkos::Compat::KokkosSerialWrapperNode" \
+		    -D Trilinos_ENABLE_EXPLICIT_INSTANTIATION:BOOL=ON \
+		    -D Tpetra_INST_INT_LONG_LONG:BOOL=ON \
+		    -D Tpetra_INST_INT_INT:BOOL=ON \
+		    -D Tpetra_INST_DOUBLE:BOOL=ON \
+		    -D Tpetra_INST_FLOAT:BOOL=OFF \
+		    -D Tpetra_INST_COMPLEX_FLOAT:BOOL=OFF \
+		    -D Tpetra_INST_COMPLEX_DOUBLE:BOOL=OFF \
+		    -D Tpetra_INST_INT_LONG:BOOL=OFF \
+		    -D Tpetra_INST_INT_UNSIGNED:BOOL=OFF \
+		    -D Trilinos_ENABLE_Kokkos:BOOL=ON \
+		    -D Trilinos_ENABLE_KokkosCore:BOOL=ON \
+		    -D Phalanx_KOKKOS_DEVICE_TYPE:STRING="SERIAL" \
+		    -D Phalanx_INDEX_SIZE_TYPE:STRING="INT" \
+		    -D Phalanx_SHOW_DEPRECATED_WARNINGS:BOOL=OFF \
+		    -D Kokkos_ENABLE_Serial:BOOL=ON \
+		    -D Kokkos_ENABLE_OpenMP:BOOL=OFF \
+		    -D Kokkos_ENABLE_Pthread:BOOL=OFF \
 		\
 		    -D TPL_ENABLE_MPI:BOOL=ON \
 		    -D MPI_BASE_DIR:PATH=$MPI_BASE_DIR \
 		\
-		    -D Boost_INCLUDE_DIRS:PATH=$BOOST_DIR/include \
-		    -D BoostLib_INCLUDE_DIRS:PATH=$BOOST_DIR/include \
-		    -D BoostAlbLib_INCLUDE_DIRS:PATH=$BOOST_DIR/include \
-		    -D Boost_LIBRARY_DIRS:PATH=$BOOST_DIR/lib \
-		    -D BoostLib_LIBRARY_DIRS:PATH=$BOOST_DIR/lib \
-		    -D BoostAlbLib_LIBRARY_DIRS:PATH=$BOOST_DIR/lib \
+			-D TPL_ENABLE_Pthread:BOOL=OFF \
+		\
+		    -D TPL_ENABLE_Boost:BOOL=ON \
+		    -D TPL_ENABLE_BoostLib:BOOL=ON \
+		    -D TPL_ENABLE_BoostAlbLib:BOOL=ON \
+			-D Boost_INCLUDE_DIRS:PATH=$BOOST_DIR/include \
+			-D Boost_LIBRARY_DIRS:PATH=$BOOST_DIR/lib \
+			-D BoostLib_INCLUDE_DIRS:PATH=$BOOST_DIR/include \
+			-D BoostLib_LIBRARY_DIRS:PATH=$BOOST_DIR/lib \
+			-D BoostAlbLib_INCLUDE_DIRS:PATH=$BOOST_DIR/include \
+			-D BoostAlbLib_LIBRARY_DIRS:PATH=$BOOST_DIR/lib \
 		\
 		    -D TPL_ENABLE_Netcdf:STRING=ON \
-		    -D Netcdf_INCLUDE_DIRS:PATH="${NETCDF}/include" \
-		    -D Netcdf_LIBRARY_DIRS:PATH="${NETCDF}/lib" \
+			-D Netcdf_INCLUDE_DIRS:PATH=$NETCDF/include \
+			-D Netcdf_LIBRARY_DIRS:PATH=$NETCDF/lib \
+		\
 		    -D TPL_ENABLE_HDF5:STRING=ON \
-		    -D HDF5_INCLUDE_DIRS:PATH="${HDFDIR}/include" \
-		    -D TPL_HDF5_LIBRARIES:PATH="${HDFDIR}/lib/libhdf5_hl.a;${HDFDIR}/lib/libhdf5.a;${ZDIR}/lib/libz.a" \
+		    -D HDF5_INCLUDE_DIRS:PATH=$HDFDIR/include \
+		    -D HDF5_LIBRARY_DIRS:PATH=$HDFDIR/lib \
+		\
 		    -D TPL_ENABLE_Zlib:STRING=ON \
-		    -D Zlib_INCLUDE_DIRS:PATH="${ZDIR}/include" \
-		    -D TPL_Zlib_LIBRARIES:PATH="${ZDIR}/lib/libz.a" \
+		    -D Zlib_INCLUDE_DIRS:PATH=$HDFDIR/include \
+		    -D Zlib_LIBRARY_DIRS:PATH=$HDFDIR/lib \
+		\
+		    -D TPL_ENABLE_BLAS:STRING=ON \
+		    -D TPL_ENABLE_LAPACK:STRING=ON \
+		    -D TPL_BLAS_LIBRARIES:STRING="$LABLAS_LIBRARIES" \
+		    -D TPL_LAPACK_LIBRARIES:STRING="$LABLAS_LIBRARIES" \
 		\
 		    -D TPL_ENABLE_ParMETIS:STRING=ON \
 		    -D ParMETIS_INCLUDE_DIRS:PATH="${PARMETISDIR}/include" \
 		    -D ParMETIS_LIBRARY_DIRS:PATH="${PARMETISDIR}/lib" \
 		\
-		    -D TPL_ENABLE_SuperLU:STRING=ON \
-		    -D SuperLU_INCLUDE_DIRS:STRING="${SUPERLUDIR}/include" \
-		    -D SuperLU_LIBRARY_DIRS:STRING="${SUPERLUDIR}/lib" \
+			-D CMAKE_INSTALL_PREFIX:PATH=$INSTALL_DIR \
+		    -D Trilinos_EXTRA_LINK_FLAGS:STRING="-L${HDFDIR}/lib -lnetcdf -lhdf5_hl -lhdf5 -lz -lgfortran -Wl,-rpath,/projects/albany/lib" \
 		\
-		    -D TPL_ENABLE_BLAS:STRING=ON \
-		    -D TPL_ENABLE_LAPACK:STRING=ON \
-		    -D BLAS_LIBRARY_DIRS:STRING=$LABLAS_LIBRARY_DIRS \
-		    -D BLAS_LIBRARY_NAMES:STRING=$LABLAS_LIBRARY_NAMES \
-		    -D LAPACK_LIBRARY_DIRS:STRING=$LABLAS_LIBRARY_DIRS \
-		    -D LAPACK_LIBRARY_NAMES:STRING=$LABLAS_LIBRARY_NAMES \
-		\
-		    -D CMAKE_INSTALL_PREFIX:PATH=${INSTALL_DIR} \
+		    -D Trilinos_ENABLE_Moertel:BOOL=ON \
+		    -D Moertel_ENABLE_EXAMPLES:BOOL=ON \
+		    -D Moertel_ENABLE_Morkon:BOOL=ON \
+		    -D Trilinos_ENABLE_TriKota:BOOL=OFF \
+		    -D HAVE_INTREPID_KOKKOSCORE:BOOL=ON \
+		    -D Trilinos_ENABLE_SECONDARY_TESTED_CODE=OFF \
+		    -D Trilinos_ENABLE_Amesos2:BOOL=ON \
+		    -D Amesos2_ENABLE_KLU2:BOOL=ON \
 		\
 		$EXTRA_ARGS \
 		${TRILINOS_HOME}
-
-NOTE: Please make sure you use the 32 bit Intel library `mkl_intel_lp64`, NOT the 64 bit version `mkl_intel_ilp64`. Both
-Lapack and Blas functions are called within Albany's local (on rank) address space, which is the local ordinal (LO) size,
-typically `int`.
 
 To build Trilinos, use an out-of-source build. I usually make a build directory that matches the configuration of
 Trilinos that I am building in the Trilinos root directory:
@@ -235,12 +285,12 @@ Trilinos that I am building in the Trilinos root directory:
 		cd /home/gahanse/Codes/Trilinos
         mkdir build
 		cd build
-		mkdir MPI_REL_64
+		mkdir MPI_REL
 
-* Place the above do-configure file into the MPI_REL_64 directory, change directories into MPI_REL_64, and perform
+* Place the above do-configure file into the MPI_REL directory, change directories into MPI_REL, and perform
 the configure, build, and install:
 
-		cd MPI_REL_64
+		cd MPI_REL
 		./do-configure
 		make -j 4
 		make -j 4 install
@@ -252,24 +302,24 @@ the configure, build, and install:
 
 		#!/bin/sh
 		
-		export ALB_64BIT_INT=ON
+		export ALB_64BIT_INT=OFF
+		export ALB_EPETRA=ON
 		export ALB_ENABLE_SCOREC=ON
 		export ALB_ENABLE_LCM=ON
-		export ALB_ENABLE_LAME=ON
-		export ALB_ENABLE_HYDRIDE=ON
-		export ALB_ENABLE_QCAD=ON
-		export ALB_ENABLE_MOR=ON
-		export ALB_ENABLE_ASCR=ON
+		export ALB_ENABLE_LAME=OFF
+		export ALB_ENABLE_HYDRIDE=OFF
+		export ALB_ENABLE_QCAD=OFF
+		export ALB_ENABLE_MOR=OFF
+		export ALB_ENABLE_ASCR=OFF
 		export ALB_ENABLE_AERAS=ON
 		export ALB_ENABLE_FELIX=ON
 		export ALB_ENABLE_AlbanyCI=OFF
 		export ALB_DEBUG=OFF
 		export ALB_ENABLE_CHECK_FPE=OFF
 		export ALB_ENABLE_SPECULATIVE=OFF
-		export ALB_ENABLE_SG_MP=ON
+		export ALB_ENABLE_SG_MP=OFF
 		export ALB_ENABLE_PERF_TESTS=ON
-		export TRILINOS_INSTALL_DIR=/usr/local/trilinos/MPI_REL_64
-		
+		export TRILINOS_INSTALL_DIR=/projects/albany/trilinos/MPI_REL
 		export ALB_VERBOSE=OFF
 		
 		cmake \
@@ -279,7 +329,6 @@ the configure, build, and install:
 		      -D ENABLE_QCAD:BOOL=${ALB_ENABLE_QCAD} \
 		      -D ENABLE_HYDRIDE:BOOL=${ALB_ENABLE_HYDRIDE} \
 		      -D ENABLE_LCM_SPECULATIVE:BOOL=${ALB_ENABLE_SPECULATIVE} \
-		      -D ENABLE_LAME:BOOL=${ALB_ENABLE_LAME} \
 		      -D CMAKE_VERBOSE_MAKEFILE:BOOL=${ALB_VERBOSE} \
 		      -D ENABLE_DEBUGGING:BOOL=${ALB_DEBUG} \
 		      -D ENABLE_CHECK_FPE:BOOL=${ALB_ENABLE_CHECK_FPE} \
@@ -290,8 +339,9 @@ the configure, build, and install:
 		      -D ENABLE_ASCR:BOOL=${ALB_ENABLE_ASCR} \
 		      -D ENABLE_SG_MP:BOOL=${ALB_ENABLE_SG_MP} \
 		      -D ENABLE_PERFORMANCE_TESTS:BOOL=${ALB_ENABLE_PERF_TESTS} \
-		      -D ENABLE_64BIT_INT:BOOL=${ALB_64BIT_INT} \
 		      -D ALBANY_CTEST_TIMEOUT:INTEGER=70 \
+		      -D ENABLE_64BIT_INT:BOOL=${ALB_64BIT_INT} \
+		      -D ENABLE_ALBANY_EPETRA_EXE:BOOL=${ALB_EPETRA} \
 		\
 		..
 
