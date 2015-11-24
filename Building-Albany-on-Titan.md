@@ -31,20 +31,20 @@
 
    1.2 configure and build Trilinos. Configure script example:
 
-rm -f CMakeCache.txt
-rm -rf CMakeLists
+     rm -f CMakeCache.txt
+     rm -rf CMakeLists
 
-export TRILINOS_HOME=/ccs/home/ipdemes/TrilinosDir/Trilinos_github/Trilinos
-BOOSTDIR=/ccs/home/ikalash/Install/boost_1_55_0
-SUPERLUDIR=/ccs/home/ikalash/Install/SuperLU_4.3_2
-HWLOC_PATH=/ccs/home/ipdemes/install/hwloc_static
-BUILD_DIR=`pwd`
+     export TRILINOS_HOME=/ccs/home/ipdemes/TrilinosDir/Trilinos_github/Trilinos
+     BOOSTDIR=/ccs/home/ikalash/Install/boost_1_55_0
+     SUPERLUDIR=/ccs/home/ikalash/Install/SuperLU_4.3_2
+     HWLOC_PATH=/ccs/home/ipdemes/install/hwloc_static
+     BUILD_DIR=`pwd`
 
-EXTRA_ARGS=$@
+     EXTRA_ARGS=$@
 
-rm -rf CMakeFiles CMakeCache.txt
+     rm -rf CMakeFiles CMakeCache.txt
 
-cmake -D CMAKE_INSTALL_PREFIX:PATH=$BUILD_DIR/install \
+     cmake -D CMAKE_INSTALL_PREFIX:PATH=$BUILD_DIR/install \
       -D Boost_INCLUDE_DIRS:FILEPATH=$BOOSTDIR/include \
       -D Netcdf_LIBRARY_DIRS:FILEPATH="${NETCDF_DIR}/lib" \
       -D Netcdf_INCLUDE_DIRS:FILEPATH="${NETCDF_DIR}/include" \
@@ -57,13 +57,13 @@ cmake -D CMAKE_INSTALL_PREFIX:PATH=$BUILD_DIR/install \
       -D Trilinos_WARNINGS_AS_ERRORS_FLAGS:STRING="" \
       -D Trilinos_ENABLE_ALL_PACKAGES:BOOL=OFF \
       -D Trilinos_ENABLE_ALL_OPTIONAL_PACKAGES:BOOL=OFF \
-\
+     \
       -D Trilinos_ENABLE_Fortran:BOOL=ON \
-\
+     \
       -D TPL_ENABLE_SuperLU:BOOL=ON \
       -D SuperLU_INCLUDE_DIRS:PATH=$SUPERLUDIR/SRC \
       -D TPL_SuperLU_LIBRARIES:PATH=$SUPERLUDIR/lib/libsuperlu_4.3.a \
-\
+     \
       -D Trilinos_ASSERT_MISSING_PACKAGES=OFF \
       -D Trilinos_ENABLE_Teuchos:BOOL=ON \
       -D HAVE_TEUCHOS_COMM_TIMERS=ON \
@@ -122,19 +122,19 @@ cmake -D CMAKE_INSTALL_PREFIX:PATH=$BUILD_DIR/install \
       -D Trilinos_ENABLE_SEACASExodus:BOOL=ON \
       -D Trilinos_ENABLE_Teko:BOOL=ON \
       -D TPL_FIND_SHARED_LIBS:BOOL=OFF \
-\
+     \
       -D Trilinos_ENABLE_TriKota:BOOL=OFF \
       -D TriKota_ENABLE_DakotaCMake:BOOL=OFF \
       -D DAKOTA_ENABLE_TESTS:BOOL=OFF \
       -D Boost_LIBRARY_DIRS:FILEPATH=$BOOSTDIR/lib \
-\
+     \
       -D Trilinos_ENABLE_SEACASIoss:BOOL=ON \
       -D Trilinos_ENABLE_ThreadPool:STRING="ON" \
       -D Trilinos_ENABLE_Pamgen:BOOL=ON \
       -D TPL_ENABLE_Netcdf:BOOL=ON \
       -D TPL_Netcdf_INCLUDE_DIRS:PATH="${NETCDF_DIR}/include" \
       -D Netcdf_LIBRARY_DIRS:PATH="${NETCDF_DIR}/lib" \
-\
+     \
       -D Trilinos_ENABLE_Mesquite:BOOL=OFF\
       -D Trilinos_ENABLE_Zoltan:BOOL=ON \
       -D Trilinos_ENABLE_Zoltan2:BOOL=ON\
@@ -142,14 +142,14 @@ cmake -D CMAKE_INSTALL_PREFIX:PATH=$BUILD_DIR/install \
       -D ZOLTAN_BUILD_ZFDRIVE:BOOL=OFF \
       -D Zoltan2_ENABLE_Experimental:BOOL=ON\
       -D Trilinos_ENABLE_FEI:BOOL=OFF\
-\
+     \
       -D Trilinos_ENABLE_TESTS:BOOL=OFF \
       -D Piro_ENABLE_TESTS:BOOL=OFF \
       -D Trilinos_ENABLE_EXAMPLES:BOOL=OFF \
       -D TPL_ENABLE_MPI:BOOL=ON \
       -D TPL_ENABLE_Boost:BOOL=ON \
       -D TPL_ENABLE_BoostLib:BOOL=ON \
-\
+     \
       -D Anasazi_ENABLE_TEUCHOS_TIME_MONITOR:BOOL=ON \
       -D AztecOO_ENABLE_TEUCHOS_TIME_MONITOR:BOOL=ON \
       -D Belos_ENABLE_TEUCHOS_TIME_MONITOR:BOOL=ON \
@@ -161,13 +161,13 @@ cmake -D CMAKE_INSTALL_PREFIX:PATH=$BUILD_DIR/install \
       -D Stratimikos_ENABLE_TEUCHOS_TIME_MONITOR:BOOL=ON \
       -D Thyra_ENABLE_TEUCHOS_TIME_MONITOR:BOOL=ON \
       -D Trilinos_ENABLE_TEUCHOS_TIME_MONITOR:BOOL=ON \
-\
+     \
       -D CMAKE_VERBOSE_MAKEFILE:BOOL=OFF \
       -D Trilinos_VERBOSE_CONFIGURE:BOOL=OFF \
       -D CMAKE_CXX_FLAGS:STRING="-O2" \
       -D CMAKE_Fortran_FLAGS:STRING="-O2" \
       -D Trilinos_ENABLE_Export_Makefiles:BOOL=ON \
-\
+     \
       -D CMAKE_C_COMPILER:FILEPATH="cc" \
       -D CMAKE_CXX_COMPILER:FILEPATH="CC" \
       -D CMAKE_Fortran_COMPILER:FILEPATH="ftn" \
@@ -176,13 +176,13 @@ cmake -D CMAKE_INSTALL_PREFIX:PATH=$BUILD_DIR/install \
       -D TPL_LAPACK_LIBRARIES:STRING="sci_gnu_mp" \
       -DTPL_ENABLE_Pthread:BOOL=OFF \
       -DTPL_ENABLE_BinUtils:BOOL=OFF \
-\
+     \
       -D MPI_EXEC:FILEPATH=aprun \
       -D MPI_EXEC_MAX_NUMPROCS:STRING=4 \
       -D MPI_EXEC_NUMPROCS_FLAG:STRING=-n \
-\
-$EXTRA_ARGS \
-${TRILINOS_HOME}
+     \
+     $EXTRA_ARGS \
+     ${TRILINOS_HOME}
   
 
 
