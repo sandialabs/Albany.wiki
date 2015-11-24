@@ -1,3 +1,5 @@
+### Using GCC compiler + OpenMP/Serial node
+
 1) Building Trilinos:
 
   1.1. unload/load next:
