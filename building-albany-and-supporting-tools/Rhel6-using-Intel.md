@@ -4,9 +4,9 @@ The compilers are Intel 15.0, Intel MPI 5.0, and RHEL 6 linux.
 
 Modules on CEE:
 
-module load sntools/master
-module load sierra-compiler/intel/15.0-2015.3.187
-module load sierra-mpi/intelmpi/5.0.1.035
+		module load sntools/master
+		module load sierra-compiler/intel/15.0-2015.3.187
+		module load sierra-mpi/intelmpi/5.0.1.035
 
 # Build supporting packages
 

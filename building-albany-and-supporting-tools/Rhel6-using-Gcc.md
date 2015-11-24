@@ -4,8 +4,8 @@ The compilers are gcc 5.2.0, OpenMPI 1.8.5, and RHEL 6 linux.
 
 Modules on CEE:
 
-module load sierra-devel/gcc-5.2.0-openmpi-1.8.5
-module load sierra-mkl/15.0-2015.3.187
+		module load sierra-devel/gcc-5.2.0-openmpi-1.8.5
+		module load sierra-mkl/15.0-2015.3.187
 
 # Build supporting packages
 
