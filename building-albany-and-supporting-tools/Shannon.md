@@ -339,4 +339,10 @@ on how one would build these libraries if they do not exist. We mark these as (o
 * Run Albany tests
 
 		salloc -n 4 -N 4 -p stella
-		ctest
+		srun ctest
+                (we need "srun" in purpose to get tests run on the compute node)
+
+* Run Albany executables
+	        salloc -N 1 -p stella
+		srun -n 1 ./Alabny.exe input.xml
+                (we need "srun" in purpose to get tests run on the compute node)
