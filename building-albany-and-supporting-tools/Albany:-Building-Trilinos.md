@@ -36,6 +36,7 @@ rm -f CMakeCache.txt;
 #   Block 7 handles Kokkos flags to set up the Serial node, which matches
 # pre-Kokkos behavior.
 cmake \
+ -D CMAKE_CXX_FLAGS:STRING="-DBUILD_PHALANX_FOR_ALBANY" \
  -D Trilinos_DISABLE_ENABLED_FORWARD_DEP_PACKAGES=ON \
  -D CMAKE_INSTALL_PREFIX:PATH=${TRILINSTALLDIR} \
  -D CMAKE_BUILD_TYPE:STRING=RELEASE \
