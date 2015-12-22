@@ -1,8 +1,10 @@
 ## Set up your build environment
 
 		. /opt/intel/bin/compilervars.sh intel64
-		export PATH=/opt/intel/bin:/usr/local/share/cmake-3.1/bin:/usr/lib64/qt-3.3/bin:/usr/local/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/sbin::$HOME/bin
-		. /opt/intel/impi/5.0.1.035/bin64/mpivars.sh
+		export PATH=/opt/intel/bin:/usr/local/bin:/usr/lib64/qt-3.3/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/sbin::$HOME/bin
+		. /opt/intel/impi_latest/bin64/mpivars.sh
+		export LD_LIBRARY_PATH=/usr/local/gcc-5.1.0/lib64:$LD_LIBRARY_PATH
+		export I_MPI_MIC=1
 
 
 These install directions assume that a base install directory of `/usr/local/host` is used
@@ -20,7 +22,8 @@ These install directions assume that a base install directory of `/usr/local/hos
 		wget http://www.open-mpi.org/software/hwloc/v1.10/downloads/hwloc-1.10.0.tar.bz2
 		tar -xvf hwloc-1.10.0.tar.bz2
 		cd hwloc-1.10.0
-        ./configure CC=mpiicc CXX=mpiicpc --prefix=/usr/local/host
+        ./configure CC=mpiicc CFLAGS="-O3 -mmic -fopenmp" CXX=mpiicpc CXXFLAGS="-O3 -mmic -fopenmp" LDFLAGS=-static \
+			--host=x86_64-k1om-linux --enable-shared=no --enable-static=yes --prefix=/usr/local/mic
         make -j 8
         make install
 
@@ -32,19 +35,25 @@ These install directions assume that a base install directory of `/usr/local/hos
 		wget http://zlib.net/zlib-1.2.8.tar.gz
 		tar -xvf zlib-1.2.8.tar.gz
 		cd zlib-1.2.8
-        CC=mpiicc CXX=mpiicpc CFLAGS=-O3 CXXFLAGS=-O3 ./configure --64 --static --prefix=/usr/local/host
+        CC=mpiicc CXX=mpiicpc CFLAGS="-O3 -mmic -fopenmp" CXXFLAGS="-O3 -mmic -fopenmp" ./configure --64 \
+			--static --prefix=/usr/local/mic
         make install
 
 ## Building HDF5
 
 * Version 1.8.14
 
+Cross compiling HDF5 for the MIC can be a challenge. Please see the instructions at:
+
+		http://linux4hippos.blogspot.com/2013/05/cross-compile-hdf5-for-intel-xeon-phi.html
+
 		cd /usr/local/src/
 		wget http://www.hdfgroup.org/ftp/HDF5/current/src/hdf5-1.8.14.tar.bz2
 		tar -xvf hdf5-1.8.14.tar.gz
 		cd hdf5-1.8.14
-        ./configure CC=mpiicc FC=mpiifort CXX=mpiicpc CXXFLAGS="-fPIC -O3" CFLAGS="-fPIC -O3" FCFLAGS="-fPIC -O3" \
-		--enable-parallel --enable-shared=no --with-zlib=/usr/local/host --prefix=/usr/local/host
+        ./configure CC=mpiicc FC=mpiifort CXX=mpiicpc CXXFLAGS="-O3 -mmic -fopenmp" CFLAGS="-O3 -mmic -fopenmp" \
+			FCFLAGS="-O3 -mmic -fopenmp" -host=x86_64-k1om-linux --enable-parallel --enable-shared=no \
+			--with-zlib=/usr/local/mic --prefix=/usr/local/mic
         make -j 8
         make install
 
@@ -70,17 +79,19 @@ release, so we are using the votd for now.
 		mkdir build
 		cd build
 		cmake \
-		-DCMAKE_C_COMPILER=mpiicc \
-		-DCMAKE_C_FLAGS="-I/usr/local/host/include -O3" \
-		-DCMAKE_EXE_LINKER_FLAGS="-L/usr/local/host/lib -O3" \
-		-DCMAKE_INSTALL_PREFIX=/usr/local/host \
-		-DENABLE_DAP=OFF -DBUILD_SHARED_LIBS=OFF -DENABLE_FSYNC=OFF -DENABLE_CDMREMOTE=OFF \
+		-DCMAKE_C_COMPILER=/opt/intel/impi/5.0.3.048/intel64/bin/mpiicc \
+		-DHDF5_LIB=/usr/local/mic/lib/libhdf5.a \
+		-DHDF5_HL_LIB=/usr/local/mic/lib/libhdf5_hl.a \
+		-DHDF5_INCLUDE_DIR=/usr/local/mic/include \
+		-DCMAKE_C_FLAGS="-I/usr/local/mic/include -O3 -mmic -fopenmp" \
+		-DCMAKE_EXE_LINKER_FLAGS="-L/usr/local/mic/lib -O3 -mmic -fopenmp" \
+		-DCMAKE_INSTALL_PREFIX=/usr/local/mic \
+		-DENABLE_DAP=OFF -DENABLE_CDMREMOTE=OFF \
 		-DENABLE_DOXYGEN=OFF -DENABLE_NETCDF_4=ON -DCMAKE_BUILD_TYPE=RELEASE -DENABLE_EXAMPLES=OFF \
-		-DENABLE_TESTS=OFF -DCMAKE_SKIP_INSTALL_RPATH=ON \
-		-DZLIB_INCLUDE_DIRS=/usr/local/host/include \
-		-DZLIB_LIBRARY=/usr/local/host/lib/libz.a \
+		-DENABLE_TESTS=OFF -DENABLE_PARALLEL=ON -DBUILD_SHARED_LIBS=OFF \
+		-DZLIB_INCLUDE_DIRS=/usr/local/mic/include \
+		-DZLIB_LIBRARY=/usr/local/mic/lib/libz.a \
 		-DBUILD_UTILITIES=OFF \
-		-DHAVE_FILE_LENGTH_I64=OFF \
 		..
 
         make -j 8 
@@ -88,22 +99,22 @@ release, so we are using the votd for now.
 
 ## Building boost
 
-* Version 1.57.0
+* Version 1.58.0
 
 		cd /usr/local/src/
-		wget http://sourceforge.net/projects/boost/files/boost/1.57.0/boost_1_57_0.tar.gz/download
-		tar -xvf boost_1_57_0.tar.gz
-		cd boost_1_57_0
+		wget http://sourceforge.net/projects/boost/files/boost/1.58.0/boost_1_58_0.tar.gz/download boost_1_58_0.tar.gz
+		tar -xvf boost_1_58_0.tar.gz
+		cd boost_1_58_0
 
 * Build boost with the commands
 
-        echo "using intel-linux : /opt/intel/bin/icpc ;" \
+        echo "using intel : mic : : <cxxflags>\"-O3 -mmic -fopenmp\" ;" \
 			>> ~/user-config.jam
-        echo "using mpi : /opt/intel/impi/5.0.1.035/intel64/bin/mpiicpc : <cxxflags>-I/opt/intel/impi/5.0.1.035/intel64/include ;" \
+        echo "using mpi : /opt/intel/impi/5.0.3.048/intel64/bin/mpiicpc : <cxxflags>\"-I/opt/intel/impi/5.0.3.048/intel64/include -mmic -fopenmp\" ;" \
 			>> ~/user-config.jam
-        ./bootstrap.sh --with-toolset=intel-linux \
+        ./bootstrap.sh --with-toolset=intel \
 		--with-libraries=signals,regex,filesystem,system,mpi,serialization,thread,program_options,exception \
-		--prefix=/usr/local/host
+		--prefix=/usr/local/mic
         ./b2 -j 8
         ./b2 -j 8 install
 
@@ -137,36 +148,24 @@ release, so we are using the votd for now.
 		export metis=/usr/local/src/parmetis-4.0.3/metis
 
 		cmake \
-		-DCMAKE_INSTALL_PREFIX=/usr/local/host \
+		-DCMAKE_INSTALL_PREFIX=/usr/local/mic \
 		-DMETIS_PATH=$metis \
 		-DGKLIB_PATH=$metis/GKlib \
 		-DCMAKE_C_COMPILER=mpiicc \
+		-DCMAKE_C_FLAGS="-O3 -mmic -fopenmp" \
 		-DCMAKE_CXX_COMPILER=mpiicpc \
+		-DCMAKE_CXX_FLAGS="-O3 -mmic -fopenmp" \
 		..
 
 		make -j 8
 		make install
 
-		cp libmetis/libmetis.a /usr/local/host/lib
-		cp $metis/include/metis.h /usr/local/host/include
-
-## Building Lame (optional)
-
-* Version 4.24.1
-
-* These instructions are for the modified Lame tarball (contact gahanse for info)
-
-		cd /usr/local/src/lame-4.24.1/lame
-		mkdir build-intel
-
-* Edit do-cmake-lame-intel, and prepend "mpi" to the compilers to make "mpiicc", "mpiicpc", and "mpiifort."
-
-		cd build-intel
-		../do-cmake-lame-intel
-		make -j 8
-		cp liblame.a /usr/local/host/lib
+		cp libmetis/libmetis.a /usr/local/mic/lib
+		cp $metis/include/metis.h /usr/local/mic/include
 
 ## Build Trilinos
+
+GAH updating the below 12/22/2015
 
 * Download Trilinos
 
