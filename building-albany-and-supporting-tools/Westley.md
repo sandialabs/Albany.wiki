@@ -7,7 +7,7 @@
 		export I_MPI_MIC=1
 
 
-These install directions assume that a base install directory of `/usr/local/host` is used
+These install directions assume that a base install directory of `/usr/local/mic` is used
 
 ## Install the required Third Party Libraries (TPLs) for Trilinos
 
@@ -22,8 +22,10 @@ These install directions assume that a base install directory of `/usr/local/hos
 		wget http://www.open-mpi.org/software/hwloc/v1.10/downloads/hwloc-1.10.0.tar.bz2
 		tar -xvf hwloc-1.10.0.tar.bz2
 		cd hwloc-1.10.0
-        ./configure CC=mpiicc CFLAGS="-O3 -mmic -fopenmp" CXX=mpiicpc CXXFLAGS="-O3 -mmic -fopenmp" LDFLAGS=-static \
-			--host=x86_64-k1om-linux --enable-shared=no --enable-static=yes --prefix=/usr/local/mic
+        ./configure CC=mpiicc CFLAGS="-O3 -mmic -fopenmp" CXX=mpiicpc \
+			CXXFLAGS="-O3 -mmic -fopenmp" LDFLAGS=-static \
+			--host=x86_64-k1om-linux --enable-shared=no \
+			--enable-static=yes --prefix=/usr/local/mic
         make -j 8
         make install
 
@@ -35,8 +37,8 @@ These install directions assume that a base install directory of `/usr/local/hos
 		wget http://zlib.net/zlib-1.2.8.tar.gz
 		tar -xvf zlib-1.2.8.tar.gz
 		cd zlib-1.2.8
-        CC=mpiicc CXX=mpiicpc CFLAGS="-O3 -mmic -fopenmp" CXXFLAGS="-O3 -mmic -fopenmp" ./configure --64 \
-			--static --prefix=/usr/local/mic
+        CC=mpiicc CXX=mpiicpc CFLAGS="-O3 -mmic -fopenmp" CXXFLAGS="-O3 -mmic -fopenmp" \
+			./configure --64 --static --prefix=/usr/local/mic
         make install
 
 ## Building HDF5
@@ -47,24 +49,21 @@ Cross compiling HDF5 for the MIC can be a challenge. Please see the instructions
 
 		http://linux4hippos.blogspot.com/2013/05/cross-compile-hdf5-for-intel-xeon-phi.html
 
+Build Instructions
+
 		cd /usr/local/src/
 		wget http://www.hdfgroup.org/ftp/HDF5/current/src/hdf5-1.8.14.tar.bz2
 		tar -xvf hdf5-1.8.14.tar.gz
 		cd hdf5-1.8.14
-        ./configure CC=mpiicc FC=mpiifort CXX=mpiicpc CXXFLAGS="-O3 -mmic -fopenmp" CFLAGS="-O3 -mmic -fopenmp" \
-			FCFLAGS="-O3 -mmic -fopenmp" -host=x86_64-k1om-linux --enable-parallel --enable-shared=no \
-			--with-zlib=/usr/local/mic --prefix=/usr/local/mic
+        ./configure CC=mpiicc FC=mpiifort CXX=mpiicpc CXXFLAGS="-O3 -mmic -fopenmp" \
+			CFLAGS="-O3 -mmic -fopenmp" FCFLAGS="-O3 -mmic -fopenmp" -host=x86_64-k1om-linux \
+			--enable-parallel --enable-shared=no --with-zlib=/usr/local/mic --prefix=/usr/local/mic
         make -j 8
         make install
 
 ## Building Netcdf
 
-* Version of the day from the git repo. Note that hdf5-1.8.14 made some changes that are not reflected in the latest
-release, so we are using the votd for now.
-
-		cd /usr/local/src/
-        git clone git@github.com:Unidata/netcdf-c.git
-        cd netcdf-c
+* Version 4.3.3.1
 
 * Edit the file `include/netcdf.h`. Make the following edits near line 228:
 
@@ -165,12 +164,10 @@ release, so we are using the votd for now.
 
 ## Build Trilinos
 
-GAH updating the below 12/22/2015
-
 * Download Trilinos
 
 		cd /usr/local/src
-		git clone gahanse@software.sandia.gov:/git/Trilinos
+		git clone git@github.com:trilinos/Trilinos.git
 
 * Download SCOREC
 
@@ -187,88 +184,105 @@ GAH updating the below 12/22/2015
 
 		#!/bin/sh
 		#
+		
 		export TRILINOS_HOME=/usr/local/src/Trilinos
 		BUILD_DIR=`pwd`
-		INSTALL_DIR=/usr/local/host/trilinos/MPI_REL_HOST
-		BOOST_DIR=/usr/local/host
-		LIB_DIR=$BOOST_DIR
-		MPI_BASE_DIR=/opt/intel/impi/5.0.1.035/intel64
-		NETCDF=/usr/local/host
-		HDFDIR=/usr/local/host
-        HWLOC_PATH=/usr/local/host
-		PARMETISDIR=$BOOST_DIR
-		SUPERLUDIR=$BOOST_DIR/SuperLU_4.3
-		MKL_PATH=/opt/intel
-		LABLAS_LIBRARIES="-L$MKL_PATH/lib/intel64 -Wl,--start-group $MKL_PATH/mkl/lib/intel64/libmkl_intel_lp64.a $MKL_PATH/mkl/lib/intel64/libmkl_core.a $MKL_PATH/mkl/lib/intel64/libmkl_sequential.a -Wl,--end-group -liomp5 -lpthread"
+		INSTALL_DIR=/usr/local/mic/trilinos/MPI_MIC
+		BOOST_DIR=/usr/local/mic/boost-1.58.0
+		MPI_BASE_DIR=/opt/intel/impi/5.0.3.048/intel64
+		NETCDF=/usr/local/mic
+		HDFDIR=/usr/local/mic
+		ZLIB_DIR=/usr/local/mic
+		PARMETISDIR=/usr/local/mic
+		HWLOC_PATH=/usr/local/mic
+		INTEL_DIR=/opt/intel/mkl/lib/mic
 		
 		cmake \
 		    -Wno-dev \
 		    -D Trilinos_CONFIGURE_OPTIONS_FILE:FILEPATH=$TRILINOS_HOME/sampleScripts/AlbanySettings.cmake \
-		    -D Trilinos_EXTRA_REPOSITORIES:STRING="SCOREC" \
 		    -D Trilinos_ENABLE_SCOREC:BOOL=ON \
 		    -D SCOREC_DISABLE_STRONG_WARNINGS:BOOL=ON \
-		    -D CMAKE_BUILD_TYPE:STRING=NONE \
-		    -D CMAKE_CXX_FLAGS:STRING="-O3 -xAVX -DNDEBUG" \
-		    -D CMAKE_C_FLAGS:STRING="-O3 -xAVX -DNDEBUG" \
-		    -D CMAKE_Fortran_FLAGS:STRING="-O3 -xAVX -DNDEBUG" \
-		    -D Rythmos_ENABLE_DEBUG:BOOL=ON \
-		\
+		    -D CMAKE_BUILD_TYPE:STRING=RELEASE \
+		    -D TPL_FIND_SHARED_LIBS:BOOL=OFF \
+		    -D BUILD_SHARED_LIBS:BOOL=OFF \
 		    -D TPL_ENABLE_MPI:BOOL=ON \
-		    -D MPI_BASE_DIR:PATH=$MPI_BASE_DIR \
+		    -D MPI_BASE_DIR:PATH="$MPI_BASE_DIR"\
+		    -D CMAKE_CXX_COMPILER:FILEPATH="${MPI_BASE_DIR}/bin/mpiicpc" \
+		    -D CMAKE_C_COMPILER:FILEPATH="${MPI_BASE_DIR}/bin/mpiicc" \
+		    -D CMAKE_Fortran_COMPILER:FILEPATH="${MPI_BASE_DIR}/bin/mpiifort" \
+		    -D CMAKE_AR:FILEPATH=/opt/intel/composer_xe_2015.3.187/bin/intel64_mic/xiar \
+		    -D CMAKE_LINKER:FILEPATH=/opt/intel/composer_xe_2015.3.187/bin/intel64_mic/xild \
+		    -D CMAKE_CXX_FLAGS:STRING="-O3 -mmic -DMPICH_IGNORE_CXX_SEEK -DMPICH_SKIP_MPICXX -DPREC_TIMER -restrict -fasm-blocks -DDEVICE=1wq  -fopenmp -DBUILD_PHALANX_FOR_ALBANY" \
+		    -D CMAKE_C_FLAGS:STRING="-O3 -mmic -DMPICH_IGNORE_CXX_SEEK -DMPICH_SKIP_MPICXX -DPREC_TIMER -restrict -fasm-blocks -DDEVICE=1wq  -fopenmp -DBUILD_PHALANX_FOR_ALBANY" \
+		    -D CMAKE_Fortran_FLAGS:STRING="-O3 -mmic -DPREC_TIMER -fopenmp" \
+		    -D CMAKE_VERBOSE_MAKEFILE:BOOL=OFF \
+		    -D Trilinos_ENABLE_ALL_PACKAGES:BOOL=OFF \
+		    -D Trilinos_WARNINGS_AS_ERRORS_FLAGS:STRING="" \
+		    -D Trilinos_ENABLE_Teuchos:BOOL=ON \
+		   \
+		    -D Trilinos_WARNINGS_AS_ERRORS_FLAGS:STRING="" \
+		    -D Trilinos_ENABLE_ALL_PACKAGES:BOOL=OFF \
+		    -D Trilinos_ENABLE_ALL_OPTIONAL_PACKAGES:BOOL=OFF \
+		   \
+		    -D Trilinos_ENABLE_SEACASNemesis:BOOL=ON \
+		    -D Trilinos_ENABLE_Zoltan:BOOL=ON \
+		    -D Zoltan_ENABLE_METIS:BOOL=OFF \
+		    -D Trilinos_ENABLE_Kokkos:BOOL=ON \
+		    -D Trilinos_ENABLE_KokkosCore:BOOL=ON \
+		    -D Trilinos_ENABLE_KokkosContainers:BOOL=ON \
+		    -D Trilinos_ENABLE_KokkosExample:BOOL=OFF \
+		    -D Trilinos_EXTRA_LINK_FLAGS:STRING="$NETCDF/lib64/libnetcdf.a;$HDFDIR/lib/libhdf5_hl.a;$HDFDIR/lib/libhdf5.a;$ZLIB_DIR/lib/libz.a" \
+		   \
+		    -D Kokkos_ENABLE_Serial:BOOL=OFF \
+		    -D Kokkos_ENABLE_OpenMP:BOOL=ON \
+		    -D Kokkos_ENABLE_Pthread:BOOL=OFF \
+		    -D Kokkos_ENABLE_Cuda:BOOL=OFF \
+		    -D Trilinos_ENABLE_OpenMP:BOOL=ON \
+		    -D TPL_ENABLE_CUDA:BOOL=OFF \
+		    -D TPL_ENABLE_CUSPARSE:BOOL=OFF \
 		\
-			-D TPL_ENABLE_Pthread:BOOL=ON \
+		    -D TPL_ENABLE_Pthread:BOOL=OFF \
+		    -D TPL_ENABLE_HWLOC:BOOL=OFF \
 		\
 		    -D TPL_ENABLE_Boost:BOOL=ON \
 		    -D TPL_ENABLE_BoostLib:BOOL=ON \
 		    -D TPL_ENABLE_BoostAlbLib:BOOL=ON \
-			-D Boost_INCLUDE_DIRS:PATH=$BOOST_DIR/include \
-			-D Boost_LIBRARY_DIRS:PATH=$BOOST_DIR/lib \
-			-D BoostLib_INCLUDE_DIRS:PATH=$BOOST_DIR/include \
-			-D BoostLib_LIBRARY_DIRS:PATH=$BOOST_DIR/lib \
-			-D BoostAlbLib_INCLUDE_DIRS:PATH=$BOOST_DIR/include \
-			-D BoostAlbLib_LIBRARY_DIRS:PATH=$BOOST_DIR/lib \
-       \
-            -D Trilinos_ENABLE_OpenMP:BOOL=ON \
-            -D TPL_HWLOC_LIBRARIES:PATHNAME="${HWLOC_PATH}/lib/libhwloc.so" \
-            -D TPL_HWLOC_INCLUDE_DIRS:PATHNAME="${HWLOC_PATH}/include" \
-            -D TPL_ENABLE_HWLOC:STRING=ON \
-            -D Trilinos_ENABLE_KokkosCore:BOOL=ON \
-            -D Trilinos_ENABLE_KokkosContainers:BOOL=ON \
+		    -D Boost_INCLUDE_DIRS:PATH=$BOOST_DIR/include \
+		    -D Boost_LIBRARY_DIRS:PATH=$BOOST_DIR/lib \
+		    -D BoostLib_INCLUDE_DIRS:PATH=$BOOST_DIR/include \
+		    -D BoostLib_LIBRARY_DIRS:PATH=$BOOST_DIR/lib \
+		    -D BoostAlbLib_INCLUDE_DIRS:PATH=$BOOST_DIR/include \
+		    -D BoostAlbLib_LIBRARY_DIRS:PATH=$BOOST_DIR/lib \
 		\
 		    -D TPL_ENABLE_Netcdf:STRING=ON \
-			-D Netcdf_INCLUDE_DIRS:PATH=$NETCDF/include \
-			-D Netcdf_LIBRARY_DIRS:PATH=$NETCDF/lib \
+		    -D Netcdf_INCLUDE_DIRS:PATH=$NETCDF/include \
+		    -D TPL_Netcdf_LIBRARIES:FILEPATH="$NETCDF/lib64/libnetcdf.a;$HDFDIR/lib/libhdf5_hl.a;$HDFDIR/lib/libhdf5.a;$ZLIB_DIR/lib/libz.a" \
+		\
 		    -D TPL_ENABLE_HDF5:STRING=ON \
-		    -D HDF5_INCLUDE_DIRS:PATH="${HDFDIR}/include" \
-		    -D TPL_HDF5_LIBRARIES:PATH="${HDFDIR}/lib/libhdf5_hl.a;${HDFDIR}/lib/libhdf5.a;${HDFDIR}/lib/libz.a" \
-		     -D Trilinos_EXTRA_LINK_FLAGS="-L${HDFDIR}/lib -lhdf5_hl -lhdf5 -lz -lm" \
+		    -D HDF5_INCLUDE_DIRS:PATH=$HDFDIR/include \
+		    -D HDF5_LIBRARY_DIRS:PATH="$HDFDIR/lib;$ZLIB_DIR/lib" \
 		\
 		    -D TPL_ENABLE_Zlib:STRING=ON \
-		    -D Zlib_INCLUDE_DIRS:PATH=$HDFDIR/include \
-		    -D TPL_Zlib_LIBRARIES:PATH="$HDFDIR/lib/libz.a" \
+		    -D Zlib_INCLUDE_DIRS:PATH=$ZLIB_DIR/include \
+		    -D Zlib_LIBRARY_DIRS:PATH=$ZLIB_DIR/lib \
 		\
-		    -D TPL_ENABLE_BLAS:STRING=ON \
-		    -D TPL_ENABLE_LAPACK:STRING=ON \
-		    -D TPL_BLAS_LIBRARIES:STRING="$LABLAS_LIBRARIES" \
-		    -D TPL_LAPACK_LIBRARIES:STRING="$LABLAS_LIBRARIES" \
+		    -D TPL_ENABLE_BLAS:BOOL=ON \
+		    -D TPL_ENABLE_LAPACK:BOOL=ON \
+		    -D BLAS_LIBRARY_DIRS:FILEPATH=${INTEL_DIR} \
+		    -D TPL_BLAS_LIBRARIES:STRING="${INTEL_DIR}/libmkl_intel_lp64.a;${INTEL_DIR}/libmkl_sequential.a;${INTEL_DIR}/libmkl_core.a" \
+		    -D LAPACK_LIBRARY_NAMES:STRING= \
 		\
-		    -D TPL_ENABLE_ParMETIS:STRING=ON \
-		    -D ParMETIS_INCLUDE_DIRS:PATH="${PARMETISDIR}/include" \
-		    -D ParMETIS_LIBRARY_DIRS:PATH="${PARMETISDIR}/lib" \
-		\
-			-D CMAKE_INSTALL_PREFIX:PATH=$INSTALL_DIR \
-		\
-		    -D Trilinos_ENABLE_TriKota:BOOL=OFF \
-            -D TPL_ENABLE_X11=OFF \
-            -D Tpetra_INST_FLOAT=OFF \
-            -D Tpetra_INST_COMPLEX_FLOAT=OFF \
-            -D Tpetra_INST_COMPLEX_DOUBLE=OFF \
+		    -D CMAKE_INSTALL_PREFIX:PATH=$INSTALL_DIR \
+		    -D TPL_ENABLE_X11=OFF \
+		    -D FC_FN_CASE=LOWER \
+		    -D FC_FN_UNDERSCORE=UNDER  \
+		    -D Trilinos_ENABLE_MueLu:BOOL=OFF \
+			-D TPL_FIND_SHARED_LIBS:BOOL=OFF \
 		\
 		$EXTRA_ARGS \
 		${TRILINOS_HOME}
 		
 		exit 0
-
 
 * Build Trilinos
 
@@ -311,9 +325,7 @@ GAH updating the below 12/22/2015
 		export ALB_ENABLE_SPECULATIVE=OFF
 		export ALB_ENABLE_SG_MP=OFF
 		export ALB_ENABLE_PERF_TESTS=ON
-		export TRILINOS_INSTALL_DIR=/usr/local/host/trilinos/MPI_REL_HOST
-		export ALB_LAME_INC_DIR=/usr/local/src/lame-4.24.1/lame/include
-		export ALB_LAME_LIB_DIR=/usr/local/src/lame-4.24.1/lame/build_intel
+		export TRILINOS_INSTALL_DIR=/usr/local/host/trilinos/MPI_MIC
 		export ALB_VERBOSE=OFF
 		
 		cmake \
@@ -334,13 +346,18 @@ GAH updating the below 12/22/2015
 		      -D ENABLE_ASCR:BOOL=${ALB_ENABLE_ASCR} \
 		      -D ENABLE_SG_MP:BOOL=${ALB_ENABLE_SG_MP} \
 		      -D ENABLE_PERFORMANCE_TESTS:BOOL=${ALB_ENABLE_PERF_TESTS} \
-		      -D LAME_INCLUDE_DIR:FILEPATH="$ALB_LAME_INC_DIR" \
-		      -D LAME_LIBRARY_DIR:FILEPATH="$ALB_LAME_LIB_DIR" \
 		      -D ALBANY_CTEST_TIMEOUT:INTEGER=70 \
 		      -D ENABLE_64BIT_INT:BOOL=${ALB_64BIT_INT} \
 		      -D ENABLE_ALBANY_EPETRA_EXE:BOOL=${ALB_EPETRA} \
 		      -D ENABLE_SEE:BOOL=${ALB_SEE} \
 		      -D ALBANY_CXX_FLAGS:STRING=${ALB_FLAGS} \
+			  -D ENABLE_KOKKOS_UNDER_DEVELOPMENT:BOOL=ON \
+			  -D ENABLE_CROSS_COMPILE:BOOL=ON \
+			  -D ALBANY_MPI_OPTIONS:BOOL=ON \
+			  -D ALBANY_MPI_EXEC:STRING=${MPI_BASE_DIR}/bin/mpiexec.hydra \
+			  -D ALBANY_MPI_EXEC_NUMPROCS_FLAG:STRING=-n \
+			  -D ALBANY_MPI_EXEC_MAX_NUMPROCS:STRING=4 \
+			  -D ALBANY_MPI_TRAILING_OPTIONS:STRING='-hosts mic1 -ppn 4 -env OMP_NUM_THREADS 56 -env KMP_AFFINITY balanced -binding domain=omp -env LD_LIBRARY_PATH /opt/intel/mkl/lib/mic' \
 		\
 		..
 
@@ -348,4 +365,8 @@ GAH updating the below 12/22/2015
     
         make -j 8
         make install
+
+* Test Albany
+
+		ctest
 
