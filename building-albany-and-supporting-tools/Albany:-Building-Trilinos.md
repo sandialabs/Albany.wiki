@@ -36,7 +36,6 @@ rm -f CMakeCache.txt;
 #   Block 7 handles Kokkos flags to set up the Serial node, which matches
 # pre-Kokkos behavior.
 cmake \
- -D CMAKE_CXX_FLAGS:STRING="-DBUILD_PHALANX_FOR_ALBANY" \
  -D Trilinos_DISABLE_ENABLED_FORWARD_DEP_PACKAGES=ON \
  -D CMAKE_INSTALL_PREFIX:PATH=${TRILINSTALLDIR} \
  -D CMAKE_BUILD_TYPE:STRING=RELEASE \
@@ -60,6 +59,7 @@ cmake \
  -D Trilinos_ENABLE_ML:BOOL=ON \
  -D Trilinos_ENABLE_Phalanx:BOOL=ON \
  -D Trilinos_ENABLE_Intrepid:BOOL=ON \
+ -D Trilinos_ENABLE_Intrepid2:BOOL=ON \
  -D Trilinos_ENABLE_NOX:BOOL=ON \
  -D Trilinos_ENABLE_Stratimikos:BOOL=ON \
  -D Trilinos_ENABLE_Thyra:BOOL=ON \
@@ -196,7 +196,6 @@ This is a summary of changes to the Trilinos configuration as a function of larg
     -D Kokkos_ENABLE_Serial:BOOL=ON \
     -D Kokkos_ENABLE_OpenMP:BOOL=OFF \
     -D Kokkos_ENABLE_Pthread:BOOL=OFF \
-    -D HAVE_INTREPID_KOKKOSCORE:BOOL=ON \
 ```
 
 Optionally, you can enable MueLu by adding either of these:
