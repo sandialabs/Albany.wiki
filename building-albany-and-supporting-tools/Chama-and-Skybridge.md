@@ -5,7 +5,7 @@ Listing the default modules will give the following:
 		Currently Loaded Modulefiles:
 		1) intel/12.1          2) openmpi-intel/1.6
 
-Trilinos now requires C++11 features, and the newest version of the Intel compiler available in these machines is 14.0, which is not fully C++11 compliant. Therefore we use the GNU compiler:
+We use the GNU compiler:
 
 		module purge
 		module load gnu/4.9.2
