@@ -8,7 +8,7 @@ Listing the default modules will give the following:
 Trilinos now requires C++11 features, and the newest version of the Intel compiler available in these machines is 14.0, which is not fully C++11 compliant. Therefore we use the GNU compiler:
 
 		module purge
-		module load gnu/4.9.1
+		module load gnu/4.9.2
 		module load openmpi-gnu/1.8
 
 ## Install the required Third Party Libraries (TPLs) for Trilinos
@@ -181,10 +181,10 @@ These install instructions assume that a base install directory of `/ascldap/use
 
 ## Build Trilinos
 
-* Clone Trilinos. Note that this command only works if you have an account on the developer machine software.sandia.gov.
+* Clone Trilinos.
 
 		cd /ascldap/users/$USER/src
-		git clone $USER@software.sandia.gov:/git/Trilinos
+		git clone git@github.com:trilinos/Trilinos.git
 
 * Download SCOREC (optional)
 
@@ -292,6 +292,7 @@ These install instructions assume that a base install directory of `/ascldap/use
 		    -D Trilinos_ENABLE_Ifpack2:BOOL=ON \
 		    -D Trilinos_ENABLE_Ifpack:BOOL=ON \
 		    -D Trilinos_ENABLE_Intrepid:BOOL=ON \
+                    -D Trilinos_ENABLE_Intrepid2:BOOL=ON \
 		    -D Trilinos_ENABLE_Kokkos:BOOL=ON \
 		    -D Trilinos_ENABLE_KokkosAlgorithms:BOOL=ON \
 		    -D Trilinos_ENABLE_KokkosContainers:BOOL=ON \
