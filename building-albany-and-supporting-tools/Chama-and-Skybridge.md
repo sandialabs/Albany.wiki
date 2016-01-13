@@ -292,7 +292,7 @@ These install instructions assume that a base install directory of `/ascldap/use
 		    -D Trilinos_ENABLE_Ifpack2:BOOL=ON \
 		    -D Trilinos_ENABLE_Ifpack:BOOL=ON \
 		    -D Trilinos_ENABLE_Intrepid:BOOL=ON \
-                    -D Trilinos_ENABLE_Intrepid2:BOOL=ON \
+		    -D Trilinos_ENABLE_Intrepid2:BOOL=ON \
 		    -D Trilinos_ENABLE_Kokkos:BOOL=ON \
 		    -D Trilinos_ENABLE_KokkosAlgorithms:BOOL=ON \
 		    -D Trilinos_ENABLE_KokkosContainers:BOOL=ON \
