@@ -265,4 +265,28 @@ Once you have cloned Albany, checkout and switch to tpetra_kokkos:
         $EXTRA_ARGS \
         ${TRILINOS_HOME}
 
+3) Building Albany
+
+   Please use next example as a reference:
+
+
+rm CMakeCache.txt
+
+       cmake \
+       -D ALBANY_TRILINOS_DIR:FILEPATH=/home/ipdemes/TrilinosDir/BuildTrilinos_Albany_MIC/install \
+       -D CMAKE_VERBOSE_MAKEFILE:BOOL=OFF \
+       -D ENABLE_DEMO_PDES=OFF -D ENABLE_SG_MP=OFF -D ENABLE_MOR=OFF -DENABLE_QCAD=OFF  -DENABLE_ASCR=OFF \
+       -D ENABLE_FELIX=OFF \
+       -D ENABLE_AERAS=ON \
+       -D ENABLE_FAST_FELIX:BOOL=ON \
+       -D CMAKE_CXX_FLAGS:STRING="-O3 -mmic -mkl -DMPICH_IGNORE_CXX_SEEK -DMPICH_SKIP_MPICXX -DPREC_TIMER -restrict -vec_report -fasm-blocks -DDEVICE=1wq  -fopenmp  -lhwloc -lrt -I./install/include/ -L/home/projects/libraries/mic/hwloc/1.6.2/lib -L/home/ipdemes/install/zlib_mic/lib -L/home/projects/x86-64/hdf5/mic/1.8.14/intel/15.2.164/intelmpi/4.1.1.036/lib -lhdf5_hl -I/home/projects/x86-64/hdf5/mic/1.8.14/intel/15.2.164/intelmpi/4.1.1.036/include -lhdf5 -L/home/projects/x86-64/netcdf/mic/4.3.3.1/intel/15.2.164/intelmpi/4.1.1.036/lib -lnetcdf  " \
+       -D CMAKE_C_FLAGS:STRING="-O3 -mmic -mkl -DMPICH_IGNORE_CXX_SEEK -DMPICH_SKIP_MPICXX -DPREC_TIMER -restrict -vec_report -fasm-blocks -DDEVICE=1wq  -fopenmp  -lhwloc -lrt -I./install/include/ -L/home/projects/libraries/mic/hwloc/1.6.2/lib -L/home/ipdemes/install/zlib_mic/lib -L/home/projects/x86-64/hdf5/mic/1.8.14/intel/15.2.164/intelmpi/4.1.1.036/lib -lhdf5_hl  -I/home/projects/x86-64/hdf5/mic/1.8.14/intel/15.2.164/intelmpi/4.1.1.036/include -lhdf5     -L/home/projects/x86-64/netcdf/mic/4.3.3.1/intel/15.2.164/intelmpi/4.1.1.036/lib -lnetcdf  " \
+       -D ENABLE_KOKKOS_UNDER_DEVELOPMENT:BOOL=ON \
+       -D ALBANY_ENABLE_FORTRAN:BOOL=OFF \
+       -D ENABLE_SLFAD:BOOL=ON \
+       -D SLFAD_SIZE=48 \
+       ..
+
+   
+
    
