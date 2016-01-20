@@ -279,7 +279,12 @@ Nodes on white.sandia.gov consist of two sockets of POWER8. Each socket is then 
       $EXTRA_ARGS \
       ${TRILINOS_PATH}
 
-2) Configure Albany as usual:
+2) load modules as for Trilinos
+
+       module load openmpi/1.10.0/gnu/4.9.2/cuda/7.5.7 superlu-dist/4.3.0/openmpi/1.10.0/gnu/4.9.2/cuda/7.5.7 zlib netcdf/4.3.3.1/openmpi/1.10.0/gnu/4.9.2/cuda/7.5.7 boost/1.55.0/openmpi/1.10.0/gnu/4.9.2/cuda/7.5.7
+
+
+3) Configure Albany as usual:
 
        rm -f CMakeCache.txt
 
