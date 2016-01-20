@@ -248,20 +248,20 @@
 
 2) Please have next example as a reference for the Trilinos configure script for CUDA on Titan:
 
-   TRILINOS_HOME=/ccs/home/ipdemes/TrilinosDir/Trilinos_github/Trilinos
-   TRILINSTALLDIR=/ccs/home/ipdemes/TrilinosDir/BuildTrilinos_Albany_CUDA/install
-   HDF5DIR=/opt/cray/hdf5-parallel/1.8.14/gnu/4.8
-   BOOSTDIR=/sw/xk6/boost/1.57.0/cle5.2_gnu4.8.2/
-   SUPERLUDIR=/ccs/home/ikalash/Install/SuperLU_4.3_2
-   HWLOC_PATH=/ccs/home/ipdemes/install/hwloc_static
+     TRILINOS_HOME=/ccs/home/ipdemes/TrilinosDir/Trilinos_github/Trilinos
+     TRILINSTALLDIR=/ccs/home/ipdemes/TrilinosDir/BuildTrilinos_Albany_CUDA/install
+     HDF5DIR=/opt/cray/hdf5-parallel/1.8.14/gnu/4.8
+     BOOSTDIR=/sw/xk6/boost/1.57.0/cle5.2_gnu4.8.2/
+     SUPERLUDIR=/ccs/home/ikalash/Install/SuperLU_4.3_2
+     HWLOC_PATH=/ccs/home/ipdemes/install/hwloc_static
 
-   export BOOST_ROOT=$BOOST_DIR
+     export BOOST_ROOT=$BOOST_DIR
 
-   EXTRA_ARGS=$@
+     EXTRA_ARGS=$@
 
-   rm -rf CMakeFiles CMakeCache.txt
+     rm -rf CMakeFiles CMakeCache.txt
 
-   cmake \
+    cmake \
     -D Trilinos_DISABLE_ENABLED_FORWARD_DEP_PACKAGES=ON \
     -D CMAKE_INSTALL_PREFIX:PATH=${TRILINSTALLDIR} \
     -D CMAKE_BUILD_TYPE:STRING=RELEASE \   
@@ -270,7 +270,7 @@
     -D Trilinos_ENABLE_ALL_PACKAGES:BOOL=OFF \
     -D Trilinos_WARNINGS_AS_ERRORS_FLAGS:STRING="" \
     -D Teuchos_ENABLE_LONG_LONG_INT:BOOL=OFF \
-   \
+    \
     -D TPL_FIND_SHARED_LIBS:BOOL=OFF \
     -D Trilinos_ENABLE_Teuchos:BOOL=ON \
     -D Trilinos_ENABLE_Shards:BOOL=ON \
@@ -295,7 +295,7 @@
     -D Trilinos_ENABLE_Stokhos:BOOL=ON \
     -D Trilinos_ENABLE_Piro:BOOL=ON \
     -D Trilinos_ENABLE_Teko:BOOL=OFF \
-   \
+    \
     -D Trilinos_ENABLE_STKIO:BOOL=ON\
     -D Trilinos_ENABLE_STKMesh:BOOL=ON\
     -D TPL_ENABLE_Boost:BOOL=ON \
@@ -312,7 +312,7 @@
     -D CMAKE_CXX_FLAGS="-D_LZCNTINTRIN_H_INCLUDED" \
     -D Trilinos_CXX11_FLAGS="-std=c++11" \
     -D CMAKE_SHARED_LINKER_FLAGS="/ccs/home/ipdemes/TrilinosDir/BuildTrilinos_Albany_CUDA/install/lib/cmake/Trilinos   /../../../lib /usr/lib64/libxml*.a /usr/lib64/libpciaccess.a" \
-   \
+    \
     -D Trilinos_ENABLE_SEACASIoss:BOOL=ON \
     -D TPL_ENABLE_Netcdf:BOOL=ON \
     -D Netcdf_INCLUDE_DIRS:PATH="${NETCDF_DIR}/include" \
@@ -320,7 +320,7 @@
     -D TPL_ENABLE_HDF5:BOOL=ON \
     -D HDF5_INCLUDE_DIRS:PATH="$HDF5DIR/include" \
     -D HDF5_LIBRARY_DIRS:PATH="$HDF5DIR/lib" \
-   \
+    \
     -D Trilinos_ENABLE_Tpetra:BOOL=ON \
     -D Trilinos_ENABLE_Kokkos:BOOL=ON \
     -D Trilinos_ENABLE_Ifpack:BOOL=ON \
@@ -330,7 +330,7 @@
     -D Trilinos_ENABLE_ML:BOOL=ON \
     -D Trilinos_ENABLE_MueLu:BOOL=ON \
     -D Amesos2_ENABLE_KLU2:BOOL=ON \
-   \
+    \
     -D Trilinos_ENABLE_EXPLICIT_INSTANTIATION:BOOL=ON \
     -D Tpetra_INST_INT_LONG_LONG:BOOL=OFF \
     -D Tpetra_INST_INT_INT:BOOL=ON \
@@ -341,7 +341,7 @@
     -D Tpetra_INST_INT_LONG:BOOL=OFF \
     -D Tpetra_INST_INT_UNSIGNED:BOOL=OFF \
     -D Tpetra_INST_SERIAL=ON \
-   \
+    \
     -D Trilinos_ENABLE_Kokkos:BOOL=ON \
     -D Trilinos_ENABLE_KokkosCore:BOOL=ON \
     -D Phalanx_KOKKOS_DEVICE_TYPE:STRING="CUDA" \
@@ -356,9 +356,9 @@
     -D TPL_ENABLE_CUDA:BOOL=ON \
     -D TPL_ENABLE_CUSPARSE:BOOL=ON \
     -D HAVE_INTREPID_KOKKOSCORE:BOOL=ON \
-   \
-   $EXTRA_ARGS \
-   ${TRILINOS_HOME}
+    \
+    $EXTRA_ARGS \
+    ${TRILINOS_HOME}
 
 
 3) other steps look are similar to the ones for OpenMP
