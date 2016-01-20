@@ -138,6 +138,9 @@ Once you have cloned Albany, checkout and switch to tpetra_kokkos:
 
   3) Build Albany 
 
+   4) In purpose to run on Compton on SandyBridge you need to do next:
+      salloc -N 1
+      mpirun ...
 
 ## Building for MIC
 
@@ -288,5 +291,12 @@ rm CMakeCache.txt
        ..
 
    
+4) In purpose to run on Compton on MIC you need to do next:
+      salloc -N 1
+      ssh `hostname`-mic0
+      mpiexec your executable
+  
+      you might want to add next flags to your executable for better performance:
+      mpiexec  -np 4 -env OMP_NUM_THREADS=56 -env KMP_AFFINITY=compact  Albany  input.xml --kokkos-threads=56 
 
    
