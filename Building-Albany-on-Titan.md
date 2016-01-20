@@ -28,6 +28,7 @@
     module load boost/1.57.0
     module load dynamic-link
     module load cray-netcdf-hdf5parallel boost
+    module load cray-hdf5-parallel
     module list
 
 
@@ -173,7 +174,7 @@
       -D CMAKE_C_COMPILER:FILEPATH="cc" \
       -D CMAKE_CXX_COMPILER:FILEPATH="CC" \
       -D CMAKE_Fortran_COMPILER:FILEPATH="ftn" \
-      -D CMAKE_SHARED_LINKER_FLAGS="/ccs/home/ipdemes/TrilinosDir/BuildTrilinos_Albany_OpenMP/install/lib/cmake/Trilinos/../../../lib /usr/lib64/libxml*.a /usr/lib64/libpciaccess.a" \
+      -D CMAKE_SHARED_LINKER_FLAGS="/ccs/home/ipdemes/TrilinosDir/BuildTrilinos_Albany_OpenMP/install/lib/cmake/Trilinos/../../../lib /usr/lib64/libxml*.a /usr/lib64/libpciaccess.a  -lnuma" \
       -D TPL_BLAS_LIBRARIES:STRING="sci_gnu_mp" \
       -D TPL_LAPACK_LIBRARIES:STRING="sci_gnu_mp" \
       -DTPL_ENABLE_Pthread:BOOL=OFF \
@@ -202,7 +203,10 @@
 
     cd src/
 
-    add " /usr/lib64/libxml*.a /usr/lib64/libpciaccess.a -static-libstdc++ -static-libgcc" to the end of the CMakeFiles/Albany.dir/link.txt
+    add " /usr/lib64/libxml*.a /usr/lib64/libpciaccess.a -static-libstdc++ -static-libgcc" to the end of the CMakeFiles/Albany.dir/link.txt  -lnuma
     vi CMakeFiles/Albany.dir/link.txt
 
     copy the linking script from the CMakeFiles/Albany.dir/link.txt and paste into the terminal
+    
+    You need to repeat this step for every Albany executable. 
+
