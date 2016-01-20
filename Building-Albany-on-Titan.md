@@ -213,52 +213,54 @@
 # **Compiling Trilinos for CUDA on Titan:**
 
 1) load modules:
-module unload cmake
-module unload cray-hdf5
-module unload cray-hdf5-parallel
-module unload netcdf
-module unload python
-module unload cray-shmem
-module unload cray-mpich cray-mpich2
-module unload netcdf-hdf5parallel cray-netcdf-hdf5parallel cray-parallel-netcdf cray-hdf5-parallel
-module unload boost
-module unload dynamic-link
-module unload pgi
-module unload PrgEnv-cray PrgEnv-gnu PrgEnv-intel PrgEnv-pathscale PrgEnv-pgi
-module unload cray-libsci  cudatoolkit
+     module unload cmake
+     module unload cray-hdf5
+     module unload cray-hdf5-parallel
+     module unload netcdf
+     module unload python
+     module unload cray-shmem
+     module unload cray-mpich cray-mpich2
+     module unload netcdf-hdf5parallel cray-netcdf-hdf5parallel cray-parallel-netcdf cray-hdf5-parallel
+     module unload boost
+     module unload dynamic-link
+     module unload pgi
+     module unload PrgEnv-cray PrgEnv-gnu PrgEnv-intel PrgEnv-pathscale PrgEnv-pgi
+     module unload cray-libsci  cudatoolkit
 
-module load modules
-module load cmake/2.8.11.2
-module load PrgEnv-gnu
-module unload gcc
-module load cray-shmem
-module load cray-mpich
-module swap cray-libsci cray-libsci/13.1.0
-module swap cray-mpich cray-mpich/7.2.4
-module load gcc/4.8.2
-module load python
-module load boost/1.57.0
-module load dynamic-link
-module load cray-netcdf-hdf5parallel boost
-module load cudatoolkit
-export CRAY_CPU_TARGET=x86-64
-export CRAY_CUDA_PROXY=1
-export CRAY_CPU_TARGET=istanbul
-module list
+     module load modules
+     module load cmake/2.8.11.2
+     module load PrgEnv-gnu  
+     module unload gcc
+     module load cray-shmem
+     module load cray-mpich
+     module swap cray-libsci cray-libsci/13.1.0
+     module swap cray-mpich cray-mpich/7.2.4
+     module load gcc/4.8.2
+     module load python
+     module load boost/1.57.0
+     module load dynamic-link
+     module load cray-netcdf-hdf5parallel boost
+     module load cudatoolkit
+     export CRAY_CPU_TARGET=x86-64
+     export CRAY_CUDA_PROXY=1
+     export CRAY_CPU_TARGET=istanbul
+     module list
 
 2) In your configure script change/add next flags as follows:
   
-   -D Phalanx_KOKKOS_DEVICE_TYPE:STRING="CUDA" \ 
-   -D KokkosClassic_DefaultNode:STRING="Kokkos::Compat::KokkosCudaWrapperNode" \
-   -D Kokkos_ENABLE_OpenMP:BOOL=OFF \
-   -D Kokkos_ENABLE_Serial:BOOL=ON \
-   -D Trilinos_ENABLE_OpenMP:BOOL=OFF \
-   -D TPL_ENABLE_OpenMP:BOOL=OFF \
-   -D Kokkos_ENABLE_Pthread:BOOL=OFF \
-   -D Kokkos_ENABLE_Cuda:BOOL=ON \ 
-   -D Kokkos_ENABLE_Cuda_UVM=ON \ 
-   -D TPL_ENABLE_CUDA:BOOL=ON \
-   -D TPL_ENABLE_CUSPARSE:BOOL=ON \
-   -D TPL_ENABLE_HWLOC:STRING=OFF \
+     -D Phalanx_KOKKOS_DEVICE_TYPE:STRING="CUDA" \ 
+     -D KokkosClassic_DefaultNode:STRING="Kokkos::Compat::KokkosCudaWrapperNode" \
+     -D Kokkos_ENABLE_OpenMP:BOOL=OFF \
+     -D Kokkos_ENABLE_Serial:BOOL=ON \
+     -D Trilinos_ENABLE_OpenMP:BOOL=OFF \
+     -D TPL_ENABLE_OpenMP:BOOL=OFF \
+     -D Kokkos_ENABLE_Pthread:BOOL=OFF \
+     -D Kokkos_ENABLE_Cuda:BOOL=ON \ 
+     -D Kokkos_ENABLE_Cuda_UVM=ON \ 
+     -D TPL_ENABLE_CUDA:BOOL=ON \
+     -D TPL_ENABLE_CUSPARSE:BOOL=ON \
+     -D TPL_ENABLE_HWLOC:STRING=OFF \
+
+
 3) other steps look are similar to the ones for OpenMP
    
