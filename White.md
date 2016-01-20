@@ -314,3 +314,14 @@ Nodes on white.sandia.gov consist of two sockets of POWER8. Each socket is then 
         -D ENABLE_CHECK_FPE:BOOL=OFF \
        ..\
 
+
+4)  make -j 16
+
+5) login to the node:
+   salloc -N 1 
+
+6) run with srun/mpirun
+
+  you can try to run your executable with 4 MPI ranks, 40 OPENMP threads per rank for better performance on POWER8:
+
+  mpirun -x OMP_NUM_THREADS=40 --bind-to numa --map-by numa -n 1 Albany --kokkos-threads=40 input.xml
