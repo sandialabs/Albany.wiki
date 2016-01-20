@@ -23,7 +23,7 @@ Once you have cloned Albany, checkout and switch to tpetra_kokkos:
 
      module load intelmpi/intel64/4.1.3.045
 
-     module load intel/experimental/13.SP1.3.174
+     module load intel/intel/compiler/15.2.164
 
      module load cmake 
 
@@ -144,10 +144,19 @@ Once you have cloned Albany, checkout and switch to tpetra_kokkos:
 
 ## Building for MIC
 
-1) Building supporting packages
+0) Building supporting packages
  
     Instructions on how to build hdf5 for MIC can be found here: http://linux4hippos.blogspot.com/2013/05/cross-compile-hdf5-for-intel-xeon-phi.html
  
+1) load next modules:
+ 
+   1) Load modules for SB:
+
+     module load intelmpi/mic/4.1.1.036
+
+     module load intel/compiler/15.2.164
+
+     module load cmake 
 
 2) Building Trilinos
 
