@@ -1,4 +1,4 @@
-# Building instructions for Compton (tpetra_kokkos branch) 
+# Building instructions for Compton  
 
 
 ## Getting Albany repository
