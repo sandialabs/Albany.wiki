@@ -41,8 +41,8 @@ Back in terminal, build and install with `b2`.
 ### Building HDF5 1.8.16
 
     ./configure --prefix=/home/gahanse/intel-5.1/intel-15.0 --enable-parallel CC=mpiicc \
-        CFLAGS="-fpic -O3 -axAVX -L/opt/intel-mpi-5.1/lib" CXX=mpiicpc CXXFLAGS="-fpic -O3 -axAVX -L/opt/intel-mpi-5.1/lib" \
-        FC=mpiifort FCFLAGS="-fpic -O3 -axAVX -L/opt/intel-mpi-5.1/lib" --with-zlib=/home/gahanse/intel-5.1/intel-15.0
+        CFLAGS="-fPIC -O3 -axAVX -L/opt/intel-mpi-5.1/lib" CXX=mpiicpc CXXFLAGS="-fPIC -O3 -axAVX -L/opt/intel-mpi-5.1/lib" \
+        FC=mpiifort FCFLAGS="-fPIC -O3 -axAVX -L/opt/intel-mpi-5.1/lib" --with-zlib=/home/gahanse/intel-5.1/intel-15.0
     make -j 8
     make install
 
@@ -57,11 +57,11 @@ Edit `include/netcdf.h` to change the following lines (near line 265):
     #define NC_MAX_VAR_DIMS      8    /* max per variable dimensions */
 
     ./configure --prefix=/home/gahanse/intel-5.1/intel-15.0 --enable-netcdf-4 --disable-dap CC=mpiicc CXX=mpiicpc FC=mpiifort \
-      CPPFLAGS="-axAVX -O3 -L/opt/intel-mpi-5.1/lib -I/home/gahanse/intel-5.1/intel-15.0/include" \
-      CFLAGS="-axAVX -O3 -L/opt/intel-mpi-5.1/lib -I/home/gahanse/intel-5.1/intel-15.0/include" \
-      LDFLAGS="-L/opt/intel-mpi-5.1/lib -L/home/gahanse/intel-5.1/intel-15.0/lib" \
-      CXXFLAGS="-axAVX -O3 -L/opt/intel-mpi-5.1/lib -I/home/gahanse/intel-5.1/intel-15.0/include" \
-      FCFLAGS="-axAVX -O3 -L/opt/intel-mpi-5.1/lib -I/home/gahanse/intel-5.1/intel-15.0/include"
+      CPPFLAGS="-fPIC -axAVX -O3 -L/opt/intel-mpi-5.1/lib -I/home/gahanse/intel-5.1/intel-15.0/include" \
+      CFLAGS="-fPIC -axAVX -O3 -L/opt/intel-mpi-5.1/lib -I/home/gahanse/intel-5.1/intel-15.0/include" \
+      LDFLAGS="-fPIC -L/opt/intel-mpi-5.1/lib -L/home/gahanse/intel-5.1/intel-15.0/lib" \
+      CXXFLAGS="-fPIC -axAVX -O3 -L/opt/intel-mpi-5.1/lib -I/home/gahanse/intel-5.1/intel-15.0/include" \
+      FCFLAGS="-fPIC -axAVX -O3 -L/opt/intel-mpi-5.1/lib -I/home/gahanse/intel-5.1/intel-15.0/include"
     make -j 8
     make install
 
@@ -83,8 +83,8 @@ Edit metis.h to use an IDXTYPEWIDTH of 64
       -DGKLIB_PATH=$metis/GKlib \
       -DCMAKE_C_COMPILER=mpiicc \
       -DCMAKE_CXX_COMPILER=mpiicpc \
-      -DCMAKE_C_FLAGS="-axAVX -O3 -L/opt/intel-mpi-5.1/lib" \
-      -DCMAKE_CXX_FLAGS="-axAVX -O3 -L/opt/intel-mpi-5.1/lib" \
+      -DCMAKE_C_FLAGS="-fPIC -axAVX -O3 -L/opt/intel-mpi-5.1/lib" \
+      -DCMAKE_CXX_FLAGS="-fPIC -axAVX -O3 -L/opt/intel-mpi-5.1/lib" \
       ..
 
       make -j 8
@@ -120,10 +120,10 @@ an alternative, in this case SuperLU; and configure Trilinos to use it.
 		RANLIB       = /usr/bin/ranlib
 
 		CC           = mpiicc -L/opt/intel-mpi-5.1/lib
-		CFLAGS       = -axAVX -O3 -DPRNTlevel=0 -DAdd_
+		CFLAGS       = -fPIC -axAVX -O3 -DPRNTlevel=0 -DAdd_
 		NOOPTS       = -O0
 		FORTRAN      = mpiifort -L/opt/intel-mpi-5.1/lib
-		FFLAGS       = -axAVX -O3
+		FFLAGS       = -fPIC -axAVX -O3
 
 		LOADER       = $(CC)
 		LOADOPTS     =
@@ -160,7 +160,7 @@ an alternative, in this case SuperLU; and configure Trilinos to use it.
 		    -D Trilinos_ENABLE_SCOREC:BOOL=ON \
 		    -D PCU_COMPRESS:BOOL=ON \
 		    -D SCOREC_DISABLE_STRONG_WARNINGS:BOOL=ON \
-		    -D BUILD_SHARED_LIBS:BOOL=OFF \
+		    -D BUILD_SHARED_LIBS:BOOL=ON \
 		    -D CMAKE_BUILD_TYPE:STRING=NONE \
 		    -D Trilinos_SHOW_DEPRECATED_WARNINGS:BOOL=OFF \
 		    -D CMAKE_CXX_COMPILER:STRING=mpiicpc \
