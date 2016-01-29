@@ -22,6 +22,8 @@
 
 [[Building on Skybridge using Intel 14.0 |Building-on-Skybridge-with-Intel]]
 
+[[Building on Skybridge Large Problems (GO = long long) |Skybridge-Large-Problem]]
+
 [[Building on Curie using Cray compilers |Curie]]
 
 [[Building on Shannon |Shannon]]
