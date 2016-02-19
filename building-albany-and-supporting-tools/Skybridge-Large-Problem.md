@@ -350,10 +350,26 @@ Modify the following `buildAlbany.sh` script to reflect how you will use Albany.
 		      -D ALBANY_CTEST_TIMEOUT:INTEGER=70 \
 		      -D ENABLE_64BIT_INT:BOOL=${ALB_64BIT_INT} \
 		      -D ENABLE_ALBANY_EPETRA_EXE:BOOL=${ALB_EPETRA} \
+              -D ALBANY_MPI_OPTIONS:BOOL=ON \
+              -D ALBANY_MPI_EXEC:STRING=srun \
+              -D ALBANY_MPI_EXEC_NUMPROCS_FLAG:STRING=-n \
+              -D ALBANY_MPI_EXEC_MAX_NUMPROCS:STRING=4 \
+              -D ALBANY_MPI_TRAILING_OPTIONS:STRING="" \
 		\
 		..
 
 
 
     make -j 16
+
+Might need to add various shared libraried to LD_LIBRARY_PATH
+
+    export LD_LIBRARY_PATH=/ascldap/users/gahanse/trilinos/MPI_REL/lib:/ascldap/users/gahanse/intel-5.1/intel-15.0/lib:${LD_LIBRARY_PATH}
+
+Setup an allocation to test in
+
+    salloc -N1 --time=1:00:00 --account=xxxxxxxx -p xxx
+
+Run tests
+
     ctest
