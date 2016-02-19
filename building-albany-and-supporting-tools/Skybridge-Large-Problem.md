@@ -358,11 +358,9 @@ Modify the following `buildAlbany.sh` script to reflect how you will use Albany.
 		\
 		..
 
+     make -j 16
 
-
-    make -j 16
-
-Might need to add various shared libraried to LD_LIBRARY_PATH
+Might need to add various shared libraries to LD_LIBRARY_PATH
 
     export LD_LIBRARY_PATH=/ascldap/users/gahanse/trilinos/MPI_REL/lib:/ascldap/users/gahanse/intel-5.1/intel-15.0/lib:${LD_LIBRARY_PATH}
 
