@@ -73,7 +73,7 @@ These install instructions assume that a base install directory of `/ascldap/use
 		#      SET(USE_PARALLEL_POSIX ON)
 		#    ENDIF()
 
-* Netcdf also incorrectly deduces that the HDF5 version is too old. Disable the checks for the HDF5 version around lines 535 -- 544 to avoid this:
+* Netcdf also incorrectly deduces that the HDF5 version is too old. Disable the checks for the HDF5 version around lines 555 -- 564 to avoid this:
 
 		#  IF("${HDF5_VERSION}" STREQUAL "")
 		#    MESSAGE(STATUS "Unable to determine hdf5 version.  NetCDF requires at least version ${HDF5_VERSION_REQUIRED}")
