@@ -54,7 +54,7 @@ These install instructions assume that a base install directory of `/ascldap/use
 		#define NC_MAX_NAME        256 
 		#define NC_MAX_VAR_DIMS      8    /* max per variable dimensions */
 
-* Netcdf incorrectly deduces that the version of HDF5 just installed above is not parallel. To correct this, disable the checks that follow the comment around line 491 in `CMakeLists.txt`:
+* Netcdf incorrectly deduces that the version of HDF5 just installed above is not parallel. To correct this, disable the checks that follow the comment around line 607 in `CMakeLists.txt`:
 
 		# Find out if HDF5 was built with parallel support.
 		# Do that by checking for the targets H5Pget_fapl_mpiposx and
