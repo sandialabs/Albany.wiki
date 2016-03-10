@@ -46,7 +46,7 @@ These install instructions assume that a base install directory of `/ascldap/use
 		git clone git@github.com:Unidata/netcdf-c.git
 		cd netcdf-c
 
-* Edit the file `include/netcdf.h`. Make the following changes near line 232:
+* Edit the file `include/netcdf.h`. Make the following changes near line 265:
 
 		#define NC_MAX_DIMS      65536    /* max dimensions per file */
 		#define NC_MAX_ATTRS      8192    
