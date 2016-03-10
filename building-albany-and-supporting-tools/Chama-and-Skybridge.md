@@ -90,10 +90,12 @@ These install instructions assume that a base install directory of `/ascldap/use
   `mpi.h`
 
 		#include "mpi.h"
-		/*typedef int MPI_Comm;
+		/* #if !defined HDF5_PARALLEL && !defined USE_PNETCDF
+		typedef int MPI_Comm;
 		typedef int MPI_Info;
 		#define MPI_COMM_WORLD 0
-		#define MPI_INFO_NULL 0 */
+		#define MPI_INFO_NULL 0
+		#endif */
 
 * Now, configure using CMake and build:
 
