@@ -41,3 +41,5 @@
 [[Building-Albany-on-Titan | Building-Albany-on-Titan]]
 
 [[Building-Albany-on-White | White]]
+
+[[Building Albany on Debian 8.3 stable VM | Building Albany on Debian 8.3 stable VM]]
