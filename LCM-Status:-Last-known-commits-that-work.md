@@ -2,11 +2,11 @@ On Fedora 23 using setup described in Albany/doc/LCM/build/INSTALL.pdf
 
 Trilinos:
 
-8dc8111904c6c1a54ea1e229480e2079f95a8d47
+2b3c8fede4ea0ce7b1679dedc6f9e9c5afd0cc73
 
 Albany:
 
-c6b5d899ce8c2cf2e953cfe6a9811125ee3eb682
+05be5559a9fe0c15d0b68324a159f5c04dafbfa9
 
 To sync to these commits use the following command either in the Albany or Trilinos directories:
 
