@@ -6,5 +6,9 @@ In an XML problem definition file the block association parameter specifies pair
   ...
 </ParameterList>
 ```
-This one-to-one pairing can be replaced with an associations file that supports one-to-many pairings of strings to geometric model entity ids. In the above example the ball_* pairs can be replaced with the following:
+This one-to-one pairing can be replaced with an associations file that supports one-to-many pairings of strings to geometric model entity ids. In the above example the ```ball_*```, ```top``` and ```bottom``` pairs are replaced with the following:
+
+
+
+in a file named ```elmblocks.txt```.  
 
