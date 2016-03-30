@@ -1,5 +1,5 @@
 ## Description
-In an XML problem definition file the block and node set association parameters specify one-to-one mappings between geometric model entity ids and strings used for material property and boundary condition definitions.
+In an XML problem definition file the element block, node set and side set parameters specify one-to-one mappings between geometric model entity ids and strings used for material property and boundary condition definitions.
 
 This one-to-one pairing can be replaced with an associations file that supports one-to-many pairings of strings to geometric model entity ids. The format is:
 ```
