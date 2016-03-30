@@ -17,12 +17,12 @@ The following example defines a element block with nine geometric model regions 
 <ParameterList name="Discretization">
   ...
   <Parameter name="Element Block Associations" type="TwoDArray(string)" value="2x11:{153, 303, 304, 305, 306, 307, 308, 309, 310, 311, 5, top, ball_1, ball_2, ball_3, ball_4, ball_5, ball_6, ball_7, ball_8, ball_9, bottom}"/>
-  <Parameter name="Vertex Node Set Associations" type="TwoDArray(string)" value="2x4:{11, 10, 13, 23, vtx0, vtx1, vtx2, vtx3}"/>
+  <Parameter name="Vertex Node Set Associations" type="TwoDArray(string)" value="2x4:{11, 10, 13, 23, fixedXYZ, fixedX, fixedY, fixedZ}"/>
   ...
 </ParameterList>
 ```
 
-An association file combining these regions into a single ```balls``` group (and the other  follows:
+The definition of these sets in an association file named ```associations.txt``` is
 
 ```
 element block top 1
@@ -41,12 +41,20 @@ element block bottom 1
 3 5 
 node set fixedXYZ 1
 0 11
-node set fixedY 1
-0 10
-node set fixedZ 1
-0 13
 node set fixedX 1
+0 10
+node set fixedY 1
+0 13
+node set fixedZ 1
 0 23
 ```
 
-in a file named ```associations.txt```.  
+And is referenced in the problem definition file with:
+```
+<ParameterList name="Discretization">
+  ...
+  <Parameter name="Model Associations File Name" type="string" value="associations.txt"/>
+  ...
+</ParameterList>
+```
+
