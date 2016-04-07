@@ -2,7 +2,7 @@ On Fedora 23 using setup described in Albany/doc/LCM/build/INSTALL.pdf
 
 Trilinos:
 
-153b717c21c0be79a39946ce33adcd95333b5874
+998b74f57cea415b6d2f6d958dfd0ae680839858
 
 Albany:
 
