@@ -2,7 +2,11 @@ This set of build instructions builds the `tpetra` branch of Albany in 64 bit mo
 in other words with support of a > 2.1 billion word address space to handle problems
 with very large numbers of degrees of freedom.
 
-The compilers are gcc 4.7.2, OpenMPI 1.6.3, and Debian linux.
+This is the `avatar` server at RPI:
+
+Linux avatar 2.6.32-5-amd64 \#1 SMP Mon Feb 29 00:33:51 UTC 2016 x86_64 GNU/Linux
+
+The compilers are gcc 4.8.4, OpenMPI 1.8.3, and Debian linux.
 
 
 # Build supporting packages
@@ -12,6 +16,7 @@ depends on the final Albany configuration desired. These instructions build a su
 needed to support any Albany configuration.
 
 Notes: In this example
+
 * The TPLs are installed in `/users/ghansen`
 
 ## Building ZLib
@@ -35,27 +40,35 @@ Notes: In this example
 
 ## Building HDF5
 
-* Version 1.8.12
+* Version 1.8.16
 
-		cd /fasttmp/ghansen
-		wget http://www.hdfgroup.org/ftp/HDF5/current/src/hdf5-1.8.13.tar.gz
-		tar -xvf hdf5-1.8.13.tar.gz
-		cd hdf5-1.8.13
-		./configure CC=mpicc CXX=mpicxx FC=mpif90 CXXFLAGS="-fPIC -O3" CFLAGS="-fPIC -O3" \
-		FFLAGS="-fPIC -O3" --enable-parallel --with-zlib=/users/ghansen --prefix=/users/ghansen
+		tar -xvf hdf5-1.8.16.tar.gz
+		cd hdf5-1.8.16
+        ./configure --prefix=/users/ghansen CC=/users/ghansen/ompi-gcc/bin/mpicc \
+        CXX=/users/ghansen/ompi-gcc/bin/mpicxx FC=/users/ghansen/ompi-gcc/bin/mpif90 \
+        CXXFLAGS="-fPIC -O3 -march=native" CFLAGS="-fPIC -O3 -march=native" FFLAGS="-fPIC -O3 -march=native" \
+        --enable-parallel --enable-shared --with-zlib=/users/ghansen
         make -j 4
+        make install
+
+## Building parallel-netcdf
+
+* Version 1.7.0
+
+* Configure and build:
+
+
+		./configure --prefix=/users/ghansen CC=/users/ghansen/ompi-gcc/bin/mpicc \
+        FC=/users/ghansen/ompi-gcc/bin/mpif90 CXX=/users/ghansen/ompi-gcc/bin/mpicxx \
+        CXXFLAGS="-O3 -march=native -fPIC" CFLAGS="-O3 -march=native -fPIC" FFLAGS="-O3 -march=native -fPIC"
+        make -j 8 
         make install
 
 ## Building Netcdf
 
-* Version of the day from the git repo. Note that hdf5-1.8.13 made some changes that are not reflected in the latest
-release, so we are using the votd for now.
+* Version 4.4.0
 
-		cd /fasttmp/ghansen
-		git clone https://github.com/Unidata/netcdf-c.git
-		cd netcdf-c
-
-* Edit the file `include/netcdf.h`. Make the following edits near line 228:
+* Edit the file `include/netcdf.h`. Make the following edits near line 265:
 
 		#define NC_MAX_DIMS    65536    /* max dimensions per file */
 		#define NC_MAX_ATTRS    8192    
@@ -63,28 +76,25 @@ release, so we are using the votd for now.
 		#define NC_MAX_NAME   256 
 		#define NC_MAX_VAR_DIMS      8     /* max per variable dimensions */
 
-* Now, configure using CMake and build:
+* Now, configure and build:
 
-		autoreconf -i -f
-		./configure --prefix=/users/ghansen CC=mpicc FC=mpif90 CXX=mpicxx \
-		CFLAGS="-I/users/ghansen/include -O3" LDFLAGS="-L/users/ghansen/lib -O3" \
-		--disable-fsync --disable-cdmremote --disable-dap --disable-shared --disable-doxygen --enable-netcdf-4 
+		./configure --prefix=/users/ghansen CC=/users/ghansen/ompi-gcc/bin/mpicc \
+        FC=/users/ghansen/ompi-gcc/bin/mpif90 CXX=/users/ghansen/ompi-gcc/bin/mpicxx \
+        CXXFLAGS="-I/users/ghansen/include -O3 -march=native -fPIC" \
+        CFLAGS="-I/users/ghansen/include -O3 -march=native -fPIC" LDFLAGS="-L/users/ghansen/lib -O3 -march=native -fPIC" \
+        --disable-fsync --enable-shared --disable-doxygen --enable-netcdf-4 --enable-pnetcdf
         make -j 4 
         make install
 
 ## Building boost
 
-* Version 1.56.0
+* Version 1.60.0
 
 * Build boost with the commands
 
-		cd /fasttmp/ghansen
-		wget http://sourceforge.net/projects/boost/files/boost/1.56.0/boost_1_56_0.tar.gz/download
-		tar -xvf download
-		cd boost_1_56_0
 		rm ~/user-config.jam
-		echo "using gcc : 4.7.2 : /users/ghansen/bin/g++ ;" >> ~/user-config.jam
-		echo "using mpi : /users/ghansen/bin/mpicxx ;" >> ~/user-config.jam
+		echo "using gcc : 4.8.4 : /users/ghansen/bin/g++ ;" >> ~/user-config.jam
+		echo "using mpi : /users/ghansen/ompi-gcc/bin/mpicxx ;" >> ~/user-config.jam
 		./bootstrap.sh --with-libraries=signals,regex,filesystem,system,mpi,serialization,thread,program_options,exception --prefix=/users/ghansen
 		./b2 -j 4
 		./b2 -j 4 install
@@ -180,20 +190,6 @@ release, so we are using the votd for now.
 		make install
 
 # Build Trilinos
-
-Notes: In this example
-* The Trilinos source is installed in `/lore/ghansen/Trilinos`, using a command like
-
-		cd /lore/ghansen/Trilinos
-		git clone https://software.sandia.gov/trilinos/repositories/publicTrilinos
-
-* The SCOREC tools are installed as a subdirectory of Trilinos, and are build automatically by the
-Trilinos build process. The commands to do this are
-
-		cd /lore/ghansen/Trilinos/publicTrilinos
-		git clone https://github.com/SCOREC/core.git SCOREC
-
-
 
 * do-configure script
 
