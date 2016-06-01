@@ -1,9 +1,11 @@
 ## Set up your build environment
 
-		. /opt/intel/bin/compilervars.sh intel64
-		export PATH=/opt/intel/bin:/usr/local/bin:/usr/lib64/qt-3.3/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/sbin::$HOME/bin
-		. /opt/intel/impi_latest/bin64/mpivars.sh
-		export LD_LIBRARY_PATH=/usr/local/gcc-5.1.0/lib64:$LD_LIBRARY_PATH
+This build is based on the 2016 Intel compilers
+
+		. /opt/intel/compilers_and_libraries/linux/bin/compilervars.sh intel64
+		export PATH=/usr/local/trilinos/MPI_REL/bin:/usr/local/gcc-5.1.0/bin:/opt/intel/bin:/usr/local/bin:/usr/lib64/qt-3.3/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/sbin:$HOME/bin
+		. /opt/intel/impi/5.1.2.150/bin64/mpivars.sh
+		export LD_LIBRARY_PATH=/opt/intel/composer_xe_2015.3.187/compiler/lib/mic:/usr/local/gcc-5.1.0/lib64:$LD_LIBRARY_PATH
 		export I_MPI_MIC=1
 
 
@@ -43,29 +45,31 @@ These install directions assume that a base install directory of `/usr/local/mic
 
 ## Building HDF5
 
-* Version 1.8.14
+* Version 1.8.17
 
 Cross compiling HDF5 for the MIC can be a challenge. Please see the instructions at:
 
 		http://linux4hippos.blogspot.com/2013/05/cross-compile-hdf5-for-intel-xeon-phi.html
 
-Build Instructions
+Build Instructions: Note
+* The above website is based on `HDF5-1.8.9` but they work with version `HDF5-1.8.17`
+* The above website, step (1), instructs one to set `TEST_SCRIPT =` in several files. These instructions were followed here.
+* `as_fn_exit` was commented out in three places in the `configure` script as described in step (2) above
 
-		cd /usr/local/src/
-		wget http://www.hdfgroup.org/ftp/HDF5/current/src/hdf5-1.8.14.tar.bz2
-		tar -xvf hdf5-1.8.14.tar.gz
-		cd hdf5-1.8.14
+
+		cd hdf5-1.8.17
         ./configure CC=mpiicc FC=mpiifort CXX=mpiicpc CXXFLAGS="-O3 -mmic -fopenmp" \
 			CFLAGS="-O3 -mmic -fopenmp" FCFLAGS="-O3 -mmic -fopenmp" -host=x86_64-k1om-linux \
 			--enable-parallel --enable-shared=no --with-zlib=/usr/local/mic --prefix=/usr/local/mic
         make -j 8
-        make install
+
+Note that the build fails as expected (above website, step (6)). Follow the instructions given to proceed.
 
 ## Building Netcdf
 
-* Version 4.3.3.1
+* Version 4.4.0
 
-* Edit the file `include/netcdf.h`. Make the following edits near line 228:
+* Edit the file `include/netcdf.h`. Make the following edits near line 265:
 
 		#define NC_MAX_DIMS    65536    /* max dimensions per file */
 		#define NC_MAX_ATTRS    8192    
@@ -75,25 +79,14 @@ Build Instructions
 
 * Now, configure using CMake and build:
 
-		mkdir build
-		cd build
-		cmake \
-		-DCMAKE_C_COMPILER=/opt/intel/impi/5.0.3.048/intel64/bin/mpiicc \
-		-DHDF5_LIB=/usr/local/mic/lib/libhdf5.a \
-		-DHDF5_HL_LIB=/usr/local/mic/lib/libhdf5_hl.a \
-		-DHDF5_INCLUDE_DIR=/usr/local/mic/include \
-		-DCMAKE_C_FLAGS="-I/usr/local/mic/include -O3 -mmic -fopenmp" \
-		-DCMAKE_EXE_LINKER_FLAGS="-L/usr/local/mic/lib -O3 -mmic -fopenmp" \
-		-DCMAKE_INSTALL_PREFIX=/usr/local/mic \
-		-DENABLE_DAP=OFF -DENABLE_CDMREMOTE=OFF \
-		-DENABLE_DOXYGEN=OFF -DENABLE_NETCDF_4=ON -DCMAKE_BUILD_TYPE=RELEASE -DENABLE_EXAMPLES=OFF \
-		-DENABLE_TESTS=OFF -DENABLE_PARALLEL=ON -DBUILD_SHARED_LIBS=OFF \
-		-DZLIB_INCLUDE_DIRS=/usr/local/mic/include \
-		-DZLIB_LIBRARY=/usr/local/mic/lib/libz.a \
-		-DBUILD_UTILITIES=OFF \
-		..
-
-        make -j 8 
+		cd hdf5-1.8.17
+        ./configure CC=mpiicc FC=mpiifort CXX=mpiicpc CXXFLAGS="-O3 -mmic -fopenmp -I/usr/local/mic/include" \
+			CFLAGS="-O3 -mmic -fopenmp -I/usr/local/mic/include" \
+            LDFLAGS="-O3 -mmic -fopenmp -L/usr/local/mic/lib" \
+            FCFLAGS="-O3 -mmic -fopenmp -I/usr/local/mic/include" -host=x86_64-k1om-linux \
+			--prefix=/usr/local/mic --enable-netcdf-4 --disable-dap --enable-shared=no \
+            --disable-utilities --disable-testsets
+        make -j 8
         make install
 
 ## Building boost
@@ -109,7 +102,7 @@ Build Instructions
 
         echo "using intel : mic : : <cxxflags>\"-O3 -mmic -fopenmp\" ;" \
 			>> ~/user-config.jam
-        echo "using mpi : /opt/intel/impi/5.0.3.048/intel64/bin/mpiicpc : <cxxflags>\"-I/opt/intel/impi/5.0.3.048/intel64/include -mmic -fopenmp\" ;" \
+        echo "using mpi : /opt/intel/compilers_and_libraries_2016.1.150/linux/mpi/intel64/bin/mpiicpc : <cxxflags>\"-I/opt/intel/compilers_and_libraries_2016.1.150/linux/mpi/intel64/include -mmic -fopenmp\" ;" \
 			>> ~/user-config.jam
         ./bootstrap.sh --with-toolset=intel \
 		--with-libraries=signals,regex,filesystem,system,mpi,serialization,thread,program_options,exception \
@@ -189,13 +182,13 @@ Build Instructions
 		BUILD_DIR=`pwd`
 		INSTALL_DIR=/usr/local/mic/trilinos/MPI_MIC
 		BOOST_DIR=/usr/local/mic/boost-1.58.0
-		MPI_BASE_DIR=/opt/intel/impi/5.0.3.048/intel64
+		MPI_BASE_DIR=/opt/intel/compilers_and_libraries_2016.1.150/linux/mpi/intel64
 		NETCDF=/usr/local/mic
 		HDFDIR=/usr/local/mic
 		ZLIB_DIR=/usr/local/mic
 		PARMETISDIR=/usr/local/mic
 		HWLOC_PATH=/usr/local/mic
-		INTEL_DIR=/opt/intel/mkl/lib/mic
+		INTEL_DIR=/opt/intel/compilers_and_libraries_2016.1.150/linux/mkl/lib/mic
 		
 		cmake \
 		    -Wno-dev \
@@ -210,10 +203,10 @@ Build Instructions
 		    -D CMAKE_CXX_COMPILER:FILEPATH="${MPI_BASE_DIR}/bin/mpiicpc" \
 		    -D CMAKE_C_COMPILER:FILEPATH="${MPI_BASE_DIR}/bin/mpiicc" \
 		    -D CMAKE_Fortran_COMPILER:FILEPATH="${MPI_BASE_DIR}/bin/mpiifort" \
-		    -D CMAKE_AR:FILEPATH=/opt/intel/composer_xe_2015.3.187/bin/intel64_mic/xiar \
-		    -D CMAKE_LINKER:FILEPATH=/opt/intel/composer_xe_2015.3.187/bin/intel64_mic/xild \
-		    -D CMAKE_CXX_FLAGS:STRING="-O3 -mmic -DMPICH_IGNORE_CXX_SEEK -DMPICH_SKIP_MPICXX -DPREC_TIMER -restrict -fasm-blocks -DDEVICE=1wq  -fopenmp -DBUILD_PHALANX_FOR_ALBANY" \
-		    -D CMAKE_C_FLAGS:STRING="-O3 -mmic -DMPICH_IGNORE_CXX_SEEK -DMPICH_SKIP_MPICXX -DPREC_TIMER -restrict -fasm-blocks -DDEVICE=1wq  -fopenmp -DBUILD_PHALANX_FOR_ALBANY" \
+		    -D CMAKE_AR:FILEPATH=/opt/intel/compilers_and_libraries_2016.1.150/linux/bin/intel64_mic/xiar \
+		    -D CMAKE_LINKER:FILEPATH=/opt/intel/compilers_and_libraries_2016.1.150/linux/bin/intel64_mic/xild \
+		    -D CMAKE_CXX_FLAGS:STRING="-O3 -mmic -DMPICH_IGNORE_CXX_SEEK -DMPICH_SKIP_MPICXX -DPREC_TIMER -restrict -fasm-blocks -DDEVICE=1wq  -fopenmp" \
+		    -D CMAKE_C_FLAGS:STRING="-O3 -mmic -DMPICH_IGNORE_CXX_SEEK -DMPICH_SKIP_MPICXX -DPREC_TIMER -restrict -fasm-blocks -DDEVICE=1wq  -fopenmp" \
 		    -D CMAKE_Fortran_FLAGS:STRING="-O3 -mmic -DPREC_TIMER -fopenmp" \
 		    -D CMAKE_VERBOSE_MAKEFILE:BOOL=OFF \
 		    -D Trilinos_ENABLE_ALL_PACKAGES:BOOL=OFF \
@@ -231,7 +224,7 @@ Build Instructions
 		    -D Trilinos_ENABLE_KokkosCore:BOOL=ON \
 		    -D Trilinos_ENABLE_KokkosContainers:BOOL=ON \
 		    -D Trilinos_ENABLE_KokkosExample:BOOL=OFF \
-		    -D Trilinos_EXTRA_LINK_FLAGS:STRING="$NETCDF/lib64/libnetcdf.a;$HDFDIR/lib/libhdf5_hl.a;$HDFDIR/lib/libhdf5.a;$ZLIB_DIR/lib/libz.a" \
+		    -D Trilinos_EXTRA_LINK_FLAGS:STRING="$NETCDF/lib/libnetcdf.a;$HDFDIR/lib/libhdf5_hl.a;$HDFDIR/lib/libhdf5.a;$ZLIB_DIR/lib/libz.a" \
 		   \
 		    -D Kokkos_ENABLE_Serial:BOOL=OFF \
 		    -D Kokkos_ENABLE_OpenMP:BOOL=ON \
@@ -256,7 +249,7 @@ Build Instructions
 		\
 		    -D TPL_ENABLE_Netcdf:STRING=ON \
 		    -D Netcdf_INCLUDE_DIRS:PATH=$NETCDF/include \
-		    -D TPL_Netcdf_LIBRARIES:FILEPATH="$NETCDF/lib64/libnetcdf.a;$HDFDIR/lib/libhdf5_hl.a;$HDFDIR/lib/libhdf5.a;$ZLIB_DIR/lib/libz.a" \
+		    -D TPL_Netcdf_LIBRARIES:FILEPATH="$NETCDF/lib/libnetcdf.a;$HDFDIR/lib/libhdf5_hl.a;$HDFDIR/lib/libhdf5.a;$ZLIB_DIR/lib/libz.a" \
 		\
 		    -D TPL_ENABLE_HDF5:STRING=ON \
 		    -D HDF5_INCLUDE_DIRS:PATH=$HDFDIR/include \
@@ -357,7 +350,7 @@ Build Instructions
 			  -D ALBANY_MPI_EXEC:STRING=${MPI_BASE_DIR}/bin/mpiexec.hydra \
 			  -D ALBANY_MPI_EXEC_NUMPROCS_FLAG:STRING=-n \
 			  -D ALBANY_MPI_EXEC_MAX_NUMPROCS:STRING=4 \
-			  -D ALBANY_MPI_TRAILING_OPTIONS:STRING='-hosts mic1 -ppn 4 -env OMP_NUM_THREADS 56 -env KMP_AFFINITY balanced -binding domain=omp -env LD_LIBRARY_PATH /opt/intel/mkl/lib/mic' \
+			  -D ALBANY_MPI_TRAILING_OPTIONS:STRING='-hosts mic1 -ppn 4 -env OMP_NUM_THREADS 56 -env KMP_AFFINITY balanced -binding domain=omp -env LD_LIBRARY_PATH ${INTEL_DIR}' \
 		\
 		..
 

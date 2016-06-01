@@ -32,7 +32,7 @@
 
 [[Building on Compton MIC |Compton]]
 
-[[Building master branch on Westley MIC - RHEL6 and Intel 15.0.0 |Westley]]
+[[Building master branch on Westley MIC - RHEL6, Intel 16.0.2, Intel MPI |Westley]]
 
 [[Building master branch on Mac OS X (Mavericks) using GCC |BuildTrilinosAlbanyMacOSX.pdf]]
 
