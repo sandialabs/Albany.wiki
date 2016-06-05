@@ -4,8 +4,8 @@ The compilers are gcc 5.2.0, OpenMPI 1.8.5, and RHEL 6 linux.
 
 Modules on CEE:
 
-		module load sierra-devel/gcc-5.2.0-openmpi-1.8.5
-		module load sierra-mkl/15.0-2015.3.187
+		module load sierra-devel/gcc-5.2.0-openmpi-1.8.8
+		module load sierra-mkl/16.0-2016.2.181
 
 # Build supporting packages
 
@@ -14,15 +14,14 @@ depends on the final Albany configuration desired. These instructions build a su
 needed to support any Albany configuration.
 
 Notes: In this example
-* The TPLs are installed in `/usr/local` or `/opt/local`
+* The TPLs are installed in `/projects/albany`
 
 ## Building ZLib
 
 * Version 1.2.8
 
-* Note: We install the libraries into /opt/local rather than /usr/local to avoid conflicts with RHEL dependencies on the system-default /usr/local/libz.so.
 
-		CC=mpicc CFLAGS=-O3 ./configure --64 --archs="-arch x86_64" --prefix=/opt/local
+		CC=mpicc CFLAGS=-O3 ./configure --64 --archs="-arch x86_64" --prefix=/projects/albany
         make -j 4
         make install
 
@@ -68,7 +67,7 @@ Notes: In this example
 
 		echo "using mpi : /sierra/sntools/SDK/mpi/openmpi/1.8.5-gcc-5.2.0-RHEL6/bin/mpicxx ;" >> ./tools/build/v2/user-config.jam
 		echo "using gcc : /sierra/sntools/SDK/compilers/gcc/5.2.0-RHEL6/bin/g++ ;" >> ./tools/build/v2/user-config.jam
-		./bootstrap.sh --with-libraries=signals,regex,filesystem,system,mpi,serialization,thread,program_options,exception --prefix=/usr/local
+		./bootstrap.sh --with-libraries=signals,regex,filesystem,system,mpi,serialization,thread,program_options,exception --prefix=/projects/albany
 		./b2 -j 4
 		./b2 -j 4 install
 
@@ -76,7 +75,6 @@ Notes: In this example
 
 * Version 4.0.3
 
-        cd /usr/local/src/
         wget http://glaros.dtc.umn.edu/gkhome/fetch/sw/parmetis/parmetis-4.0.3.tar.gz
         tar -xvf parmetis-4.0.3.tar.gz
 
@@ -89,11 +87,10 @@ Notes: In this example
 
 * Run CMake to build `parmetis`
 
-		cd /usr/local/src/parmetis-4.0.3 
 		cd build
-		export metis=/usr/local/src/parmetis-4.0.3/metis/  
+		export metis=/projects/albany/src/parmetis-4.0.3/metis/  
 		cmake \
-		-DCMAKE_INSTALL_PREFIX=/usr/local/parmetis-4.0.3 \
+		-DCMAKE_INSTALL_PREFIX=/projects/albany/parmetis-4.0.3 \
 		-DMETIS_PATH=$metis \
 		-DGKLIB_PATH=$metis/GKlib \
 		-DCMAKE_C_COMPILER=mpicc \
@@ -104,8 +101,8 @@ Notes: In this example
 		make -j 4
 		make install
 
-        cp libmetis/libmetis.a /usr/local/parmetis-4.0.3/lib
-        cp $metis/include/metis.h /usr/local/parmetis-4.0.3/include
+        cp libmetis/libmetis.a /projects/albany/parmetis-4.0.3/lib
+        cp $metis/include/metis.h /projects/albany/parmetis-4.0.3/include
 
 ## SuperLU (optional)
 
@@ -113,18 +110,18 @@ Notes: In this example
 
 * Build paths
 
-		mkdir /usr/local/SuperLU_4.3
-		mkdir /usr/local/SuperLU_4.3/include
-		mkdir /usr/local/SuperLU_4.3/lib
+		mkdir /projects/albany/SuperLU_4.3
+		mkdir /projects/albany/SuperLU_4.3/include
+		mkdir /projects/albany/SuperLU_4.3/lib
 
 * Edit `make.inc` for your machine and environment
 
 		PLAT = _linux
-		SuperLUroot = /usr/local/SuperLU_4.3
+		SuperLUroot = /projects/albany/SuperLU_4.3
 		SUPERLULIB      = $(SuperLUroot)/lib/libsuperlu_4.3.a
 		TMGLIB          = libtmglib.a
 		BLASDEF     = -DUSE_VENDOR_BLAS
-		BLASLIB     = -L/opt/intel/mkl/lib -lmkl_intel_lp64 -lmkl_sequential -lmkl_core
+		BLASLIB     = -L/sierra/sntools/SDK/compilers/intel/composer_xe_2016.3.210/mkl/lib/intel64 -lmkl_intel_lp64 -lmkl_sequential -lmkl_core
 		LIBS        = $(SUPERLULIB) $(BLASLIB)
 		ARCH         = ar
 		ARCHFLAGS    = cr
@@ -143,7 +140,7 @@ Notes: In this example
 
 		make -j 4
 		cd SRC
-		cp *.h /usr/local/SuperLU_4.3/include		
+		cp *.h /projects/albany/SuperLU_4.3/include		
 
 ## Build HWLOC
 
@@ -152,7 +149,7 @@ Notes: In this example
 
 * Version 1.8
 
-		./configure CC=mpicc CXX=mpicxx --prefix=/usr/local
+		./configure CC=mpicc CXX=mpicxx --prefix=/projects/albany
 		make -j 4
 		make install
 
@@ -181,11 +178,11 @@ Trilinos build process. The commands to do this are
 		INSTALL_DIR=/projects/albany/trilinos/MPI_REL
 		BOOST_DIR=/projects/albany
 		LIB_DIR=/projects/albany
-		MPI_BASE_DIR=/sierra/sntools/SDK/mpi/openmpi/1.8.5-gcc-5.2.0-RHEL6
+		MPI_BASE_DIR=/sierra/sntools/SDK/mpi/openmpi/1.8.8-gcc-5.2.0-RHEL6
 		NETCDF=/projects/albany
 		HDFDIR=/projects/albany
 		PARMETISDIR=/projects/albany
-		MKL_PATH=/sierra/sntools/SDK/compilers/intel/composer_xe_2015.3.187
+		MKL_PATH=/sierra/sntools/SDK/compilers/intel/composer_xe_2016.3.210
 		HWLOC_PATH=/projects/albany
 		LABLAS_LIBRARIES="-L$MKL_PATH/lib/intel64 -Wl,--start-group $MKL_PATH/mkl/lib/intel64/libmkl_intel_lp64.a $MKL_PATH/mkl/lib/intel64/libmkl_core.a $MKL_PATH/mkl/lib/intel64/libmkl_sequential.a -Wl,--end-group"
 		

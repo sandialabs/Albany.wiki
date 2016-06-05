@@ -4,9 +4,7 @@ The compilers are Intel 15.0, Intel MPI 5.0, and RHEL 6 linux.
 
 Modules on CEE:
 
-		module load sntools/master
-		module load sierra-compiler/intel/15.0-2015.3.187
-		module load sierra-mpi/intelmpi/5.0.1.035
+		module load sierra-devel/intel-16.0-intelmpi-5.0
 
 # Build supporting packages
 
@@ -15,7 +13,7 @@ depends on the final Albany configuration desired. These instructions build a su
 needed to support any Albany configuration.
 
 Notes: In this example
-* The TPLs are installed in `/usr/local` or `/opt/local`
+* The TPLs are installed in `/projects/albany`
 
 ## Building ZLib
 
@@ -67,7 +65,7 @@ Notes: In this example
 
 		echo "using intel-linux : : /sierra/sntools/SDK/compilers/intel/composer_xe_2015.3.187/bin/intel64/icpc : <cxxflags>"-xHOST -O3 -no-prec-div -fp-model fast=2" ;" >> ./tools/build/v2/user-config.jam
 		echo "using mpi : /sierra/sntools/SDK/mpi/intel/5.0.1.035/bin64/mpiicpc : <cxxflags>"-I/sierra/sntools/SDK/mpi/intel/5.0.1.035/intel64/include -xHOST -O3 -no-prec-div -fp-model fast=2" ;" >> ./tools/build/v2/user-config.jam
-		./bootstrap.sh --with-libraries=signals,regex,filesystem,system,mpi,serialization,thread,program_options,exception --prefix=/usr/local
+		./bootstrap.sh --with-libraries=signals,regex,filesystem,system,mpi,serialization,thread,program_options,exception --prefix=/projects/albany
 		./b2 -j 4
 		./b2 -j 4 install
 
@@ -75,7 +73,6 @@ Notes: In this example
 
 * Version 4.0.3
 
-        cd /usr/local/src/
         wget http://glaros.dtc.umn.edu/gkhome/fetch/sw/parmetis/parmetis-4.0.3.tar.gz
         tar -xvf parmetis-4.0.3.tar.gz
 
@@ -88,9 +85,9 @@ Notes: In this example
 
 * Run CMake to build `parmetis`
 
-		cd /usr/local/src/parmetis-4.0.3 
+		cd /projects/albany/src/parmetis-4.0.3 
 		cd build
-		export metis=/usr/local/src/parmetis-4.0.3/metis/  
+		export metis=/projects/albany/src/parmetis-4.0.3/metis/  
 		cmake \
 		-DCMAKE_INSTALL_PREFIX=/projects/albany/intel5.0 \
 		-DMETIS_PATH=$metis \
@@ -103,8 +100,8 @@ Notes: In this example
 		make -j 4
 		make install
 
-        cp libmetis/libmetis.a /usr/local/parmetis-4.0.3/lib
-        cp $metis/include/metis.h /usr/local/parmetis-4.0.3/include
+        cp libmetis/libmetis.a /projects/albany/parmetis-4.0.3/lib
+        cp $metis/include/metis.h /projects/albany/parmetis-4.0.3/include
 
 ## SuperLU (optional)
 
@@ -112,19 +109,19 @@ Notes: In this example
 
 * Build paths
 
-		mkdir /usr/local/SuperLU_4.3
-		mkdir /usr/local/SuperLU_4.3/include
-		mkdir /usr/local/SuperLU_4.3/lib
+		mkdir /projects/albany/SuperLU_4.3
+		mkdir /projects/albany/SuperLU_4.3/include
+		mkdir /projects/albany/SuperLU_4.3/lib
 
 * Edit `make.inc` for your machine and environment
 
 		PLAT = _linux
-		SuperLUroot = /usr/local/SuperLU_4.3
+		SuperLUroot = /projects/albany/SuperLU_4.3
 		SUPERLULIB      = $(SuperLUroot)/lib/libsuperlu_4.3.a
 		TMGLIB          = libtmglib.a
 		MKLHOME         = /sierra/sntools/SDK/compilers/intel
 		BLASDEF     = -DUSE_VENDOR_BLAS
-		BLASLIB     = -L${MKLHOME}/mkl/lib/intel64 -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -lpthread
+		BLASLIB     = -L/sierra/sntools/SDK/compilers/intel/composer_xe_2016.3.210/mkl/lib/intel64 -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -lpthread
 		LIBS        = $(SUPERLULIB) $(BLASLIB)
 		ARCH         = ar
 		ARCHFLAGS    = cr
@@ -143,7 +140,7 @@ Notes: In this example
 
 		make -j 4
 		cd SRC
-		cp *.h /usr/local/SuperLU_4.3/include		
+		cp *.h /projects/albany/SuperLU_4.3/include		
 
 ## Build HWLOC
 
@@ -185,7 +182,8 @@ Trilinos build process. The commands to do this are
 		HDFDIR=/projects/albany/intel5.0
 		ZLIB_DIR=/projects/albany/intel5.0
 		PARMETISDIR=/projects/albany/intel5.0
-		INTEL_DIR=/sierra/sntools/SDK/compilers/intel/composer_xe_2015.3.187/mkl/lib/intel64
+		INTEL_DIR=/sierra/sntools/SDK/compilers/intel/composer_xe_2016.3.210/mkl/lib/intel64
+		MKL_PATH=/sierra/sntools/SDK/compilers/intel/composer_xe_2016.3.210
 		HWLOC_PATH=/projects/albany
 		LABLAS_LIBRARIES="-L$MKL_PATH/lib/intel64 -Wl,--start-group $MKL_PATH/mkl/lib/intel64/libmkl_intel_lp64.a $MKL_PATH/mkl/lib/intel64/libmkl_core.a $MKL_PATH/mkl/lib/intel64/libmkl_sequential.a -Wl,--end-group"
 		
