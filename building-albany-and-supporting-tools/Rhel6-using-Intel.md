@@ -27,50 +27,36 @@ Notes: In this example
 
 ## Building HDF5
 
-* Version 1.8.15-patch1
+* Version 1.8.17
 
-		./configure CC=mpiicc FC=mpiifort CXX=mpiicpc CXXFLAGS="-xHOST -O3 -no-prec-div -fp-model fast=2 -static" \
-         CFLAGS="-xHOST -O3 -no-prec-div -fp-model fast=2 -static" \
-         FCFLAGS="-xHOST -O3 -no-prec-div -fp-model fast=2 -static" --enable-parallel --enable-shared=no \
-         --enable-dlopen=no --with-zlib=/projects/albany/intel5.0 --prefix=/projects/albany/intel5.0
+		./configure CC=mpiicc FC=mpiifort CXX=mpiicpc CXXFLAGS="-xHOST -O3 -no-prec-div -fp-model fast=2 -fPIC" \
+         CFLAGS="-xHOST -O3 -no-prec-div -fp-model fast=2 -fPIC" \
+         FCFLAGS="-xHOST -O3 -no-prec-div -fp-model fast=2 -fPIC" --enable-parallel \
+         --with-zlib=/projects/albany/intel5.0 --prefix=/projects/albany/intel5.0
         make -j 4
         make install
 
 ## Building Netcdf
 
-* Version 4.3.3.1
+* Version 4.4.0
 
-* Edit the file `include/netcdf.h`. Make the following edits near line 191:
+* Edit the file `include/netcdf.h`. Make the following edits near line 265:
 
-		#define NC_MAX_DIMS    65536    /* max dimensions per file */
-		#define NC_MAX_ATTRS    8192    
-		#define NC_MAX_VARS   524288    /* max variables per file */
-		#define NC_MAX_NAME      256 
-		#define NC_MAX_VAR_DIMS    8    /* max per variable dimensions */
+        #define NC_MAX_DIMS    65536    /* max dimensions per file */
+        #define NC_MAX_ATTRS    8192
+        #define NC_MAX_VARS   524288    /* max variables per file */
+        #define NC_MAX_NAME   256
+        #define NC_MAX_VAR_DIMS      8     /* max per variable dimensions */
 
-* Build Netcdf using the following
+* Now, configure using CMake and build:
 
-		mkdir build
-		cd build
-
-		cmake \
-		-DCMAKE_C_COMPILER=mpiicc \
-		-DCMAKE_C_FLAGS="-I/projects/albany/intel5.0/include -xHOST -O3 -no-prec-div -fp-model fast=2" \
-		-DCMAKE_EXE_LINKER_FLAGS="-L/projects/albany/intel5.0/lib -xHOST -O3 -no-prec-div -fp-model fast=2" \
-		-DCMAKE_INSTALL_PREFIX=/projects/albany/intel5.0 \
-		-DENABLE_DAP=OFF -DBUILD_SHARED_LIBS=OFF -DENABLE_FSYNC=OFF -DENABLE_CDMREMOTE=OFF \
-		-DENABLE_DOXYGEN=OFF -DENABLE_NETCDF_4=ON -DCMAKE_BUILD_TYPE=RELEASE -DENABLE_EXAMPLES=OFF \
-		-DENABLE_TESTS=OFF -DCMAKE_SKIP_INSTALL_RPATH=ON \
-		-DHDF5_INCLUDE_DIR=/projects/albany/intel5.0/include \
-		-DHDF5_LIB=/projects/albany/intel5.0/lib/libhdf5.a \
-		-DHDF5_HL_LIB=/projects/albany/intel5.0/lib/libhdf5_hl.a \
-		-DZLIB_INCLUDE_DIRS=/projects/albany/intel5.0/include \
-		-DZLIB_LIBRARY=/projects/albany/intel5.0/lib/libz.a \
-		-DBUILD_UTILITIES=OFF \
-		-DHAVE_FILE_LENGTH_I64=OFF \
-		..
-
-        make -j 4 
+        ./configure CC=mpiicc FC=mpiifort CXX=mpiicpc \
+            CXXFLAGS="-fPIC -I/projects/albany/intel5.0/include -xHOST -O3 -no-prec-div -fp-model fast=2" \
+            CFLAGS="-fPIC -I/projects/albany/intel5.0/include -xHOST -O3 -no-prec-div -fp-model fast=2" \
+            LDFLAGS="-fPIC -L/projects/albany/intel5.0/lib -xHOST -O3 -no-prec-div -fp-model fast=2" \
+            FCFLAGS="-fPIC -I/projects/albany/intel5.0/include -xHOST -O3 -no-prec-div -fp-model fast=2" \
+            --prefix=/projects/albany/intel5.0 --enable-netcdf-4 --disable-dap
+        make -j 8
         make install
 
 ## Building boost

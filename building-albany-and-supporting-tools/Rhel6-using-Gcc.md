@@ -28,46 +28,36 @@ Notes: In this example
 
 ## Building HDF5
 
-* Version 1.8.15-patch1
+* Version 1.8.17
 
-		./configure CC=mpicc FC=mpif90 CXX=mpicxx CXXFLAGS="-fPIC -O3" CFLAGS="-fPIC -O3" FCFLAGS="-fPIC -O3" --enable-parallel --with-zlib=/opt/local -prefix=/usr/local
+        ./configure CC=mpicc FC=mpifort CXX=mpicxx CXXFLAGS="-O3 -fPIC -march=native" \
+         CFLAGS="-O3 -fPIC -march=native" \
+         FCFLAGS="-O3 -fPIC -march=native" --enable-parallel \
+         --with-zlib=/projects/albany --prefix=/projects/albany
         make -j 4
         make install
 
 ## Building Netcdf
 
-* Version 4.3.3.1
+* Version 4.4.0
 
-* Edit the file `include/netcdf.h`. Make the following edits near line 191:
+* Edit the file `include/netcdf.h`. Make the following edits near line 265:
 
-		#define NC_MAX_DIMS    65536    /* max dimensions per file */
-		#define NC_MAX_ATTRS    8192    
-		#define NC_MAX_VARS   524288    /* max variables per file */
-		#define NC_MAX_NAME      256 
-		#define NC_MAX_VAR_DIMS    8    /* max per variable dimensions */
+        #define NC_MAX_DIMS    65536    /* max dimensions per file */
+        #define NC_MAX_ATTRS    8192
+        #define NC_MAX_VARS   524288    /* max variables per file */
+        #define NC_MAX_NAME   256
+        #define NC_MAX_VAR_DIMS      8     /* max per variable dimensions */
 
-* Build Netcdf using the following
+* Now, configure using CMake and build:
 
-		mkdir build
-		cd build
-
-		cmake \
-		-DCMAKE_C_COMPILER=mpicc \
-		-DCMAKE_C_FLAGS="-I/usr/local/include -O3 -fPIC" \
-		-DCMAKE_EXE_LINKER_FLAGS="-L/usr/local/lib -O3 -fPIC" \
-		-DCMAKE_INSTALL_PREFIX=/usr/local \
-		-DENABLE_DAP=OFF -DBUILD_SHARED_LIBS=ON -DENABLE_FSYNC=OFF -DENABLE_CDMREMOTE=OFF \
-		-DENABLE_DOXYGEN=OFF -DENABLE_NETCDF_4=ON -DCMAKE_BUILD_TYPE=RELEASE -DENABLE_EXAMPLES=OFF \
-		-DENABLE_TESTS=OFF -DCMAKE_SKIP_INSTALL_RPATH=ON \
-		-DHDF5_INCLUDE_DIR=/use/local/include \
-		-DHDF5_LIB=/usr/local/lib/libhdf5.a \
-		-DHDF5_HL_LIB=/usr/local/lib/libhdf5_hl.a \
-		-DZLIB_INCLUDE_DIRS=/projects/albany/intel5.0/include \
-		-DZLIB_LIBRARY=/opt/local/lib/libz.a \
-		-DBUILD_UTILITIES=OFF \
-		..
-
-        make -j 4 
+        ./configure CC=mpicc FC=mpifort CXX=mpicxx \
+            CXXFLAGS="-fPIC -I/projects/albany/include -O3 -march=native" \
+            CFLAGS="-fPIC -I/projects/albany/include -O3 -march=native" \
+            LDFLAGS="-fPIC -L/projects/albany/lib -O3 -march=native" \
+            FCFLAGS="-fPIC -I/projects/albany/include -O3 -march=native" \
+            --prefix=/projects/albany --enable-netcdf-4 --disable-dap
+        make -j 8
         make install
 
 ## Building boost
