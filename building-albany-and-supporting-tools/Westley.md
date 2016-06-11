@@ -65,6 +65,18 @@ Build Instructions: Note
 
 Note that the build fails as expected (above website, step (6)). Follow the instructions given to proceed.
 
+## Building parallel-netcdf
+
+* Version 1.7.0
+
+* Configure and build:
+
+		./configure --prefix=/usr/local/mic MPICC=mpiicc MPIF77=mpiifort MPIF90=mpiifort MPICXX=mpiicpc \
+		CXXFLAGS="-O3 -mmic -fopenmp" CFLAGS="-O3 -mmic -fopenmp" \
+		F77FLAGS="-O3 -mmic -fopenmp" F90FLAGS="-O3 -mmic -fopenmp" -host=x86_64-k1om-linux
+        make -j 8 
+        make install
+
 ## Building Netcdf
 
 * Version 4.4.0
@@ -85,7 +97,7 @@ Note that the build fails as expected (above website, step (6)). Follow the inst
             LDFLAGS="-O3 -mmic -fopenmp -L/usr/local/mic/lib" \
             FCFLAGS="-O3 -mmic -fopenmp -I/usr/local/mic/include" -host=x86_64-k1om-linux \
 			--prefix=/usr/local/mic --enable-netcdf-4 --disable-dap --enable-shared=no \
-            --disable-utilities --disable-testsets
+            --disable-utilities --disable-testsets --enable-pnetcdf
         make -j 8
         make install
 
@@ -248,8 +260,12 @@ Note that the build fails as expected (above website, step (6)). Follow the inst
 		    -D BoostAlbLib_LIBRARY_DIRS:PATH=$BOOST_DIR/lib \
 		\
 		    -D TPL_ENABLE_Netcdf:STRING=ON \
+            -D TPL_Netcdf_PARALLEL:BOOL=ON \
 		    -D Netcdf_INCLUDE_DIRS:PATH=$NETCDF/include \
 		    -D TPL_Netcdf_LIBRARIES:FILEPATH="$NETCDF/lib/libnetcdf.a;$HDFDIR/lib/libhdf5_hl.a;$HDFDIR/lib/libhdf5.a;$ZLIB_DIR/lib/libz.a" \
+            -D TPL_ENABLE_Pnetcdf:STRING=ON \
+            -D Pnetcdf_INCLUDE_DIRS:PATH=$NETCDF/include \
+            -D Pnetcdf_LIBRARY_DIRS:PATH=$NETCDF/lib \
 		\
 		    -D TPL_ENABLE_HDF5:STRING=ON \
 		    -D HDF5_INCLUDE_DIRS:PATH=$HDFDIR/include \

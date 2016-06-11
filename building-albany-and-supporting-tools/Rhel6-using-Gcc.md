@@ -36,6 +36,18 @@ Notes: In this example
         make -j 4
         make install
 
+## Building parallel-netcdf
+
+* Version 1.7.0
+
+* Configure and build:
+
+		./configure --prefix=/projects/albany MPICC=mpicc MPIF77=mpifort MPIF90=mpifort MPICXX=mpicxx \
+		CXXFLAGS="-fPIC -O3 -march=native" CFLAGS="-fPIC -O3 -march=native" \
+		F77FLAGS="-fPIC -O3 -march=native" F90FLAGS="-fPIC -O3 -march=native"
+        make -j 8 
+        make install
+
 ## Building Netcdf
 
 * Version 4.4.0
@@ -55,7 +67,7 @@ Notes: In this example
             CFLAGS="-fPIC -I/projects/albany/include -O3 -march=native" \
             LDFLAGS="-fPIC -L/projects/albany/lib -O3 -march=native" \
             FCFLAGS="-fPIC -I/projects/albany/include -O3 -march=native" \
-            --prefix=/projects/albany --enable-netcdf-4 --disable-dap
+            --prefix=/projects/albany --disable-doxygen --enable-netcdf4 --enable-pnetcdf
         make -j 8
         make install
 
