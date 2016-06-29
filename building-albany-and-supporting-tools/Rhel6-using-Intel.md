@@ -1,10 +1,12 @@
 This set of build instructions are for the Albany suite on Rhel6 linux.
 
-The compilers are Intel 15.0, Intel MPI 5.0, and RHEL 6 linux.
+The compilers are Intel 16.0, Intel MPI 5.0, and RHEL 6 linux.
 
 Modules on CEE:
 
 		module load sierra-devel/intel-16.0-intelmpi-5.0
+		module load sierra-mkl/16.0-2016.3.210
+
 
 # Build supporting packages
 
@@ -34,6 +36,19 @@ Notes: In this example
         make -j 4
         make install
 
+## Building parallel-netcdf
+
+* Version 1.7.0
+
+* Configure and build:
+
+		./configure --prefix=/projects/albany/intel5.0 CC=mpiicc F77=mpiifort F90=mpiifort CXX=mpiicpc \
+		CXXFLAGS="-xHOST -O3 -no-prec-div -fp-model fast=2 -fPIC" CFLAGS="-xHOST -O3 -no-prec-div -fp-model fast=2 -fPIC" \
+		FFLAGS="-xHOST -O3 -no-prec-div -fp-model fast=2 -fPIC" FCFLAGS="-xHOST -O3 -no-prec-div -fp-model fast=2 -fPIC" \
+		--with-mpi=/sierra/sntools/SDK/mpi/intel/5.0
+        make -j 8 
+        make install
+
 ## Building Netcdf
 
 * Version 4.4.0
@@ -53,7 +68,7 @@ Notes: In this example
             CFLAGS="-fPIC -I/projects/albany/intel5.0/include -xHOST -O3 -no-prec-div -fp-model fast=2" \
             LDFLAGS="-fPIC -L/projects/albany/intel5.0/lib -xHOST -O3 -no-prec-div -fp-model fast=2" \
             FCFLAGS="-fPIC -I/projects/albany/intel5.0/include -xHOST -O3 -no-prec-div -fp-model fast=2" \
-            --prefix=/projects/albany/intel5.0 --enable-netcdf-4 --disable-dap
+            --prefix=/projects/albany/intel5.0 --enable-netcdf-4 --enable-pnetcdf
         make -j 8
         make install
 
@@ -100,8 +115,8 @@ Notes: In this example
 		make -j 4
 		make install
 
-        cp libmetis/libmetis.a /projects/albany/parmetis-4.0.3/lib
-        cp $metis/include/metis.h /projects/albany/parmetis-4.0.3/include
+        cp libmetis/libmetis.a /projects/albany/intel5.0/parmetis-4.0.3/lib
+        cp $metis/include/metis.h /projects/albany/intel5.0/parmetis-4.0.3/include
 
 ## SuperLU (optional)
 
@@ -109,21 +124,21 @@ Notes: In this example
 
 * Build paths
 
-		mkdir /projects/albany/SuperLU_4.3
-		mkdir /projects/albany/SuperLU_4.3/include
-		mkdir /projects/albany/SuperLU_4.3/lib
+		mkdir /projects/albany/intel5.0/SuperLU_4.3
+		mkdir /projects/albany/intel5.0/SuperLU_4.3/include
+		mkdir /projects/albany/intel5.0/SuperLU_4.3/lib
 
 * Edit `make.inc` for your machine and environment
 
 		PLAT = _linux
-		SuperLUroot = /projects/albany/SuperLU_4.3
+		SuperLUroot = /projects/albany/intel5.0/SuperLU_4.3
 		SUPERLULIB      = $(SuperLUroot)/lib/libsuperlu_4.3.a
 		TMGLIB          = libtmglib.a
-		MKLHOME         = /sierra/sntools/SDK/compilers/intel
+		MKLHOME         = /sierra/sntools/SDK/compilers/intel/composer_xe_2016.3.210
 		BLASDEF     = -DUSE_VENDOR_BLAS
-		BLASLIB     = -L/sierra/sntools/SDK/compilers/intel/composer_xe_2016.3.210/mkl/lib/intel64 -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -lpthread
+		BLASLIB     = -L${MKLHOME}/mkl/lib/intel64 -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -lpthread
 		LIBS        = $(SUPERLULIB) $(BLASLIB)
-		ARCH         = ar
+		ARCH         = xiar
 		ARCHFLAGS    = cr
 		RANLIB       = ranlib
 		CC           = mpiicc 
@@ -140,7 +155,7 @@ Notes: In this example
 
 		make -j 4
 		cd SRC
-		cp *.h /projects/albany/SuperLU_4.3/include		
+		cp *.h /projects/albany/intel5.0/SuperLU_4.3/include		
 
 ## Build HWLOC
 

@@ -10,7 +10,7 @@
 
 [[Building on RHEL6 using gcc|rhel6-using-gcc]]
 
-[[Building on RHEL6 using Intel 15.0|rhel6-using-intel]]
+[[Building on RHEL6 using Intel 16.0|rhel6-using-intel]]
 
 [[Building Tpetra 64bit on Debian using gcc|t64-debian-using-gcc]]
 
