@@ -1,3 +1,5 @@
+Recent instructions were developed for both the environment and building with the release flavor of netcdf. These changes will be implemented below very soon. 
+
 ## Set up your build environment.
 Listing the default modules will give the following:
 
