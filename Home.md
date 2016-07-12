@@ -16,6 +16,6 @@ tasks such as the large deformation of the bracket shown below.
 
 * [[Building Albany and Supporting Tools|building-albany-and-supporting-tools]]
 
-* [[2014 PAALS Tutorial|paalsTutorial2014]]
+* [[2014 PAALS Tutorial|PAALS-Tutorial-2014]]
 
-* [[2015 PAALS Tutorial|paalsTutorial2015]]
+* [[2015 PAALS Tutorial|PAALS-Tutorial-2015]]
