@@ -1,3 +1,20 @@
+# Instructions for 2016
+
+My .soft file looks like this:
+```
+@default
++cmake
++mpiwrapper-bgclang
+```
+The Trilinos configure script used for the tutorials this year is committed to the Albany repository at:
+```
+doc/do-cmake-trilinos-vesta
+```
+The Albany configure script used for the tutorials this year is committed to the Albany repository at:
+```
+doc/do-cmake-albany-vesta
+```
+
 # Instructions for 2015
 
 Add this to your .soft file:
