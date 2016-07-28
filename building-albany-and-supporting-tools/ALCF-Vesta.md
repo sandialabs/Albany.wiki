@@ -4,12 +4,25 @@ My .soft file looks like this:
 ```
 @default
 +cmake
-+mpiwrapper-bgclang
++bgqtoolchain-gcc472
++mpiwrapper-gcc
 ```
+
+Note that the `+bgqtoolchain-gcc472` line does not appear to set the toolchain, so I also placed the line:
+```
+soft add +bgqtoolchain-gcc472
+```
+in my `.bash_profile`
+
+## Building Trilinos
+
 The Trilinos configure script used for the tutorials this year is committed to the Albany repository at:
 ```
 doc/do-cmake-trilinos-vesta
 ```
+
+## Building Albany
+
 The Albany configure script used for the tutorials this year is committed to the Albany repository at:
 ```
 doc/do-cmake-albany-vesta
