@@ -21,7 +21,7 @@ The Trilinos configure script used for the tutorials this year is committed to t
 doc/do-cmake-trilinos-vesta
 ```
 
-Note that this build uses LAPACK 3.6.1. This version has depricated the calls `dggsvd` and `sggsvd`. Please edit the Trilinos
+Note that this build uses LAPACK 3.6.1. This version has deprecated the calls `dggsvd` and `sggsvd`. Please edit the Trilinos
 file `packages/epetra/src/Epetra_LAPACK_wrappers.h` and change the lines:
 ```
 #define DGGSVD_F77  F77_BLAS_MANGLE(dggsvd3,DGGSVD3)
