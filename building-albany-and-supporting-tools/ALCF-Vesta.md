@@ -21,12 +21,35 @@ The Trilinos configure script used for the tutorials this year is committed to t
 doc/do-cmake-trilinos-vesta
 ```
 
+Note that this build uses LAPACK 3.6.1. This version has depricated the calls `dggsvd` and `sggsvd`. Please edit the Trilinos
+file `packages/epetra/src/Epetra_LAPACK_wrappers.h` and change the lines:
+```
+#define DGGSVD_F77  F77_BLAS_MANGLE(dggsvd3,DGGSVD3)
+#define SGGSVD_F77  F77_BLAS_MANGLE(sggsvd3,SGGSVD3)
+```
+
 ## Building Albany
 
 The Albany configure script used for the tutorials this year is committed to the Albany repository at:
 ```
 doc/do-cmake-albany-vesta
 ```
+
+## Running the Albany regression test suite
+
+* Note that the above Albany configure script also sets up ctest to run the regression suite on BG/Q, employing the script 
+`/projects/FASTMath/ATPESC-2016/installs/albany/bin/run_Albany` to dispatch each parallel test to the compute nodes while 
+ctest itself runs on the frontend node. From the build directory on the frontend node, typing
+
+		qsub -A ATPESC16_Instructors -n 4 -t 60 --mode script /projects/FASTMath/ATPESC-2016/installs/albany/bin/reserve.sh
+		qstat
+
+* Get the blockid info from qstat, and now run ctest
+
+		export MPIEXEC_BLOCKID=VST-02400-13511-32
+		ctest
+
+* will run the regression suite in this manner. Note also that all the usual ctest options apply to this command.
 
 # Instructions for 2015
 
