@@ -19,3 +19,5 @@ tasks such as the large deformation of the bracket shown below.
 * [[2014 PAALS Tutorial|PAALS-Tutorial-2014]]
 
 * [[2015 PAALS Tutorial|PAALS-Tutorial-2015]]
+
+* [[2016 PAALS Tutorial|PAALS-Tutorial-2016]]
