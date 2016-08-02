@@ -1,8 +1,8 @@
-[[Exercise 1|PAALS-Tutorial-2014#exercise-1---partitioning]]
+[[Exercise 1|PAALS-Tutorial-2016#exercise-1---partitioning]]
 
-[[Exercise 2|PAALS-Tutorial-2014#exercise-2---optional---mesh-visualization]]
+[[Exercise 2|PAALS-Tutorial-2016#exercise-2-optional---mesh-visualization]]
 
-[[Exercise 3|PAALS-Tutorial-2014#exercise-4---weld-failure-motivation-for-the-use-of-mesh-adaptation]]
+[[Exercise 3|PAALS-Tutorial-2016#exercise-3---adaptive-ice-sheet-flow]]
 
-[[Additional References|PAALS-Tutorial-2014#additional-references]]
+[[Additional References|PAALS-Tutorial-2016#additional-references]]
 
