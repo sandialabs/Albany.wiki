@@ -57,9 +57,9 @@ qsub -A ATPESC2016 -q training -O ptnParma -n 2 --mode c16 --proccount 32 -t 10 
 ## Exercise 2 - *Optional* - Mesh Visualization
 * Download ParaView
   * Download [ParaView]
-  * Transfer the <code>*vtu</code> files to your machine 
+  * Transfer the <code>32viz</code> directory to your machine 
   * Load the mesh
-    * Select the folder icon in the top left then browse to your home directory and select the <code>pvtu</code> file.  
+    * Select the folder icon in the top left then browse to the <code>32viz</code> directory and select the <code>32viz.pvtu</code> file.  
     * Click 'Apply' to render. 
     * Select 'Surface With Edges' as shown. <table><caption align="bottom">Enabling edge rendering in Paraview.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/showEdges.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/showEdges.png"></a></td></tr></table> 
     * Select 'apf_parts' to color the mesh elements by their part id. <table><caption align="bottom">Enabling part id coloring in Paraview.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/colorParts.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/colorParts.png"></a></td></tr></table> 
