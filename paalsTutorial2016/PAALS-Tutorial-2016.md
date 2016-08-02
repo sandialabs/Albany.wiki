@@ -54,7 +54,16 @@ qsub -A ATPESC2016 -q training -O ptnParma -n 2 --mode c16 --proccount 32 -t 10 
   * _Optional_ - Run <code>ptnParma_nothread</code> with the <code>partitionMethod</code> set to 'pmetis' and examine the results.  How much longer did partitioning take (look for output lines 'planned Zoltan split factor' and 'elapsed migration time')?  How does the partition quality compare to RIB?
   * _Optional_ - Generate <code>*vtu</code> files via the <code>render</code> tool using the command <code>mkdir vtu; qsub -A ATPESC2016 -q training -O render -n 2 --mode c16 --proccount 32 -t 10 ./render greenland-4km-tri-bdry.dmg bz2:32/ 32viz</code> and visualize them following the steps described in Exercise 3.  Note the differences in shape and connectedness between the initial partition and the RIB+ParMA partition.
 
-## Exercise 2 (Optional) - Mesh Visualization
+## Exercise 2 - *Optional* - Mesh Visualization
+* Download ParaView
+  * Download [ParaView]
+  * Transfer the <code>*vtu</code> files to your machine 
+  * Load the mesh
+    * Select the folder icon in the top left then browse to your home directory and select the <code>pvtu</code> file.  
+    * Click 'Apply' to render. 
+    * Select 'Surface With Edges' as shown. <table><caption align="bottom">Enabling edge rendering in Paraview.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/showEdges.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/showEdges.png"></a></td></tr></table> 
+    * Select 'apf_parts' to color the mesh elements by their part id. <table><caption align="bottom">Enabling part id coloring in Paraview.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/colorParts.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/colorParts.png"></a></td></tr></table> 
+    * Click 'Apply' to render. 
 
 ## Exercise 3 - Adaptive Ice Sheet Flow
 
