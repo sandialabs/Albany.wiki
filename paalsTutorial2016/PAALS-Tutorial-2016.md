@@ -17,7 +17,7 @@
 
 
 ## Exercise 1 - Partitioning
-<table align="right"><caption align="bottom">Partition of 13 million element mesh of upright model from 128 parts (left; parts 0-15 shown) to 512 parts (middle and right; parts 0-63 shown) using Zoltan's interface to ParMETIS.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"></a></td><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64.png"></a></td><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64noMdl.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64noMdl.png"></a></td></tr></table>
+<table align="right"><caption align="bottom">Partition of 100 thousand element mesh of Greenland to 32 parts (left; parts 0-15 shown) (middle and right; parts 0-63 shown) using Zoltan's interface to ParMETIS.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"></a></td><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64.png"></a></td><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64noMdl.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64noMdl.png"></a></td></tr></table>
 * Demonstrates
   * SCOREC API interfacing with Zoltan to control mesh partitioning
   * SCOREC ParMA diffusive partition improvement
@@ -29,33 +29,34 @@
     * [Recursive Inertial Bisection (RIB)]
     * [Unstructured mesh based diffusive improvement (ParMA)]
 * Source code
-  * <code>/projects/FASTMath/ATPESC-2015/install/pumi/src/ptnParma_nothread.cc</code>
+  * <code>/projects/FASTMath/ATPESC-2016/install/pumi/src/test/ptnParma.cc</code>
 * Executing the example
   * Execution time: ~5 mins
-  * Number of cores: 512
-  * Number of nodes: 16
+  * Number of cores: 32
+  * Number of nodes: 2
   * Setup
 
 ```
 cd $HOME/paals
-cp -r /projects/FASTMath/ATPESC-2015/examples/paals/ex3 .
-cd ex3
-tar xzf 13M.tar.gz
+cp -r /projects/FASTMath/ATPESC-2016/examples/paals/ex1 .
+cd ex1
 ```
 
   * Run the partitioning tools and write mesh (<code>*smb</code>) files.
     * The arguments are `model` `inputMesh` `outputMesh` `partitionFactor` `partitionMethod` `partitionApproach` `doLocalPartitioning`
 ```
-qsub -A ATPESC2015 -q ATPESC2015 -O ptnParma -n 16 --mode c32 --proccount 512 -t 20 ./ptnParma_nothread upright.smd 13M/ 13M512p/ 4 rib reptn 0
+qsub -A ATPESC2016 -q training -O ptnParma -n 2 --mode c16 --proccount 32 -t 10 ./ptnParma greenland-4km-tri-bdry.dmg greenland-4km-tri-bdry.smb bz2:32/ 32 rib reptn 0
 ```
 * Examining results
   * Compare <code>ptnParma.output</code> to <code>out/out.txt</code>.
-  * Partition quality statistics are output for the initial, RIB, final ParMA partition; respectively marked with 'Initial', 'afterSplit', and 'final'.  After RIB the number of disconnected components (<code>disconnected \<max avg\></code>) increases, indicating degraded part connectivity, but the vertex and element imbalance (the first and forth value on the line <code>entity imbalance \<v e f r\></code>) has decreased from 130%(2.30) to 34%(1.34) and 175%(2.75) to perfectly balanced(1.00), respectively.  After ParMA improvement the average number of disconnected components per part is reduced from 4.8 to 0.316, entity imbalances are at most 6%(1.06), and the total number of vertices in the mesh (the first value on the line <code>weighted vtx \<tot max min avg\></code>) is reduced by 0.6%.
+  * Partition quality statistics are output for the initial, RIB, final ParMA partition; respectively marked with 'Initial', 'afterSplit', and 'final'.  After RIB the vertex imbalance (the first value on the line <code>entity imbalance \<v e f r\></code>) is 14%(1.14) and the elements are perfectly balanced (the last value on the <code>entity imbalance \<v e f r\></code> line). After ParMA improvement entity imbalances are at most 5%(1.05), and the total number of vertices in the mesh (the first value on the line <code>weighted vtx \<tot max min avg\></code>) is reduced slightly.
   * Bonus question ( a cookie will be mailed to your home address if you can answer this... maybe ).  How can the total number of vertices change after partitioning?  Hint: think about the common/shared boundary of the parts.
   * _Optional_ - Run <code>ptnParma_nothread</code> with the <code>partitionMethod</code> set to 'pmetis' and examine the results.  How much longer did partitioning take (look for output lines 'planned Zoltan split factor' and 'elapsed migration time')?  How does the partition quality compare to RIB?
-  * _Optional_ - Generate <code>*vtu</code> files via the <code>render</code> tool using the command <code>mkdir vtu; qsub -A ATPESC2015 -q ATPESC2015 -O render -n 16 --mode c32 --proccount 512 -t 20 ./render upright.smd 13M512p/ vtu/13M512p</code> and visualize them following the steps described in Exercise 2.  Note the differences in shape and connectedness between the initial partition and the RIB+ParMA partition.
+  * _Optional_ - Generate <code>*vtu</code> files via the <code>render</code> tool using the command <code>mkdir vtu; qsub -A ATPESC2016 -q training -O render -n 2 --mode c16 --proccount 32 -t 10 ./render greenland-4km-tri-bdry.dmg bz2:32/ 32viz</code> and visualize them following the steps described in Exercise 3.  Note the differences in shape and connectedness between the initial partition and the RIB+ParMA partition.
 
-## Exercise 2 - Adaptive Ice Sheet Flow
+## Exercise 3 (Optional) - Mesh Visualization
+
+## Exercise 4 - Adaptive Ice Sheet Flow
 
 <table align="right">
 <caption align="bottom">Heating of the can drives a decomposition process that pressurizes the can.</caption>
