@@ -1,6 +1,7 @@
-[[Exercise 1|PAALS-Tutorial-2016#exercise-1---partitioning]]
+[Exercise 1](https://github.com/gahansen/Albany/wiki/PAALS-Tutorial-2016#exercise-1---partitioning)
 
-[[Exercise 2|PAALS-Tutorial-2016#exercise-2---adaptive-ice-sheet-flow]]
+[Exercise 2](https://github.com/gahansen/Albany/wiki/PAALS-Tutorial-2016#exercise-2---optional---mesh-visualization)
 
-[[Additional References|PAALS-Tutorial-2016#additional-references]]
+[Exercise 3](https://github.com/gahansen/Albany/wiki/PAALS-Tutorial-2016#exercise-3---adaptive-ice-sheet-flow)
 
+[Additional References](https://github.com/gahansen/Albany/wiki/PAALS-Tutorial-2016#additional-references)
