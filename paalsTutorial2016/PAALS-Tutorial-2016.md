@@ -54,9 +54,9 @@ qsub -A ATPESC2016 -q training -O ptnParma -n 2 --mode c16 --proccount 32 -t 10 
   * _Optional_ - Run <code>ptnParma_nothread</code> with the <code>partitionMethod</code> set to 'pmetis' and examine the results.  How much longer did partitioning take (look for output lines 'planned Zoltan split factor' and 'elapsed migration time')?  How does the partition quality compare to RIB?
   * _Optional_ - Generate <code>*vtu</code> files via the <code>render</code> tool using the command <code>mkdir vtu; qsub -A ATPESC2016 -q training -O render -n 2 --mode c16 --proccount 32 -t 10 ./render greenland-4km-tri-bdry.dmg bz2:32/ 32viz</code> and visualize them following the steps described in Exercise 3.  Note the differences in shape and connectedness between the initial partition and the RIB+ParMA partition.
 
-## Exercise 3 (Optional) - Mesh Visualization
+## Exercise 2 (Optional) - Mesh Visualization
 
-## Exercise 4 - Adaptive Ice Sheet Flow
+## Exercise 3 - Adaptive Ice Sheet Flow
 
 <table align="right">
 <caption align="bottom">Heating of the can drives a decomposition process that pressurizes the can.</caption>
