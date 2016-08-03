@@ -151,10 +151,17 @@ qsub -A ATPESC2015 -q ATPESC2015 -O albany -n 4 -t 59 --mode c16 ./AlbanyT Mecha
 * Examining results
 
 <table align="right">
-<caption align="bottom">Heating and pressurization drives an evolution of stress in the root of the weld.</caption>
+<caption align="bottom">Detail of ice velocity magnitude in Ryder glacier (North coast). Left: before grid adaptation. Right: after grid adaptation. Bottom is same of top but the grid is shown.</caption>
 <tr><td>
-<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/CanStress.png"><img width=600 align="right" 
-src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/CanStress.png"></a>
+<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/ryder_glacier.png"><img width=600 align="right" 
+src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/ryder_glacier.png"></a>
+</td></tr></table> 
+
+<table align="right">
+<caption align="bottom">Detail of ice velocity magnitude in Nioghalvfjerdsfjorden stream (East coast). Left: before grid adaptation. Right: after grid adaptation. Bottom is same of top but the grid is shown.</caption>
+<tr><td>
+<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/nioghalvfjerdsfjorden.png"><img width=600 align="right" 
+src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/nioghalvfjerdsfjorden.png"></a>
 </td></tr></table> 
 
   * The above shows the final time value of the can deformation sequence, with the "warp based on displacements" function
