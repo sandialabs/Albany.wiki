@@ -17,7 +17,7 @@
 
 
 ## Exercise 1 - Partitioning
-<table align="right"><caption align="bottom">Partition of 100,000 element mesh of Greenland to 32 parts (left; parts 0-15 shown) (middle and right; parts 0-63 shown) using Zoltan's interface to ParMETIS.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/pmetis.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/pmetis.png"></a></td><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/rib.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/rib.png"></a></td></tr></table>
+<table align="right"><caption align="bottom">Partition of 100,000 element mesh of Greenland to 16 parts (left; parts 0-15 shown) (middle and right; parts 0-63 shown) using Zoltan's interface to ParMETIS.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/pmetis.png"><img width=300 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/pmetis.png"></a></td><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/rib.png"><img width=300 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/rib.png"></a></td></tr></table>
 * Demonstrates
   * SCOREC API interfacing with Zoltan to control mesh partitioning
   * SCOREC ParMA diffusive partition improvement
