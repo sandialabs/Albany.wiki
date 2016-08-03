@@ -91,7 +91,7 @@ src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/greenland_field
     * Stress-free condition at top and lateral surface.
     * At the bed, shear stress tensor equals the basal friction field times the ice velocity.
   * Non Newtonian rheology
-    * Ice viscosity depends non-linearly on the effective strain rate tensor and on temperature. 
+    * Ice viscosity depends non-linearly on the temperature. 
     * Ice Density: 910 kg/m^3
     * Gravity: 9.81 m/s^2
     * Temperature field is given. Temperature at the top surface is shown in Figure. The Temperature at the bottom is close to 273 K.
@@ -128,15 +128,15 @@ src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/greenland_field
 mkdir $HOME/paals
 mkdir $HOME/paals/ex4
 cd $HOME/paals
-cp /projects/FASTMath/ATPESC-2016/examples/paals/ex4/mesh.tar.gz ex4
+cp /projects/FASTMath/ATPESC-2016/examples/paals/ex4/mesh.tar ex4
 ln -s /projects/FASTMath/ATPESC-2016/install/Albany/bin/AlbanyT ex4
 cd ex4
-tar xf mesh.tar.gz
+tar xf mesh.tar
 ```
 
   * Run PAALS
 ```
-qsub -A ATPESC2015 -q ATPESC2015 -O albany -n 4 -t 59 --mode c16 ./AlbanyT MechanicsWithTemperatureT.xml
+qsub -A ATPESC2015 -q ATPESC2015 -O albany -n 32 -t 59 --mode c16 ./AlbanyT input_greenland.xml
 ```
 * Examining results
 
