@@ -55,8 +55,6 @@ qsub -A ATPESC2016 -q training -O ptnParma-pmetis -n 2 --mode c16 --proccount 32
   * _Optional_ - Run <code>ptnParma</code> with the <code>partitionMethod</code> set to 'rib' and examine the results:  <code>qsub -A ATPESC2016 -q training -O ptnParma-rib -n 2 --mode c16 --proccount 32 -t 10 ./ptnParma greenland-4km-tri-bdry.dmg greenland-4km-tri-bdry-2D.smb bz2:32rib/ 32 rib reptn 0</code>.  How does the partition quality compare to ParMETIS?
 
 ## Exercise 2 - *Optional* - Mesh Visualization
-* Generate <code>*vtu</code> files via the <code>render</code> tool using the following command 
-  * <code>qsub -A ATPESC2016 -q training -O render-pmetis -n 2 --mode c16 --proccount 32 -t 10 ./render greenland-4km-tri-bdry.dmg bz2:32pmetis/ 32pmetis-viz</code>
 * Download ParaView
   * Download [ParaView]
   * Transfer the <code>32pmetis-viz</code> directory to your machine 
