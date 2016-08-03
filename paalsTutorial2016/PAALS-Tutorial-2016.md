@@ -26,7 +26,7 @@
     * [Zoltan]
     * [ParMA]
   * Algorithms
-    * [ParMetis]
+    * [ParMetis] [Multi-level graph partitioning]
     * [Recursive Inertial Bisection (RIB)]
     * [Unstructured mesh based diffusive improvement (ParMA)]
 * Source code
