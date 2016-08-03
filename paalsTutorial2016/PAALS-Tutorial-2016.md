@@ -70,7 +70,7 @@ The above steps can be repeated for the <code>final-rib</code> partition.
 <table align="right">
 <caption align="bottom">Heating of the can drives a decomposition process that pressurizes the can.</caption>
 <tr><td>
-<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/CanTemp.png"><img width=600 align="right" 
+<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/greenland_vel_noadapt_and_grid.png"><img width=600 align="right" 
 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/CanTemp.png"></a>
 </td></tr></table> 
 
