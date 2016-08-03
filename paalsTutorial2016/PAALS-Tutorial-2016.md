@@ -82,33 +82,25 @@ src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/greenland_vel_n
 src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/greenland_fields.png"></a>
 </td></tr></table> 
 
-* Background: The above figure shows the can near thermal equilibrium at 700 K. The can starts at room
-temperature and is heated in a fire. As the heating proceeds, material within the can decomposes and pressurizes
-the can. The thin wall deforms under pressure and stresses the weld at the top, where the can wall is welded to
-the lid.
-* Question: Do stresses in the weld reach the point of causing the weld to fail and vent the contents of the
-can into the atmosphere?
+* Background: The above figure shows the magnitude of the ice velocity of Greenland ice sheet. Ice velocity is essential to determine ice sheet dynamics. In particular we need to accurately compute high velocity in ice streams because they impact how much ice is discharged into the ocean.
+* Question: Is the mesh fine enough to accurately model high velocities? Where you expect the mesh should be refined to accurately simulate the velocity? 
 
 * Problem Description
-  * Can geometry
+  * Ice sheet geometry
   * Initial conditions:
     * Uniform temperature of 300 K
     * Zero stress state, all displacements set to zero, zero traction and pressure
   * Boundary conditions:
-    * Top of lid: Zero x,y, and z displacement
-    * Center of can: Symmetry condition of zero axial displacement
+    * Stress-free condition at top and lateral surface.
+    * At the bed, shear stress tensor equals the basal friction field times the ice velocity.
     * Can bottom: Temperature starts at 300 K and ramps up to 800 K
     * Can pressure: Begins at 0 and stops at 160 MPa - developed by heat driven chemical
       decomposition of can contents
-  * Linear elastic mechanics (thermo-elasticity)
-    * Elastic Modulus: 170.3 GPa
-      * Linear temperature coefficient: -0.01
-    * Poisson's Ratio: 0.32
-    * Thermal Conductivity: 45.0
-    * Density: 7920
-    * Thermal transient coefficient: 1.0
-    * Thermal expansion coefficient: 1.0e-05
-    * Heat capacity: 500.0
+  * Non Newtonian rheology
+    * Ice viscosity depends non-linearly on the effective strain rate tensor and on temperature. 
+    * Ice Density: 910 kg/m^3
+    * Gravity: 9.81 m/s^2
+    * Temperature field shown in Figure.
 * Demonstrates
   * PAALS adaptive loop driven by complex thermoelastic physics
   * Superconvergent patch recovery based error indicator driven adaptation, based on Cauchy stresses (Zienkiewicz-Zhu)
