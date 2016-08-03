@@ -57,15 +57,15 @@ qsub -A ATPESC2016 -q training -O ptnParma-pmetis -n 2 --mode c16 --proccount 32
 ## Exercise 2 - *Optional* - Mesh Visualization
 * Download ParaView
   * Download [ParaView]
-  * Transfer the <code>32pmetis-viz</code> directory to your machine 
+  * Transfer the <code>final-pmetis</code> directory to your machine 
   * Load the mesh
-    * Select the folder icon in the top left then browse to the <code>32pmetis-viz</code> directory and select the <code>32pmetis-viz.pvtu</code> file.  
+    * Select the folder icon in the top left then browse to the <code>final-pmetis</code> directory and select the <code>final-pmetis.pvtu</code> file.  
     * Click 'Apply' to render. 
     * Select 'Surface With Edges' as shown. <table><caption align="bottom">Enabling edge rendering in Paraview.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/showEdges.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/showEdges.png"></a></td></tr></table> 
     * Select 'apf_parts' to color the mesh elements by their part id. <table><caption align="bottom">Enabling part id coloring in Paraview.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/colorParts.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/colorParts.png"></a></td></tr></table> 
     * Click 'Apply' to render. 
 
-The above steps can be repeated for the <code>32rib</code> partition.
+The above steps can be repeated for the <code>final-rib</code> partition.
 
 ## Exercise 3 - Adaptive Ice Sheet Flow
 
