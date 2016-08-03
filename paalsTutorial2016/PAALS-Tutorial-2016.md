@@ -97,12 +97,15 @@ src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/greenland_field
     * Temperature field is given. Temperature at the top surface is shown in Figure. The Temperature at the bottom is close to 273 K.
   * Solver: Newton method (NOX) is used for addressing the nonlinearities, while the linear systems are solved with GMRES prconditioned by Additive Schwartz with ILUT factorzation on each processor. 
 * Demonstrates
-  * PAALS adaptive loop driven by complex thermoelastic physics
-  * Superconvergent patch recovery based error indicator driven adaptation, based on Cauchy stresses (Zienkiewicz-Zhu)
+  * PAALS adaptive loop driven by ice velocity
   * Software
     * [PAALS]
       * [Albany]
         * [Trilinos]
+          * [LOCA]
+          * [NOX] 
+          * [BELOS]
+          * [Ifpack2]
       * [SCOREC]
         * [MeshAdapt]
         * [ParMA]
@@ -112,21 +115,21 @@ src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/greenland_field
     * General mesh adaptation
     * SPR based error estimation
 * Example data files
-  * Executable: <code>/projects/FASTMath/ATPESC-2015/examples/paals/ex4/AlbanyT</code>
-  * Input files: <code>/projects/FASTMath/ATPESC-2015/examples/paals/ex4/</code>
-  * Output files: <code>/projects/FASTMath/ATPESC-2015/examples/paals/ex4/out/</code>
+  * Executable: <code>/projects/FASTMath/ATPESC-2016/examples/paals/ex4/AlbanyT</code>
+  * Input files: <code>/projects/FASTMath/ATPESC-2016/examples/paals/ex4/</code>
+  * Output files: <code>/projects/FASTMath/ATPESC-2016/examples/paals/ex4/out/</code>
 * Executing the example
-  * Execution time: 30 mins 
-  * Number of cores: 64
-  * Number of nodes: 4
-  * Setup:
+  * Execution time: ?? mins 
+  * Number of cores: 32
+  * Number of nodes: 2  
+* Setup:
 
 ```
 mkdir $HOME/paals
 mkdir $HOME/paals/ex4
 cd $HOME/paals
-cp /projects/FASTMath/ATPESC-2015/examples/paals/ex4/mesh.tar.gz ex4
-ln -s /projects/FASTMath/ATPESC-2015/install/Albany/bin/AlbanyT ex4
+cp /projects/FASTMath/ATPESC-2016/examples/paals/ex4/mesh.tar.gz ex4
+ln -s /projects/FASTMath/ATPESC-2016/install/Albany/bin/AlbanyT ex4
 cd ex4
 tar xf mesh.tar.gz
 ```
