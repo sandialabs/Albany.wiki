@@ -68,10 +68,18 @@ The above steps can be repeated for the <code>final-rib</code> partition.
 ## Exercise 3 - Adaptive Ice Sheet Flow
 
 <table align="right">
-<caption align="bottom">Heating of the can drives a decomposition process that pressurizes the can.</caption>
+<caption align="bottom">Magnitude of ice velocity. Left: 3D rendering of Greenland ice sheet with vertical coordinate scaled by a factor of 70. Right: top surface of Greenland ice sheet showing the grid.</caption>
 <tr><td>
 <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/greenland_vel_noadapt_and_grid.png"><img width=600 align="right" 
 src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/greenland_vel_noadapt_and_grid.png"></a>
+</td></tr></table> 
+
+
+<table align="right">
+<caption align="bottom"> Left: ice temperature at the top surface. Right: basal friction field at the ice sheet bed.</caption>
+<tr><td>
+<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/greenland_fields.png"><img width=600 align="right" 
+src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/greenland_fields.png"></a>
 </td></tr></table> 
 
 * Background: The above figure shows the can near thermal equilibrium at 700 K. The can starts at room
