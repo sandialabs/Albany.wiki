@@ -154,50 +154,16 @@ src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/ryder_glacier.p
 src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/nioghalvfjerdsfjorden.png"></a>
 </td></tr></table> 
 
-  * The above shows the final time value of the can deformation sequence, with the "warp based on displacements" function
-    in Paraview. We are also plotting the projected nodal value of Cauchy stress at the indicated node over time in the
-    diagram shown to the right. Note that in a mechanics calculation, the Cauchy stress is an integration point quantity,
-    which is intrinsic to the finite element being examined. Most visualization packages will show such data as an element 
-    variable, which produces uneven coloration in the image. Here, we use L2 projection to cast the integration point values
-    of Cauchy stress as node field values, which are rendered in Paraview. 
+  * The above shows a comparison between the solution and the grid before the adaptation and after the adaptation around two ice streams, the . Although for the Ryder glacier and the Nioghalvfjerdsfjorden stream.
+Although the differences are not big for this simple steady problem, it is noticeable that the ice streams are more defined in the refined mesh. Also, it is clear that the mesh is refined close to the regions with ice velocity, corresponding roughly to the regions with the highest gradient of the velocity.
+  * Question: What happens if you try to modify the Error Bound value in the Adaptation sub-list of the input_greenland.xml file? Try values between 0.01 and 0.5. 
 
-<table align="right">
-<caption align="bottom">Cauchy stress evolution within the can as the decompositio process increases the internal pressure.
-</caption>
-<tr><td>
-<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/Cauchy.gif"><img width=600 align="right" 
-src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/Cauchy.gif"></a>
-</td></tr></table> 
 
-  * The movie above shows the time evolution of the wall displacement (again "warp" is active in Paraview), with the surface 
-    colored base on L2 projected Cauchy stress.
+ 
 
-<table align="right">
-<caption align="bottom">Cauchy stress concentration near the weld root.</caption>
-<tr><td>
-<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/closeup.png"><img width=600 align="right" 
-src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/closeup.png"></a>
-</td></tr></table> 
 
-  * The above is a static closeup of the Cauchy stress near the root of the weld. The weld will fail if the stress
-    near an imperfection is high enough to initiate a fracture in the weld region.
 
-<table align="right">
-<caption align="bottom">Temperature profile in the can near during the heating process.</caption>
-<tr><td>
-<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/Temp.gif"><img width=600 align="right" 
-src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/Temp.gif"></a>
-</td></tr></table> 
 
-  * The temperature profile shows the heating of the can from the initial condition of 300 K. The temperature increase
-    drives a chemical decomposition process that pressurizes the can and deforms the can wall. The elevated temperature
-    decreases the elastic modulus of the material in the weld which makes it less resistant to the deformation process that is
-    underway. However, it also makes the material less brittle; the overall effect of the elevated temperature is hard to
-    understand intuitively. Predicting what will actually happen requires experimentation or multiphysics analysis like
-    we have just undertaken here. Mesh adaptation allows us to manage the spatial discretization error of the simulation
-    as it evolves.
-
-  * The Albany multiphysics code is open source, and is available at http://gahansen.github.io/Albany
 
 
 ## Additional References
