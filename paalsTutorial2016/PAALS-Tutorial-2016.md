@@ -36,18 +36,16 @@
   * Number of cores: 32
   * Number of nodes: 2
   * Setup
-
-```
-cd $HOME/paals
-cp -r /projects/FASTMath/ATPESC-2016/examples/paals/ex1 .
-cd ex1
-```
-
+  ```
+  cd $HOME/paals
+  cp -r /projects/FASTMath/ATPESC-2016/examples/paals/ex1 .
+  cd ex1
+  ```
   * Run the partitioning tools and write mesh (<code>*smb</code>) files.
     * The arguments are `model` `inputMesh` `outputMesh` `partitionFactor` `partitionMethod` `partitionApproach` `doLocalPartitioning`
-```
-qsub -A ATPESC2016 -q training -O ptnParma-pmetis -n 2 --mode c16 --proccount 32 -t 10 ./ptnParma greenland-4km-tri-bdry.dmg greenland-4km-tri-bdry-2D.smb bz2:32pmetis/ 32 pmetis reptn 0
-```
+  ```
+  qsub -A ATPESC2016 -q training -O ptnParma-pmetis -n 2 --mode c16 --proccount 32 -t 10 ./ptnParma greenland-    4km-tri-bdry.dmg greenland-4km-tri-bdry-2D.smb bz2:32pmetis/ 32 pmetis reptn 0
+  ```
 * Examining results
   * Compare <code>ptnParma.output</code> to <code>out/out.txt</code>.
   * Partition quality statistics are output for the initial, ParMETIS graph, and final ParMA partition; respectively marked with 'Initial', 'afterSplit', and 'final'.  After ParMETIS the vertex imbalance (the first value on the line <code>entity imbalance \<v e f r\></code>) is 11%(1.11) and the faces are perfectly balanced (the second to last value on the <code>entity imbalance \<v e f r\></code> line). After ParMA improvement entity imbalances are at most 5%(1.05), and the total number of vertices in the mesh (the first value on the line <code>weighted vtx \<tot max min avg\></code>) is increased by less than one percent.
