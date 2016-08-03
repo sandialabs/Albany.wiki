@@ -46,25 +46,28 @@ cd ex1
   * Run the partitioning tools and write mesh (<code>*smb</code>) files.
     * The arguments are `model` `inputMesh` `outputMesh` `partitionFactor` `partitionMethod` `partitionApproach` `doLocalPartitioning`
 ```
-qsub -A ATPESC2016 -q training -O ptnParma -n 2 --mode c16 --proccount 32 -t 10 ./ptnParma greenland-4km-tri-bdry.dmg greenland-4km-tri-bdry-2D.smb bz2:32/ 32 pmetis reptn 0
+qsub -A ATPESC2016 -q training -O ptnParma-pmetis -n 2 --mode c16 --proccount 32 -t 10 ./ptnParma greenland-4km-tri-bdry.dmg greenland-4km-tri-bdry-2D.smb bz2:32pmetis/ 32 pmetis reptn 0
 ```
 * Examining results
   * Compare <code>ptnParma.output</code> to <code>out/out.txt</code>.
   * Partition quality statistics are output for the initial, ParMETIS graph, and final ParMA partition; respectively marked with 'Initial', 'afterSplit', and 'final'.  After ParMETIS the vertex imbalance (the first value on the line <code>entity imbalance \<v e f r\></code>) is 11%(1.11) and the faces are perfectly balanced (the second to last value on the <code>entity imbalance \<v e f r\></code> line). After ParMA improvement entity imbalances are at most 5%(1.05), and the total number of vertices in the mesh (the first value on the line <code>weighted vtx \<tot max min avg\></code>) is increased by less than one percent.
   * Bonus question ( a cookie will be mailed to your home address if you can answer this... maybe ).  How can the total number of vertices change after partitioning?  Hint: think about the common/shared boundary of the parts.
-  * _Optional_ - Run <code>ptnParma</code> with the <code>partitionMethod</code> set to 'rib' and examine the results.  How much longer did partitioning take (look for output lines 'planned Zoltan split factor' and 'elapsed migration time')?  How does the partition quality compare to ParMETIS?
-  * _Optional_ - Generate <code>*vtu</code> files via the <code>render</code> tool using the command <code>mkdir vtu; qsub -A ATPESC2016 -q training -O render -n 2 --mode c16 --proccount 32 -t 10 ./render greenland-4km-tri-bdry.dmg bz2:32/ 32viz</code> and visualize them following the steps described in Exercise 3.  Note the differences in shape and connectedness between the initial partition and the ParMETIS+ParMA partition.
+  * _Optional_ - Run <code>ptnParma</code> with the <code>partitionMethod</code> set to 'rib' and examine the results:  <code>qsub -A ATPESC2016 -q training -O ptnParma-rib -n 2 --mode c16 --proccount 32 -t 10 ./ptnParma greenland-4km-tri-bdry.dmg greenland-4km-tri-bdry-2D.smb bz2:32rib/ 32 rib reptn 0</code>.  How does the partition quality compare to ParMETIS?
 
 ## Exercise 2 - *Optional* - Mesh Visualization
+* Generate <code>*vtu</code> files via the <code>render</code> tool using the following command 
+  * <code>qsub -A ATPESC2016 -q training -O render-pmetis -n 2 --mode c16 --proccount 32 -t 10 ./render greenland-4km-tri-bdry.dmg bz2:32pmetis/ 32pmetis-viz</code>
 * Download ParaView
   * Download [ParaView]
-  * Transfer the <code>32viz</code> directory to your machine 
+  * Transfer the <code>32pmetis-viz</code> directory to your machine 
   * Load the mesh
-    * Select the folder icon in the top left then browse to the <code>32viz</code> directory and select the <code>32viz.pvtu</code> file.  
+    * Select the folder icon in the top left then browse to the <code>32pmetis-viz</code> directory and select the <code>32pmetis-viz.pvtu</code> file.  
     * Click 'Apply' to render. 
     * Select 'Surface With Edges' as shown. <table><caption align="bottom">Enabling edge rendering in Paraview.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/showEdges.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/showEdges.png"></a></td></tr></table> 
     * Select 'apf_parts' to color the mesh elements by their part id. <table><caption align="bottom">Enabling part id coloring in Paraview.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/colorParts.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/colorParts.png"></a></td></tr></table> 
     * Click 'Apply' to render. 
+
+The above steps can be repeated for the <code>32rib</code> partition.
 
 ## Exercise 3 - Adaptive Ice Sheet Flow
 
