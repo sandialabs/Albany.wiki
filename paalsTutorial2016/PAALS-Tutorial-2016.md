@@ -87,20 +87,15 @@ src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/greenland_field
 
 * Problem Description
   * Ice sheet geometry
-  * Initial conditions:
-    * Uniform temperature of 300 K
-    * Zero stress state, all displacements set to zero, zero traction and pressure
   * Boundary conditions:
     * Stress-free condition at top and lateral surface.
     * At the bed, shear stress tensor equals the basal friction field times the ice velocity.
-    * Can bottom: Temperature starts at 300 K and ramps up to 800 K
-    * Can pressure: Begins at 0 and stops at 160 MPa - developed by heat driven chemical
-      decomposition of can contents
   * Non Newtonian rheology
     * Ice viscosity depends non-linearly on the effective strain rate tensor and on temperature. 
     * Ice Density: 910 kg/m^3
     * Gravity: 9.81 m/s^2
-    * Temperature field shown in Figure.
+    * Temperature field is given. Temperature at the top surface is shown in Figure. The Temperature at the bottom is close to 273 K.
+  * Solver: Newton method (NOX) is used for addressing the nonlinearities, while the linear systems are solved with GMRES prconditioned by Additive Schwartz with ILUT factorzation on each processor. 
 * Demonstrates
   * PAALS adaptive loop driven by complex thermoelastic physics
   * Superconvergent patch recovery based error indicator driven adaptation, based on Cauchy stresses (Zienkiewicz-Zhu)
