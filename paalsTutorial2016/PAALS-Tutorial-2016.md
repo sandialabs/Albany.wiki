@@ -71,7 +71,7 @@ The above steps can be repeated for the <code>final-rib</code> partition.
 <caption align="bottom">Heating of the can drives a decomposition process that pressurizes the can.</caption>
 <tr><td>
 <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/greenland_vel_noadapt_and_grid.png"><img width=600 align="right" 
-src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/CanTemp.png"></a>
+src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/greenland_vel_noadapt_and_grid.png"></a>
 </td></tr></table> 
 
 * Background: The above figure shows the can near thermal equilibrium at 700 K. The can starts at room
