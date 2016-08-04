@@ -30,7 +30,7 @@
     * [Recursive Inertial Bisection (RIB)]
     * [Unstructured mesh based diffusive improvement (ParMA)]
 * Source code
-  * <code>/projects/FASTMath/ATPESC-2016/install/pumi/src/test/ptnParma.cc</code>
+  * <code>/projects/FASTMath/ATPESC-2016/installs/pumi/src/test/ptnParma.cc</code>
 * Executing the example
   * Execution time: ~5 mins
   * Number of cores: 16
