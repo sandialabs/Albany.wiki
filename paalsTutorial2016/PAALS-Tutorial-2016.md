@@ -44,7 +44,7 @@
   * Run the partitioning tools and write mesh (<code>*smb</code>) files.
     * The arguments are `model` `inputMesh` `outputMesh` `partitionFactor` `partitionMethod` `partitionApproach` `doLocalPartitioning`
   ```
-  qsub -A ATPESC2016 -q training -O ptnParma-pmetis -n 1 --mode c16 --proccount 16 -t 10 ./ptnParma greenland-    4km-tri-bdry.dmg greenland-4km-tri-bdry-2D.smb bz2:16pmetis/ 16 pmetis reptn 0
+  qsub -A ATPESC2016 -q training -O ptnParma-pmetis -n 1 --mode c16 --proccount 16 -t 10 ./ptnParma greenland-4km-tri-bdry.dmg greenland-4km-tri-bdry-2D.smb bz2:16pmetis/ 16 pmetis reptn 0
   ```
 * Examining results
   * Compare <code>ptnParma.output</code> to <code>out/out.txt</code>.
