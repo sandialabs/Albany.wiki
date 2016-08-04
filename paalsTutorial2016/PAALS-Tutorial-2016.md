@@ -90,12 +90,12 @@ src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/greenland_field
   * Boundary conditions:
     * Stress-free condition at top and lateral surface.
     * At the bed, shear stress tensor equals the basal friction field times the ice velocity.
-  * Non Newtonian rheology
+  * Non-Newtonian rheology
     * Ice viscosity depends non-linearly on the temperature. 
-    * Ice Density: 910 kg/m^3
-    * Gravity: 9.81 m/s^2
-    * Temperature field is given. Temperature at the top surface is shown in Figure. The Temperature at the bottom is close to 273 K.
-  * Solver: Newton method (NOX) is used for addressing the nonlinearities, while the linear systems are solved with GMRES prconditioned by Additive Schwartz with ILUT factorzation on each processor. 
+    * Ice Density: 910 kg/m<sup>3</sup>
+    * Gravity: 9.81 m/s<sup>2</sup>
+    * Temperature field is given. Temperature at the top surface is shown in Figure. The temperature at the bottom is close to 273 K.
+  * Solver: Newton's method (NOX) is used for addressing the nonlinearities, while the resulting linear systems are solved with GMRES prconditioned by Additive Schwartz with ILUT factorization on each processor. 
 * Demonstrates
   * PAALS adaptive loop driven by ice velocity
   * Software
@@ -115,28 +115,29 @@ src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/greenland_field
     * General mesh adaptation
     * SPR based error estimation
 * Example data files
-  * Executable: <code>/projects/FASTMath/ATPESC-2016/examples/paals/ex4/AlbanyT</code>
-  * Input files: <code>/projects/FASTMath/ATPESC-2016/examples/paals/ex4/</code>
-  * Output files: <code>/projects/FASTMath/ATPESC-2016/examples/paals/ex4/out/</code>
+  * Executable: <code>/projects/FASTMath/ATPESC-2016/installs/albany/bin/AlbanyT</code>
+  * Input files: <code>/projects/FASTMath/ATPESC-2016/examples/paals/ex2/</code>
+  * Output files: <code>/projects/FASTMath/ATPESC-2016/examples/paals/ex2/out/</code>
 * Executing the example
-  * Execution time: ?? mins 
+  * Execution time: less than 5 mins.
+  * Wall clock CPU time: about 128 sec.
   * Number of cores: 32
   * Number of nodes: 2  
 * Setup:
 
 ```
 mkdir $HOME/paals
-mkdir $HOME/paals/ex4
+mkdir $HOME/paals/ex2
 cd $HOME/paals
-cp /projects/FASTMath/ATPESC-2016/examples/paals/ex4/mesh.tar ex4
-ln -s /projects/FASTMath/ATPESC-2016/install/Albany/bin/AlbanyT ex4
-cd ex4
+cp /projects/FASTMath/ATPESC-2016/examples/paals/ex2/mesh.tar ex2
+ln -s /projects/FASTMath/ATPESC-2016/installs/albany/bin/AlbanyT ex2
+cd ex2
 tar xf mesh.tar
 ```
 
   * Run PAALS
 ```
-qsub -A ATPESC2015 -q ATPESC2015 -O albany -n 32 -t 59 --mode c16 ./AlbanyT input_greenland.xml
+qsub -A ATPESC2016 -q training -O albany -n 2 --mode c16 -t 10 ./AlbanyT input_greenland.xml
 ```
 * Examining results
 
