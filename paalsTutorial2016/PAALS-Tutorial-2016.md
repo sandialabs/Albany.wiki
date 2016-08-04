@@ -68,7 +68,7 @@ The above steps can be repeated for the <code>final-rib</code> partition.
 ## Exercise 3 - Adaptive Ice Sheet Flow
 
 <table align="right">
-<caption align="bottom">Magnitude of ice velocity. Left: 3D rendering of Greenland ice sheet with vertical coordinate scaled by a factor of 70. Right: top surface of Greenland ice sheet showing the grid.</caption>
+<caption align="bottom">Magnitude of ice velocity. Left: 3D rendering of Greenland ice sheet with vertical coordinate scaled by a factor of 70. Right: top surface of Greenland ice sheet showing the mesh.</caption>
 <tr><td>
 <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/greenland_vel_noadapt_and_grid.png"><img width=600 align="right" 
 src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/greenland_vel_noadapt_and_grid.png"></a>
@@ -82,20 +82,20 @@ src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/greenland_vel_n
 src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/greenland_fields.png"></a>
 </td></tr></table> 
 
-* Background: The above figure shows the magnitude of the ice velocity of Greenland ice sheet. Ice velocity is essential to determine ice sheet dynamics. In particular we need to accurately compute high velocity in ice streams because they impact how much ice is discharged into the ocean.
-* Question: Is the mesh fine enough to accurately model high velocities? Where you expect the mesh should be refined to accurately simulate the velocity? 
+* Background: The above figure shows the magnitude of the ice velocity of the Greenland ice sheet. Accuracy in the calculated ice velocity is essential to determine ice sheet dynamics. In particular, we need to accurately compute the velocity in ice streams because they significantly impact how much ice is discharged into the ocean.
+* Question: Is the mesh fine enough to accurately model high velocities? Where you expect that the mesh should be refined to accurately simulate the velocity? 
 
 * Problem Description
   * Ice sheet geometry
   * Boundary conditions:
     * Stress-free condition at top and lateral surface.
-    * At the bed, shear stress tensor equals the basal friction field times the ice velocity.
+    * At the bed of the ice sheet, the tensorial shear stress equals the basal friction field times the ice velocity.
   * Non-Newtonian rheology
     * Ice viscosity depends non-linearly on the temperature. 
     * Ice Density: 910 kg/m<sup>3</sup>
     * Gravity: 9.81 m/s<sup>2</sup>
-    * Temperature field is given. Temperature at the top surface is shown in Figure. The temperature at the bottom is close to 273 K.
-  * Solver: Newton's method (NOX) is used for addressing the nonlinearities, while the resulting linear systems are solved with GMRES preconditioned by Additive Schwartz with ILUT factorization on each processor. 
+    * The temperature field is given. Temperature at the top surface is shown in the figure above. The temperature at the bottom of the ice is approximately 273 K.
+  * Solver: Newton's method (NOX) is used for addressing the nonlinearities, while the resulting linear systems are solved with GMRES preconditioned by additive Schwartz employing ILUT factorization on each processor. 
 * Demonstrates
   * PAALS adaptive loop driven by ice velocity
   * Software
@@ -116,8 +116,8 @@ src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/greenland_field
     * SPR based error estimation
 * Example data files
   * Executable: <code>/projects/FASTMath/ATPESC-2016/installs/albany/bin/AlbanyT</code>
-  * Input files: <code>/projects/FASTMath/ATPESC-2016/examples/paals/ex2/</code>
-  * Output files: <code>/projects/FASTMath/ATPESC-2016/examples/paals/ex2/out/</code>
+  * Input files: <code>/projects/FASTMath/ATPESC-2016/examples/paals/ex3/mesh.tar</code>
+  * Output files: <code>/projects/FASTMath/ATPESC-2016/examples/paals/ex3/out/</code>
 * Executing the example
   * Execution time: less than 5 mins.
   * Wall clock CPU time: about 128 sec.
@@ -127,11 +127,11 @@ src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/greenland_field
 
 ```
 mkdir $HOME/paals
-mkdir $HOME/paals/ex2
+mkdir $HOME/paals/ex3
 cd $HOME/paals
-cp /projects/FASTMath/ATPESC-2016/examples/paals/ex2/mesh.tar ex2
-ln -s /projects/FASTMath/ATPESC-2016/installs/albany/bin/AlbanyT ex2
-cd ex2
+cp /projects/FASTMath/ATPESC-2016/examples/paals/ex3/mesh.tar ex3
+ln -s /projects/FASTMath/ATPESC-2016/installs/albany/bin/AlbanyT ex3
+cd ex3
 tar xf mesh.tar
 ```
 
@@ -140,32 +140,28 @@ tar xf mesh.tar
 qsub -A ATPESC2016 -q training -O albany -n 2 --mode c16 -t 10 ./AlbanyT input_greenland.xml
 ```
 * Examining results
+  * Note: sample output files created by a test run of Albany are available at `/projects/FASTMath/ATPESC-2016/examples/paals/ex3/out`.
+  * The files `albany.error` and `albany.output` contain the `stderr` and `stdout` screen output of the analysis run. The `stdout` contains information about the performance of the solver and preconditioner that can be used to fine tune Albany options to improve performance.
+  * The file `albany.cobaltlog` contains the job informational output from the Vesta queueing sytem.
+  * Please copy the directories `greenland_1`, `greenland_2`, and `greenland_3`, as well as the file `greenland.pvd` to your local machine to visualize the solution results. Once accomplished, use `paraview` to open `greenland.pvd` and then visualize the results and compare with the images below.
 
 <table align="right">
-<caption align="bottom">Detail of ice velocity magnitude in Ryder glacier (North coast). Left: before grid adaptation. Right: after grid adaptation. Bottom is same of top but the grid is shown.</caption>
+<caption align="bottom">Detail of ice velocity magnitude in the Ryder glacier (North coast). Left: before mesh adaptation. Right: after mesh adaptation. The bottom images show the meshed ice sheet.</caption>
 <tr><td>
 <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/ryder_glacier.png"><img width=600 align="right" 
 src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/ryder_glacier.png"></a>
 </td></tr></table> 
 
 <table align="right">
-<caption align="bottom">Detail of ice velocity magnitude in Nioghalvfjerdsfjorden stream (East coast). Left: before grid adaptation. Right: after grid adaptation. Bottom is same of top but the grid is shown.</caption>
+<caption align="bottom">Detail of ice velocity magnitude in the Nioghalvfjerdsfjorden ice stream (East coast). Left: before mesh adaptation. Right: after mesh adaptation. The bottom images show the meshed ice sheet.</caption>
 <tr><td>
 <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/nioghalvfjerdsfjorden.png"><img width=600 align="right" 
 src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/nioghalvfjerdsfjorden.png"></a>
 </td></tr></table> 
 
-  * The above shows a comparison between the solution and the grid before the adaptation and after the adaptation around two ice streams, the Ryder glacier and the Nioghalvfjerdsfjorden stream.
-Although the differences are not big for this simple steady problem, it is noticeable that the ice streams are more defined in the refined mesh. Also, it is clear that the mesh is refined close to the regions with high ice velocity, corresponding roughly to the regions with the highest gradient of the velocity.
-  * Question: What happens if you try to modify the Error Bound value in the Adaptation sub-list of the input_greenland.xml file? Try values between 0.01 and 0.5. 
-
-
- 
-
-
-
-
-
+  * The above shows a comparison between the solution and the mesh before and after adaptation of two ice streams, the Ryder glacier and the Nioghalvfjerdsfjorden stream.
+Although the differences in the solution are minor for this simple steady problem, one may note that the ice streams are more defined in the refined mesh. Also, it is clear that the mesh is refined near the regions with high ice velocity, corresponding roughly to the regions with the highest gradient of the velocity.
+  * Question: What happens if you try to modify the "Error Bound" value in the "Adaptation" sub-list of the input_greenland.xml file? Please try values between 0.01 and 0.5. 
 
 ## Additional References
 
