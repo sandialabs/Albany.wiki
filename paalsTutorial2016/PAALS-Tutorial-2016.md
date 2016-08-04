@@ -95,7 +95,7 @@ src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/greenland_field
     * Ice Density: 910 kg/m<sup>3</sup>
     * Gravity: 9.81 m/s<sup>2</sup>
     * Temperature field is given. Temperature at the top surface is shown in Figure. The temperature at the bottom is close to 273 K.
-  * Solver: Newton's method (NOX) is used for addressing the nonlinearities, while the resulting linear systems are solved with GMRES prconditioned by Additive Schwartz with ILUT factorization on each processor. 
+  * Solver: Newton's method (NOX) is used for addressing the nonlinearities, while the resulting linear systems are solved with GMRES preconditioned by Additive Schwartz with ILUT factorization on each processor. 
 * Demonstrates
   * PAALS adaptive loop driven by ice velocity
   * Software
