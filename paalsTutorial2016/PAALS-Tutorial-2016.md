@@ -47,7 +47,7 @@
   qsub -A ATPESC2016 -q training -O ptnParma-pmetis -n 1 --mode c16 --proccount 16 -t 10 ./ptnParma greenland-4km-tri-bdry.dmg greenland-4km-tri-bdry-2D.smb bz2:16pmetis/ 16 pmetis reptn 0
   ```
 * Examining results
-  * Compare <code>ptnParma.output</code> to <code>out/out.txt</code>.
+  * Compare <code>ptnParma-pmetis.output</code> to <code>out/ptnParma-pmetis.output</code>.
   * Partition quality statistics are output for the initial, ParMETIS graph, and final ParMA partition; respectively marked with 'Initial', 'afterSplit', and 'final'.  After ParMETIS the vertex imbalance (the first value on the line <code>entity imbalance \<v e f r\></code>) is 8%(1.08) and the faces are perfectly balanced (the second to last value on the <code>entity imbalance \<v e f r\></code> line). After ParMA improvement entity imbalances are at most 5%(1.05), and the total number of vertices in the mesh (the first value on the line <code>weighted vtx \<tot max min avg\></code>) is increased by less than one percent.
   * Bonus question ( a cookie will be mailed to your home address if you can answer this... maybe ).  How can the total number of vertices change after partitioning?  Hint: think about the common/shared boundary of the parts.
   * _Optional_ - Run <code>ptnParma</code> with the <code>partitionMethod</code> set to 'rib' and examine the results:  <code>qsub -A ATPESC2016 -q training -O ptnParma-rib -n 1 --mode c16 --proccount 16 -t 10 ./ptnParma greenland-4km-tri-bdry.dmg greenland-4km-tri-bdry-2D.smb bz2:16rib/ 16 rib reptn 0</code>.  How does the partition quality compare to ParMETIS?  How does the total number of vertices compare?
