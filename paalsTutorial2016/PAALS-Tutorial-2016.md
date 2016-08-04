@@ -155,8 +155,8 @@ src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/ryder_glacier.p
 src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/nioghalvfjerdsfjorden.png"></a>
 </td></tr></table> 
 
-  * The above shows a comparison between the solution and the grid before the adaptation and after the adaptation around two ice streams, the . Although for the Ryder glacier and the Nioghalvfjerdsfjorden stream.
-Although the differences are not big for this simple steady problem, it is noticeable that the ice streams are more defined in the refined mesh. Also, it is clear that the mesh is refined close to the regions with ice velocity, corresponding roughly to the regions with the highest gradient of the velocity.
+  * The above shows a comparison between the solution and the grid before the adaptation and after the adaptation around two ice streams, the Ryder glacier and the Nioghalvfjerdsfjorden stream.
+Although the differences are not big for this simple steady problem, it is noticeable that the ice streams are more defined in the refined mesh. Also, it is clear that the mesh is refined close to the regions with high ice velocity, corresponding roughly to the regions with the highest gradient of the velocity.
   * Question: What happens if you try to modify the Error Bound value in the Adaptation sub-list of the input_greenland.xml file? Try values between 0.01 and 0.5. 
 
 
@@ -192,6 +192,8 @@ Although the differences are not big for this simple steady problem, it is notic
   * Li, X., Shephard, M.S. and Beall, M.W., **Accounting for curved domains in mesh adaptation**, International Journal for Numerical Methods in Engineering, 58:246-276, 2003, DOI: 10.1002/nme.772
 
 * Albany 
+  * A. G. Salinger, R. A. Bartlett, A. M. Bradley, Q. Chen, I. P. Demeshko, X. Gao, G. A. Hansen, A. M. Mota, R. P. Muller, E. Nielson, J. T. Ostien, R. P. Pawlowski, M. Perego, E. T. Phipps, W. Sun, I. K. Tezaur.   **Albany: Using Agile Components to Develop a Flexible, Generic Multiphysics Analysis Code**. Int. J. Multiscale Comput. Engng., 2016, to appear.
+  * I. K. Tezaur, M. Perego, A. G. Salinger, R. S. Tuminaro and S. Price. **Albany/FELIX: A Parallel, Scalable and Robust Finite Element Higher-Order Stokes Ice Sheet Solver Built for Advanced Analysis**. Geosci. Model. Develop, 8:1-24, 2015.
   * M. Gee, C. Siefert, J. Hu, R. Tuminaro, and M. Sala. **ML 5.0 Smoothed Aggregation Users Guide**. Technical Report SAND2006-2649, Sandia National Laboratories, 2006. http://trilinos.sandia.gov/packages/ml/mlguide5.pdf
   * Qiushi Chen, Jakob T. Ostien, Glen Hansen. **Development of a Used Fuel Cladding Damage Model Incorporating Circumferential and Radial Hydride Responses**. Journal of Nuclear Materials, 447(1-3):292-303, 2014. http://dx.doi.org/10.1016/j.jnucmat.2014.01.001
   * Michael A. Heroux, Roscoe A. Bartlett, Vicki E. Howle, Robert J. Hoekstra, Jonathan J. Hu, Tamara G. Kolda, Richard B. Lehoucq, Kevin R. Long, Roger P. Pawlowski, Eric T. Phipps, Andrew G. Salinger, Heidi K. Thornquist, Ray S. Tuminaro, James M. Willenbring, Alan Williams, and Kendall S. Stanley. **An Overview of the Trilinos Package**. ACM Trans. Math. Softw., 31(3):397–423, 2005. http://trilinos.sandia.gov
