@@ -140,7 +140,7 @@ tar xf mesh.tar
 qsub -A ATPESC2016 -q training -O albany -n 2 --mode c16 -t 10 ./AlbanyT input_greenland.xml
 ```
 * Examining results
-  * Note: sample output files created by a test run of Albany are available at `/projects/FASTMath/ATPESC-2016/examples/paals/ex3/out`.
+  * Note: sample output files created by a test run of Albany are available at `/projects/FASTMath/ATPESC-2016/examples/paals/ex3/`.
   * The files `albany.error` and `albany.output` contain the `stderr` and `stdout` screen output of the analysis run. The `stdout` contains information about the performance of the solver and preconditioner that can be used to fine tune Albany options to improve performance.
   * The file `albany.cobaltlog` contains the job informational output from the Vesta queueing sytem.
   * Please copy the directories `greenland_1`, `greenland_2`, and `greenland_3`, as well as the file `greenland.pvd` to your local machine to visualize the solution results. Once accomplished, use `paraview` to open `greenland.pvd` and then visualize the results and compare with the images below.
