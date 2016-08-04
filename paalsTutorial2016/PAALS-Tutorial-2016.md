@@ -37,6 +37,7 @@
   * Number of nodes: 1
   * Setup
   ```
+  mkdir $HOME/paals
   cd $HOME/paals
   cp -r /projects/FASTMath/ATPESC-2016/examples/paals/ex1 .
   cd ex1
@@ -126,7 +127,6 @@ src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/greenland_field
 * Setup:
 
 ```
-mkdir $HOME/paals
 mkdir $HOME/paals/ex3
 cd $HOME/paals
 cp /projects/FASTMath/ATPESC-2016/examples/paals/ex3/mesh.tar ex3
