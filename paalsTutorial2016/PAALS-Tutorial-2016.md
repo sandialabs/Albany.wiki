@@ -4,7 +4,7 @@
 [ATPESCDIR]: /projects/FASTMath/ATPESC-2015/
 [ParaView]: http://www.paraview.org/paraview/resources/software.php
 [SCOREC]: https://github.com/SCOREC/core
-[ParMA]: http://www.fastmath-scidac.org/research/parma-unstructured-mesh-partitioning-using-adjacencies.html
+[ParMA]: https://www.scorec.rpi.edu/parma/
 [Zoltan]: http://www.cs.sandia.gov/Zoltan/
 [ParMetis]: http://glaros.dtc.umn.edu/gkhome/views/metis
 [Multi-level graph partitioning]: http://glaros.dtc.umn.edu/gkhome/node/82
