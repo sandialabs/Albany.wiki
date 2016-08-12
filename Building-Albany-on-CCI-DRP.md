@@ -8,13 +8,15 @@ module load cmake/3.3.2 simmetrix/simModSuite/10.0-160524 gcc/4.7.4_1 openmpi/1.
 
 ## TPLS
 
+[tpls.md](https://github.com/gahansen/Albany/wiki/drp-scripts/tpls.md)
 
+## Trilinos
 
-## Trillions
-
+[config-trilinos.sh](https://github.com/gahansen/Albany/wiki/drp-scripts/config-trilinos.sh)
 
 ## Albany
 
+[config-albany.sh](https://github.com/gahansen/Albany/wiki/drp-scripts/config-albany.sh)
 
 ## Job Submission
 
