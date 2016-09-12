@@ -1,0 +1,26 @@
+digraph {
+  subgraph cluster_driver {
+    label="Driver"
+    factory [label="Albany::SolverFactory"]
+    app [label="Albany::Application"]
+    modeleval [label="Albany::ModelEvaluatorT"]
+    factory -> app [label="builds"]
+    factory -> modeleval [label="builds"]
+  }
+  subgraph cluster_library {
+    label="Library"
+    disc [label="Albany::AbstractDiscretization"]
+    problem [label="Albany::AbstractProblem"]
+    ws [label="Albany::PHAL::Workset"]
+    fm [label="PHX::FieldManager"]
+    eval [label="PHX::Evaluator"]
+    problem -> fm [label="has many (QP)"]
+    problem -> fm [label="has one (Dirichlet)"]
+    problem -> fm [label="has one (Neumann)"]
+    fm -> eval [label="has many"]
+    eval -> ws [label="accepts"]
+    ws -> disc [label="points to (hack?)"]
+  }
+  app -> problem [label="has"]
+  app -> disc [label="has"]
+}
