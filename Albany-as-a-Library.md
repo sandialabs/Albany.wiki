@@ -42,7 +42,7 @@ as well as some key relationships that couple said classes:
 
 [[images/albany_lib.png]]
 
-## Details of AMP Coupled Case
+## Details of CTM Coupled Case
 
 In this particular case, the idea is to loop over a number of time steps
 where each step will solve one time step of a Thermal problem, then feed
