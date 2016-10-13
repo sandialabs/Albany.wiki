@@ -1,4 +1,4 @@
-## Detailed build and run instructions with Serial, OpenMP and CUDA node (10/13/16) 
+## Detailed build and run instructions with Serial, OpenMP and CUDA node (10/13/2016) 
 
 Please refer to SAND report written by Jerry Watkins, which can be found [here](http://www.sandia.gov/~ikalash/Jerrys_Final_Report.pdf). 
 
