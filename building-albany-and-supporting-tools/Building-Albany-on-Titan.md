@@ -1,3 +1,7 @@
+### Detailed build and run instructions with Serial, OpenMP and CUDA node 
+
+Please refer to SAND report written by Jerry Watkins, which can be found [here](http://www.sandia.gov/~ikalash/Jerrys_Final_Report.pdf). 
+
 ### Using GCC compiler + OpenMP/Serial node
 
 1) Building Trilinos:
