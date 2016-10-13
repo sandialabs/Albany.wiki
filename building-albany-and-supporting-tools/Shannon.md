@@ -1,3 +1,7 @@
+## Detailed build and run instructions with Serial, OpenMP and CUDA node (10/13/16) 
+
+Please refer to SAND report written by Jerry Watkins, which can be found [here](http://www.sandia.gov/~ikalash/Jerrys_Final_Report.pdf). 
+
 ## These are the build instructions for Shannon (11/18/2015)
 
 Please email gahanse@sandia.gov with comments or questions.
