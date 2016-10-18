@@ -1,3 +1,5 @@
+[Time Integrator Algorithm]: CTM/CTM_Algorithm.pdf
+
 ## Rationale
 
 Due to expanding use of Albany, there are cases in which
@@ -52,7 +54,10 @@ end of the time step.
 The simulation is transient, and Backward Euler should be a sufficient
 time integrator.
 We likely won't need LOCA functonality, control of the time delta
-is the extent of our needs there.
+is the extent of our needs there. IN the following document is an
+explanation of the algorithm used:
+
+* [Time Integrator Algorithm]
 
 The current plan includes reusing a single Discretization object at each
 time step, by resizing its knowledge of `neq`, etc. based on the
