@@ -1,4 +1,4 @@
-[Time Integrator Algorithm]: CTM/CTM_Algorithm.pdf
+[Time Integrator Algorithm]: CTM/One_Way_Coupling.pdf
 
 ## Rationale
 
