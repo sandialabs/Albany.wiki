@@ -1,4 +1,4 @@
-The 4th Albany User Group Meeting (AUG) will be held on Tuesday-Wednesday January 17--18, 2016 at the Combustion Research Computational/Visualization (CRCV) Suite (Building 903/1021-1022) at the Sandia National Laboratories site in Livermore, CA.  A map to the site can be found here:
+The 4th Albany User Group Meeting (AUG) will be held on Tuesday-Wednesday January 17-18, 2016 at the Combustion Research Computational/Visualization (CRCV) Suite (Building 903/1021-1022) at the Sandia National Laboratories site in Livermore, CA.  A map to the site can be found here:
 
 http://wwwd.sandia.gov/locations/visiting_livermore/_assets/documents/SNL-CRCV%20Map-580%20to%20CRCV.PDF
 
