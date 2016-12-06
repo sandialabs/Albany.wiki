@@ -19,7 +19,7 @@ An agenda for the Albany mesh adaptivity tutorial can be found [here](http://www
 
 #RSVP
 
-To have a better head count of the people interested in AUG as well as the mesh adaptivity tutorial, we are asking you to please indicate your intention to attend of not in our doodle poll here:
+To have a better head count of the people interested in AUG as well as the mesh adaptivity tutorial, we are asking you to please indicate your intention to attend of not in our doodle poll:
 
 http://doodle.com/poll/4cuckguii4tt4hka
 
