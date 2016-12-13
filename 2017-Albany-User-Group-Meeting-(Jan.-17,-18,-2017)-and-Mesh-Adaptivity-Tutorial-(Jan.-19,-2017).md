@@ -9,7 +9,7 @@ The purpose of AUG is to bring together Albany users and developers to exchange 
 - Developments among different projects (FELIX, Areas, LCM, QCAD, etc.).
 - Future directions.
 
-An agenda for the 2017 AUG meeting can be found [here](http://www.sandia.gov/~ikalash/AUM-agenda.pdf).
+An agenda for the 2017 AUG meeting, as well as some additional useful information, can be found [here](http://www.sandia.gov/~ikalash/AUM-agenda.pdf).
 
 # Albany Mesh Adaptivity Tutorial (Jan. 19, 2017)
 
