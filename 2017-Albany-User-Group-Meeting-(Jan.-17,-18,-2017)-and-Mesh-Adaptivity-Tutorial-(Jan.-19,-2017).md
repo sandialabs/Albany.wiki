@@ -25,7 +25,9 @@ problems](http://www.sandia.gov/~ikalash/AUM2017/2017AlbanyPresentation_Chen.pdf
 - M. Bloomfield, "Use of Albany in Applications Being Developed at SCOREC".
 - B. Granzow, "[Coupled Physics using PUMI and Albany](http://www.sandia.gov/~ikalash/AUM2017/albany_ug_coupled.pdf)".
 - M. Shepherd, D. Ibanez, "Introduction to Adaptive Albany-based Simulations using PUMI".
-- B. Granzow, "Goal Oriented Error Estimation in Albany".
+- B. Granzow, "[A template-based generic programming
+approach to goal-oriented error estimation and
+mesh adaptation](http://www.sandia.gov/~ikalash/AUM2017/albany_ug_goal.pdf)".
 - G. Hansen, "Mesh Adaptation in Albany".
 - J. Robbins, "Engineering with Albany: Using a non-conformal geometry description to enable optimizationbased
 design".
