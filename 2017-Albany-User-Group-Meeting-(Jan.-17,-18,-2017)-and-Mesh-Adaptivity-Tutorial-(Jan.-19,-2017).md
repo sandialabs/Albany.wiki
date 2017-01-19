@@ -31,7 +31,7 @@ mesh adaptation](http://www.sandia.gov/~ikalash/AUM2017/albany_ug_goal.pdf)".
 - G. Hansen (SNL), "Mesh Adaptation in Albany".
 - J. Robbins (SNL), "Engineering with Albany: Using a non-conformal geometry description to enable optimizationbased
 design".
-- J. Fike (SNL), "Model Reduction Capabilities in Albany".
+- J. Fike (SNL), "[Model Reduction Capabilities in Albany](http://www.sandia.gov/~ikalash/AUM2017/fike_presentation_AlbanyUserMeeting_Jan2017.pdf)".
 - M. Perego (SNL), "Solving PDE constrained optimization problems in Albany".
 - E. Nielsen (SNL), "Cooking with QCAD: Salt, Pepper, and Plans".
 - D. Littlewood (SNL), J. Ostien (SNL), "Technology Transfer from Albany to Sandia's Engineering Codes".
