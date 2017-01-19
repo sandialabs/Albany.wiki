@@ -21,7 +21,7 @@ microstructural mechanisms on the structural scale".
 - L. Bertagna (SNL), "[About the implementation of natural BC's and boundary integrals](http://www.sandia.gov/~ikalash/AUM2017/bertagna_jan2017.pdf)".
 - Q. Chen (Clemson University), "[Development of multiphysics forward models using Albany for geomechanical inverse
 problems](http://www.sandia.gov/~ikalash/AUM2017/2017AlbanyPresentation_Chen.pdf)".
-- C. Alleman (SNL), "The Schwarz Alternating Method in Solid Mechanics".
+- C. Alleman (SNL), "[The Schwarz Alternating Method in Solid Mechanics](http://www.sandia.gov/~ikalash/AUM2017/Schwarz_2017_01_17_Albany_Users_Meeting.pdf)".
 - M. Bloomfield (RPI), "Use of Albany in Applications Being Developed at SCOREC".
 - B. Granzow (RPI), "[Coupled Physics using PUMI and Albany](http://www.sandia.gov/~ikalash/AUM2017/albany_ug_coupled.pdf)".
 - M. Shepherd (RPI), D. Ibanez (SNL), "[Introduction to Adaptive Albany-based Simulations using PUMI](http://www.sandia.gov/~ikalash/AUM2017/shepherd_ibanez_Albany-users-meeting-into.pdf)".
