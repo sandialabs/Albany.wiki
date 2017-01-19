@@ -49,6 +49,11 @@ Following the AUG meeting, on Thursday, January 19, 2017, our colleagues at RPI 
 
 An agenda for the Albany mesh adaptivity tutorial can be found [here](http://www.sandia.gov/~ikalash/Albany-adaptive-workshop.pdf).
 
+Slides from the Albany Mesh Adaptivity Tutorial can be found below.
+
+- D. Ibanez (SNL), "[Mesh Adaptation: Introduction](http://www.sandia.gov/~ikalash/AUM2017/AdaptivityTutorial/aum_adapt_intro.pdf)".
+- D. Ibanez (SNL), "2D Advection: Resolving a Scalar Solution". 
+
 #RSVP
 
 To have a better head count of the people interested in AUG as well as the mesh adaptivity tutorial, we are asking you to please indicate your intention to attend of not in our doodle poll:
