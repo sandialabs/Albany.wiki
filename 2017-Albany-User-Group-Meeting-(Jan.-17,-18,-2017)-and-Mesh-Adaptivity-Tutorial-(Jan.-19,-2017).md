@@ -53,6 +53,7 @@ Slides from the Albany Mesh Adaptivity Tutorial can be found below.
 
 - D. Ibanez (SNL), "[Mesh Adaptation: Introduction](http://www.sandia.gov/~ikalash/AUM2017/AdaptivityTutorial/aum_adapt_intro.pdf)".
 - D. Ibanez (SNL), "2D Advection: Resolving a Scalar Solution". 
+- D. Ibanez (SNL), "[Creating Albany + PUMI Inputs](http://www.sandia.gov/~ikalash/AUM2017/AdaptivityToturial/aum_inputs.pdf)".  
 
 #RSVP
 
