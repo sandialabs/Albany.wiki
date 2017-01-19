@@ -14,7 +14,7 @@ An agenda for the 2017 AUG meeting, as well as some additional useful informatio
 Below are links to the AUG meeting talks. 
 
 - A. Salinger (SNL), "Albany Overview".
-- W. Spotz (SNL), "The Aeras Global Atmosphere Model".
+- W. Spotz (SNL), "[The Aeras Global Atmosphere Model](http://www.sandia.gov/~ikalash/AUM2017/Spotz-Aeras.pdf)".
 - J. Foulk (SNL), "Developing strong, concurrent, multiphysics, multiscale coupling to understand the impact of
 microstructural mechanisms on the structural scale".
 - I. Tezaur (SNL), "[The Albany/FELIX Land-Ice Solver](http://www.sandia.gov/~ikalash/AUM2017/tezaur_aug2017_felix_final.pdf)".
