@@ -24,7 +24,7 @@ problems](http://www.sandia.gov/~ikalash/AUM2017/2017AlbanyPresentation_Chen.pdf
 - C. Alleman (SNL), "The Schwarz Alternating Method in Solid Mechanics".
 - M. Bloomfield (RPI), "Use of Albany in Applications Being Developed at SCOREC".
 - B. Granzow (RPI), "[Coupled Physics using PUMI and Albany](http://www.sandia.gov/~ikalash/AUM2017/albany_ug_coupled.pdf)".
-- M. Shepherd (RPI), D. Ibanez (SNL), "Introduction to Adaptive Albany-based Simulations using PUMI".
+- M. Shepherd (RPI), D. Ibanez (SNL), "[Introduction to Adaptive Albany-based Simulations using PUMI](http://www.sandia.gov/~ikalash/AUM2017/shepherd_ibanez_Albany-users-meeting-into.pdf)".
 - B. Granzow (RPI), "[A template-based generic programming
 approach to goal-oriented error estimation and
 mesh adaptation](http://www.sandia.gov/~ikalash/AUM2017/albany_ug_goal.pdf)".
