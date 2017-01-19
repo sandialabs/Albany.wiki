@@ -23,7 +23,7 @@ microstructural mechanisms on the structural scale".
 problems](http://www.sandia.gov/~ikalash/AUM2017/2017AlbanyPresentation_Chen.pdf)".
 - C. Alleman, "The Schwarz Alternating Method in Solid Mechanics".
 - M. Bloomfield, "Use of Albany in Applications Being Developed at SCOREC".
-- B. Granzow, "Coupled Physics using PUMI and Albany as a Library".
+- B. Granzow, "[Coupled Physics using PUMI and Albany](www.sandia.gov/~ikalash/AUM2017/albany_ug_coupled.pdf)".
 - M. Shepherd, D. Ibanez, "Introduction to Adaptive Albany-based Simulations using PUMI".
 - B. Granzow, "Goal Oriented Error Estimation in Albany".
 - G. Hansen, "Mesh Adaptation in Albany".
