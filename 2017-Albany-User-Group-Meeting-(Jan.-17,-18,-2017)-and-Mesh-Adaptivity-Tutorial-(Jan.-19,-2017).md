@@ -13,33 +13,33 @@ An agenda for the 2017 AUG meeting, as well as some additional useful informatio
 
 Below are links to the AUG meeting talks. 
 
-- A. Salinger, "Albany Overview".
-- W. Spotz, "The Aeras Global Atmosphere Model".
-- J. Foulk, "Developing strong, concurrent, multiphysics, multiscale coupling to understand the impact of
+- A. Salinger (SNL), "Albany Overview".
+- W. Spotz (SNL), "The Aeras Global Atmosphere Model".
+- J. Foulk (SNL), "Developing strong, concurrent, multiphysics, multiscale coupling to understand the impact of
 microstructural mechanisms on the structural scale".
-- I. Tezaur, "[The Albany/FELIX Land-Ice Solver](http://www.sandia.gov/~ikalash/AUM2017/tezaur_aug2017_felix_final.pdf)".
-- L. Bertagna, "[About the implementation of natural BC's and boundary integrals](http://www.sandia.gov/~ikalash/AUM2017/bertagna_jan2017.pdf)".
-- Q. Chen, "[Development of multiphysics forward models using Albany for geomechanical inverse
+- I. Tezaur (SNL), "[The Albany/FELIX Land-Ice Solver](http://www.sandia.gov/~ikalash/AUM2017/tezaur_aug2017_felix_final.pdf)".
+- L. Bertagna (SNL), "[About the implementation of natural BC's and boundary integrals](http://www.sandia.gov/~ikalash/AUM2017/bertagna_jan2017.pdf)".
+- Q. Chen (Clemson University), "[Development of multiphysics forward models using Albany for geomechanical inverse
 problems](http://www.sandia.gov/~ikalash/AUM2017/2017AlbanyPresentation_Chen.pdf)".
-- C. Alleman, "The Schwarz Alternating Method in Solid Mechanics".
-- M. Bloomfield, "Use of Albany in Applications Being Developed at SCOREC".
-- B. Granzow, "[Coupled Physics using PUMI and Albany](http://www.sandia.gov/~ikalash/AUM2017/albany_ug_coupled.pdf)".
-- M. Shepherd, D. Ibanez, "Introduction to Adaptive Albany-based Simulations using PUMI".
-- B. Granzow, "[A template-based generic programming
+- C. Alleman (SNL), "The Schwarz Alternating Method in Solid Mechanics".
+- M. Bloomfield (RPI), "Use of Albany in Applications Being Developed at SCOREC".
+- B. Granzow (RPI), "[Coupled Physics using PUMI and Albany](http://www.sandia.gov/~ikalash/AUM2017/albany_ug_coupled.pdf)".
+- M. Shepherd (RPI), D. Ibanez (SNL), "Introduction to Adaptive Albany-based Simulations using PUMI".
+- B. Granzow (RPI), "[A template-based generic programming
 approach to goal-oriented error estimation and
 mesh adaptation](http://www.sandia.gov/~ikalash/AUM2017/albany_ug_goal.pdf)".
-- G. Hansen, "Mesh Adaptation in Albany".
-- J. Robbins, "Engineering with Albany: Using a non-conformal geometry description to enable optimizationbased
+- G. Hansen (SNL), "Mesh Adaptation in Albany".
+- J. Robbins (SNL), "Engineering with Albany: Using a non-conformal geometry description to enable optimizationbased
 design".
-- J. Fike, "Model Reduction Capabilities in Albany".
-- M. Perego, "Solving PDE constrained optimization problems in Albany".
-- E. Nielsen, "Cooking with QCAD: Salt, Pepper, and Plans".
-- D. Littlewood, J. Ostien, "Technology Transfer from Albany to Sandia's Engineering Codes".
-- J. Watkins, "Performance portability of the Aeras atmosphere model and FELIX land-ice model to next
+- J. Fike (SNL), "Model Reduction Capabilities in Albany".
+- M. Perego (SNL), "Solving PDE constrained optimization problems in Albany".
+- E. Nielsen (SNL), "Cooking with QCAD: Salt, Pepper, and Plans".
+- D. Littlewood (SNL), J. Ostien (SNL), "Technology Transfer from Albany to Sandia's Engineering Codes".
+- J. Watkins (SNL/Stanford University), "Performance portability of the Aeras atmosphere model and FELIX land-ice model to next
 generation architectures using Kokkos".
-- E. Phipps, "[Automatic Differentiation on Emerging Manycore Architectures with Sacado and Kokkos](http://www.sandia.gov/~ikalash/AUM2017/phipps_aum2017.pdf)".
-- A. Mota, "The MiniSolver Framework for Complex Material Models".
-- I. Tezaur, "Moderated Discussion".
+- E. Phipps (SNL), "[Automatic Differentiation on Emerging Manycore Architectures with Sacado and Kokkos](http://www.sandia.gov/~ikalash/AUM2017/phipps_aum2017.pdf)".
+- A. Mota (SNL), "The MiniSolver Framework for Complex Material Models".
+- I. Tezaur (SNL), "Moderated Discussion".
  
 
 
