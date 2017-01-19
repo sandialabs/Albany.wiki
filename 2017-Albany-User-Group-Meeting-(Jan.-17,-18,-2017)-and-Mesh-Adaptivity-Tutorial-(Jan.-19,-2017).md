@@ -17,7 +17,7 @@ Below are links to the AUG meeting talks.
 - W. Spotz, "The Aeras Global Atmosphere Model".
 - J. Foulk, "Developing strong, concurrent, multiphysics, multiscale coupling to understand the impact of
 microstructural mechanisms on the structural scale".
-- I. Tezaur, "The Albany/FELIX Land-Ice Solver".
+- I. Tezaur, "[The Albany/FELIX Land-Ice Solver](http://www.sandia.gov/~ikalash/AUM2017/tezaur_aug2017_felix_final.pdf)".
 - L. Bertagna, "New Implementation of Neumann BCs in Albany".
 - Q. Chen, "Development of multiphysics forward models using Albany for geomechanical inverse
 problems".
