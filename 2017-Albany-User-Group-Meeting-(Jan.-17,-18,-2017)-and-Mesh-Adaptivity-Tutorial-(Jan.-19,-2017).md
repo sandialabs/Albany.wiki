@@ -56,6 +56,7 @@ Slides from the Albany Mesh Adaptivity Tutorial can be found below.
 - D. Ibanez (SNL), "[Creating Albany + PUMI Inputs](http://www.sandia.gov/~ikalash/AUM2017/AdaptivityTutorial/aum_inputs.pdf)".  
 - D. Ibanez (SNL), "[Advanced Adaptation](http://www.sandia.gov/~ikalash/AUM2017/AdaptivityTutorial/aum_advanced.pdf)"
 - D. Ibanez (SNL), "[Integration of Adaptation with Albany](http://www.sandia.gov/~ikalash/AUM2017/AdaptivityTutorial/aum_code_struct.pdf)".
+- D. Ibanez (SNL), "[3D Large Deformation Mechanics: Tracking Curvature](http://www.sandia.gov/~ikalash/AUM2017/AdaptivityTutorial/aum_twist_intro.pdf)". 
 
 #RSVP
 
