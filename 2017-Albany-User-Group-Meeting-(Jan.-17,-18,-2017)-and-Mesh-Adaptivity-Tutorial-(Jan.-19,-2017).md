@@ -39,7 +39,7 @@ design".
 generation architectures using Kokkos".
 - E. Phipps (SNL), "[Automatic Differentiation on Emerging Manycore Architectures with Sacado and Kokkos](http://www.sandia.gov/~ikalash/AUM2017/phipps_aum2017.pdf)".
 - A. Mota (SNL), "The MiniSolver Framework for Complex Material Models".
-- I. Tezaur (SNL), "Moderated Discussion".
+- I. Tezaur (SNL), "[Moderated Discussion](http://www.sandia.gov/~ikalash/AUM2017/aug2017_discussion.pdf)".
  
 
 
