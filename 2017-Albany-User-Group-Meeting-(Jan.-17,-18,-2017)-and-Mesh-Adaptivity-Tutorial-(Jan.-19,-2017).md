@@ -35,7 +35,7 @@ design".
 - D. Littlewood, J. Ostien, "Technology Transfer from Albany to Sandia's Engineering Codes".
 - J. Watkins, "Performance portability of the Aeras atmosphere model and FELIX land-ice model to next
 generation architectures using Kokkos".
-- E. Phipps, "Automatic Differentiation on Emerging Manycore Architectures with Sacado and Kokkos".
+- E. Phipps, "[Automatic Differentiation on Emerging Manycore Architectures with Sacado and Kokkos](http://www.sandia.gov/~ikalash/phipps_aum2017.pdf)".
 - A. Mota, "The MiniSolver Framework for Complex Material Models".
 - I. Tezaur, "Moderated Discussion".
  
