@@ -3,7 +3,7 @@ This page itemizes the current Albany TODOs, based largely on the [moderated dis
 ##Project Management
 - Come up with systematic way to "tax" current Albany projects to cover Dan Ibanez' time as Albany "shepherd".
 - Move Albany to a different space on github than gahansen, after figuring out logistics for how to do this.
-- Invite relevant POCs to weekly Monday concall.
+- Invite relevant POCs to weekly Monday concall.  Designate secretary to take meeting notes/post on wiki? 
 - Create Teams and Projects within the Repository to help organize work efforts within Albany.
 
 ##Code Maintenance/Documentation
@@ -41,12 +41,16 @@ impact on core Albany infrastructure. Currently those include:
    - Document "recipe" for porting code to Kokkos for non-experts to refer to.
 - Remove non-Kokkos code for physics that has been ported to Kokkos? 
 
-##New Features
+##Generalization of physics-specific capabilities to all Albany projects
 - Ensure that boundary conditions and certain material properties can be specified in the input file as analytic mathematical formulas (spatially-varying).
-- Generalize the top-level Albany design to allow multiple Problems
+- Generalize the top-level Albany design to allow multiple Problems (Schwarz coupling)
 - Allow the use of Physics-based block preconditioning (some of this seems to have been started).
+- Spectral elements?
 
-##PUMI Discretization
+##Adaptivity/SCOREC/PUMI
+- Create CUBIT workflow for adaptivity
+- Get distributed paramters to work with PUMI discretization method?
+- Convert LCM tests to work with PUMI/SCOREC? 
 - Create a GitHub wiki page describing how to compile with PUMI and Omega_h. 
 - Move towards running Albany STK-free. The following features need to be added to the
 PUMI Discretization:
