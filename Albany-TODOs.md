@@ -12,6 +12,7 @@ This page itemizes the current Albany TODOs, based largely on the [moderated dis
 - Put in place develop/master branch workflow - creates incentives for developers to fix broken tests (e.g., cannot push to master until failing tests are fixed).
 - Create separate issue for longer tests? 
 - Use github issues for bug fixes, feature requests, other communication, etc. 
+- Remove obsolete code (need to decide what is obsolete).
 
 ##Tpetra/Thyra Porting
 - Convert the following physics/capabilities in Albany to Tpetra/Thyra:
