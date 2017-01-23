@@ -38,7 +38,7 @@ design".
 - J. Watkins (SNL/Stanford University), "[Performance portability of the Aeras atmosphere model and FELIX land-ice model to next
 generation architectures using Kokkos](http://www.sandia.gov/~ikalash/AUM2017/AlbanyUserGroupMeeting_Watkins.pdf)".
 - E. Phipps (SNL), "[Automatic Differentiation on Emerging Manycore Architectures with Sacado and Kokkos](http://www.sandia.gov/~ikalash/AUM2017/phipps_aum2017.pdf)".
-- A. Mota (SNL), "The MiniSolver Framework for Complex Material Models".
+- A. Mota (SNL), "[The MiniSolver Framework for Complex Material Models](http://www.sandia.gov/~ikalash/AUM2017/minitensor.pdf)".
 - I. Tezaur (SNL), "[Moderated Discussion](http://www.sandia.gov/~ikalash/AUM2017/aug2017_discussion.pdf)".
  
 
