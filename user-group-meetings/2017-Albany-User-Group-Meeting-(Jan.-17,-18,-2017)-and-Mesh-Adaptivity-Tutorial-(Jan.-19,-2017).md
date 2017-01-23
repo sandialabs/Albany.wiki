@@ -77,7 +77,6 @@ the repository are resolved:
 - Move the Albany repository to a GitHub Organization. Since the user name "Albany" is taken, another name needs to be invented.
 - Create Teams and Projects within the Repository to help organize work efforts within Albany.
 - Clean up the Dashboards. Currently most dashboards have some long-standing failures, which undermines the
-whole purpose of such Dashboards.
 - Possibly move to a master/develop workflow with automated gatekeeping. This remains up for discussion.
 - Remove Albany sub-projects identified as being discontinued, starting with those which have the most
 impact on core Albany infrastructure. Currently those include:
