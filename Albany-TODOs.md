@@ -21,6 +21,7 @@ impact on core Albany infrastructure. Currently those include:
    - Stochastic Galerkin systems
    - Hydride 
    - CTM
+- Fix the deprecation warnings on most evaluators caused by non-constant dependent field types
 
 ##Tpetra/Thyra Porting
 - Convert the following physics/capabilities in Albany to Tpetra/Thyra:
