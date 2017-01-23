@@ -8,7 +8,7 @@ Code Maintenance
 - Give Dan Ibanez access to machines where current CDash testing happens.
 - Create "master" CDash tests with everything possible enabled.
 
-Tpetra/Thyra/Kokkos Porting
+Tpetra/Thyra Porting
 - Convert the following physics/capabilities in Albany to Tpetra/Thyra:
    - ATO (in progress by Irina Tezaur)
    - QCAD (conversion needs to be completed)
@@ -19,6 +19,12 @@ Tpetra/Thyra/Kokkos Porting
    - Certain physics/capabilities are still based on Epetra (see above)
    - Tpetra linear solvers not as performant as Epetra ones (affects FELIX in particular).
 
+Kokkos Porting
+- Complete porting of finite element assembly to Kokkos
+- Try linear solve in Albany on next-gen architectures (e.g., GPUs) - should be possible using simple preconditioners (POC: Siva Rajamanickam).
+- Optimize code to obtain good performance on GPUs, Intel Xeon Phis, etc.
+   - Document "recipe" for porting code to Kokkos for non-experts to refer to.
+- Remove non-Kokkos code for physics that has been ported to Kokkos? 
 
 
 
