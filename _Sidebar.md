@@ -1,13 +1,9 @@
-### [[Albany Capabilities|Albany-capabilities]]
+### [[Capabilities|Albany-capabilities]]
 
-### [Albany Nightly Test Results](http://my.cdash.org/index.php?project=Albany)
+### [[Compiling|building-albany-and-supporting-tools]]
 
-### [[Updating the Wiki and Web Pages|Updating-the-wiki]]
+### [Nightly Tests](http://my.cdash.org/index.php?project=Albany)
 
-### [[Building Albany and Supporting Tools|building-albany-and-supporting-tools]]
+### [[Wiki HowTo|Updating-the-wiki]]
 
-### [[2014 PAALS Tutorial|PAALS-Tutorial-2014]]
-
-### [[2015 PAALS Tutorial|PAALS-Tutorial-2015]]
-
-### [[2016 PAALS Tutorial|PAALS-Tutorial-2016]]
+### [[PAALS Tutorials|PAALS-Tutorial-Series]]
