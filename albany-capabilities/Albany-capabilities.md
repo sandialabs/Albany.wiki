@@ -32,3 +32,5 @@ solve a wide variety of multiphysics problems.
 
 * Albany is a capability contributing to the Department of Energy's 
 [FASTMath SciDAC Institute](http://www.fastmath-scidac.org/software/albany.html)
+
+* Albany has begun demonstrating [performance on new architectures](Albany-performance-on-next-generation-platforms)
