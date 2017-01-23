@@ -1,1 +1,1 @@
-## [Building Albany](building-albany-and-supporting-tools/Building-Albany-and-supporting-tools.md)
+## [Building Albany](Building-Albany-and-supporting-tools)
