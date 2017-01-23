@@ -6,8 +6,10 @@
 
 ### [[Code HowTo|Code-HowTo]]
 
-### [[Wiki HowTo|Updating-the-wiki]]
+### [[User Group Meetings|User-Group-Meetings]]
 
 ### [[PAALS Tutorials|PAALS-Tutorial-Series]]
+
+### [[Wiki HowTo|Updating-the-wiki]]
 
 ### [[Good Commits|LCM-Status:-Last-known-commits-that-work]]
