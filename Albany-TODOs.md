@@ -3,6 +3,7 @@ This page itemizes the current Albany TODOs, based largely on the [moderated dis
 ##Project Management
 - Come up with systematic way to "tax" current Albany projects to cover Dan Ibanez' time as Albany "shepherd".
 - Move Albany to a different space on github than gahansen, after figuring out logistics for how to do this.
+- Invite relevant POCs to weekly Monday concall.
 
 ##Code Maintenance/Documentation
 - Give Dan Ibanez access to machines where current CDash testing happens.
@@ -10,6 +11,7 @@ This page itemizes the current Albany TODOs, based largely on the [moderated dis
 - Prune build options; document what compilers are/are not supported for Albany.
 - Put in place develop/master branch workflow - creates incentives for developers to fix broken tests (e.g., cannot push to master until failing tests are fixed).
 - Create separate issue for longer tests? 
+- Use github issues for bug fixes, feature requests, other communication, etc. 
 
 ##Tpetra/Thyra Porting
 - Convert the following physics/capabilities in Albany to Tpetra/Thyra:
