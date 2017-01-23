@@ -68,4 +68,38 @@ http://doodle.com/poll/4cuckguii4tt4hka
  
 For questions about the 2017 AUG meeting or mesh adaptivity tutorial, please feel free to contact us (Irina Tezaur ikalash@sandia.gov, Alejandro Mota amota@sandia.gov) if you have any questions.
 
- 
+#Action Items 
+
+Below is a list of some concrete items brought up at the meeting.
+They will be converted into issues once the first few items regarding
+the repository are resolved:
+
+- Move the Albany repository to a GitHub Organization. Since the user name "Albany" is taken, another name needs to be invented.
+- Create Teams and Projects within the Repository to help organize work efforts within Albany.
+- Clean up the Dashboards. Currently most dashboards have some long-standing failures, which undermines the
+whole purpose of such Dashboards.
+- Possibly move to a master/develop workflow with automated gatekeeping. This remains up for discussion.
+- Remove Albany sub-projects identified as being discontinued, starting with those which have the most
+impact on core Albany infrastructure. Currently those include:
+   - Aeras
+   - Epetra-based Embedded UQ systems
+   - Stochastic Galerkin systems
+   - Hydride 
+   - CTM
+- Remove Epetra, meaning that it should be possible to execute all the Albany sub-projects using
+an Epetra-free build.
+- Ensure Trilinos can be built Epetra-free. Work by @gahansen to be continued by @ibaned.
+- Ensure that boundary conditions and certain material properties can be specified in the input file
+as analytic mathematical formulas (spatially-varying).
+- Generalize the top-level Albany design to allow multiple Problems
+- Allow the use of Physics-based block preconditioning (some of this seems to have been started).
+- Create a GitHub wiki page describing how to compile with PUMI and Omega_h. 
+- Move towards running Albany STK-free. The following features need to be added to the
+PUMI Discretization:
+   - Ability to read Exodus files
+   - provide DistParams functionality
+- Continue development and V&V efforts of LCM with adaptivity
+   - Compare with/without RCU
+   - V&V for the stabilized mixed pressure formulation
+   - V&V for an adaptive simulation
+   - Explore other element formulations if above runs into trouble
