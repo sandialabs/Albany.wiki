@@ -1,1 +1,4 @@
-This page itemizes the current Albany TODOs, based largely on the [moderated discussion](http://www.sandia.gov/~ikalash/AUM2017/aug2017_discussion.pdf) session at the 2017 Albany User Meeting. 
+This page itemizes the current Albany TODOs, based largely on the [moderated discussion](http://www.sandia.gov/~ikalash/AUM2017/aug2017_discussion.pdf) session at the 2017 Albany User Meeting. This list will likely be moved to the Albany github page at a later date.
+
+Project Management
+- Come up with systematic way to "tax" current Albany projects to cover Dan Ibanez' time as Albany "shepherd".
