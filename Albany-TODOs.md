@@ -3,7 +3,7 @@ This page itemizes the current Albany TODOs, based largely on the [moderated dis
 ##Project Management
 - Come up with systematic way to "tax" current Albany projects to cover Dan Ibanez' time as Albany "shepherd".
 - Move Albany to a different space on github than gahansen, after figuring out logistics for how to do this.
-- Invite relevant POCs to weekly Monday concall.
+- Invite relevant POCs to weekly Monday concall.  Designate secretary to take meeting notes/post on wiki? 
 
 ##Code Maintenance/Documentation
 - Give Dan Ibanez access to machines where current CDash testing happens.
