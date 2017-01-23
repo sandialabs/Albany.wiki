@@ -32,5 +32,11 @@ This page itemizes the current Albany TODOs, based largely on the [moderated dis
    - Document "recipe" for porting code to Kokkos for non-experts to refer to.
 - Remove non-Kokkos code for physics that has been ported to Kokkos? 
 
+##Generalization of physics-specific capabilities to all Albany projects
+- Block preconditioning
+- Schwarz coupling
+- Spectral elements? 
+
+
 
 
