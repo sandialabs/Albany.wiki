@@ -32,7 +32,7 @@ mesh adaptation](http://www.sandia.gov/~ikalash/AUM2017/albany_ug_goal.pdf)".
 - J. Robbins (SNL), "Engineering with Albany: Using a non-conformal geometry description to enable optimizationbased
 design".
 - J. Fike (SNL), "[Model Reduction Capabilities in Albany](http://www.sandia.gov/~ikalash/AUM2017/fike_presentation_AlbanyUserMeeting_Jan2017.pdf)".
-- M. Perego (SNL), "Solving PDE constrained optimization problems in Albany".
+- M. Perego (SNL), "[Solving PDE constrained optimization problems in Albany](http://www.sandia.gov/~ikalash/AUM2017/Perego_AUM_2017.pdf)".
 - E. Nielsen (SNL), "[Cooking with QCAD: Salt, Pepper, and Plans](http://www.sandia.gov/~ikalash/AUM2017/AUM_enielse.pdf)".
 - D. Littlewood (SNL), J. Ostien (SNL), "Technology Transfer from Albany to Sandia's Engineering Codes".
 - J. Watkins (SNL/Stanford University), "[Performance portability of the Aeras atmosphere model and FELIX land-ice model to next
