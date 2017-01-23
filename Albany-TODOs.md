@@ -37,6 +37,11 @@ This page itemizes the current Albany TODOs, based largely on the [moderated dis
 - Schwarz coupling
 - Spectral elements? 
 
+##Adaptivity/SCOREC/PUMI
+- Create CUBIT workflow for adaptivity
+- Get distributed paramters to work with PUMI discretization method?
+- Convert LCM tests to work with PUMI/SCOREC? 
+
 
 
 
