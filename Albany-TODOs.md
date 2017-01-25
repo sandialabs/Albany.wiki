@@ -30,6 +30,7 @@ impact on core Albany infrastructure. Currently those include:
    - MOR 
    - Embedded UQ?  Porting of embedded ensembles in in progress by Jeff Fike
    - Complete Tpetra transition for PDE-constrained optimization 
+   - Distributed parameters - convert to Tpetra and clean up ifdef guards.  It is unclear right now if distributed parameters work correctly in no-Epetra build.
 - Remove Epetra from Albany? Prerequisites include:
    - Certain physics/capabilities are still based on Epetra. Those will have to be converted.
    - Tpetra linear solvers not as performant as Epetra ones (affects FELIX in particular). Trilinos is moving forward with Tpetra, so we need to put pressure on Tpetra Trilinos developers to improve performance. Collecting Epetra benchmarks prior to conversion will be useful.
