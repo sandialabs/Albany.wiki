@@ -42,6 +42,7 @@ impact on core Albany infrastructure. Currently those include:
 - Optimize code to obtain good performance on GPUs, Intel Xeon Phis, etc.
    - Document "recipe" for porting code to Kokkos for non-experts to refer to.
 - Remove non-Kokkos code for physics that has been ported to Kokkos? 
+- Do something about Epetra tests with CUDA - turn off or put Kokkos_initialize/finalize in Main_Solve.cpp?  Are these tests meant to run on GPU?
 
 ##Generalization of physics-specific capabilities to all Albany projects
 - Ensure that boundary conditions and certain material properties can be specified in the input file as analytic mathematical formulas (spatially-varying).
