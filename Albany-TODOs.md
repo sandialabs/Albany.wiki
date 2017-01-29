@@ -26,6 +26,7 @@ impact on core Albany infrastructure. Currently those include:
 ##Tpetra/Thyra Porting
 - Convert the following physics/capabilities in Albany to Tpetra/Thyra:
    - ATO (in progress by Irina Tezaur)
+      - 1/28/17 status: code is converted to Tpetra/Thyra and tests pass, except those involving distributed responses.  Could use help debugging.
    - QCAD (conversion needs to be completed)
    - MOR 
    - Embedded UQ?  Porting of embedded ensembles in in progress by Jeff Fike
