@@ -1,3 +1,5 @@
+## [Formatting Tools](Formatting-Tools)
+
 ## [Albany as a Library](Albany-as-a-Library)
 
 ## [Kokkos Code Patterns](Code-patterns-in-Kokkos-enabled-Albany)
@@ -9,3 +11,4 @@
 ## [Kokkos Intro](Introduction-to-Kokkos)
 
 ## [ParaView Viz](Paraview-Visualization)
+
