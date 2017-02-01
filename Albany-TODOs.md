@@ -39,10 +39,12 @@ impact on core Albany infrastructure. Currently those include:
 
 ##Kokkos Porting
 - Complete porting of finite element assembly to Kokkos
+   - Replace std::vector with Kokkos::vector so tests run with CUDA.
+   - Increase default workset size, at least when CUDA is on, so tests run faster and do not time out.
 - Try linear solve in Albany on next-gen architectures (e.g., GPUs) - should be possible using simple preconditioners (POC: Siva Rajamanickam).
 - Optimize code to obtain good performance on GPUs, Intel Xeon Phis, etc.
    - Document "recipe" for porting code to Kokkos for non-experts to refer to.
-- Remove non-Kokkos code for physics that has been ported to Kokkos? 
+- Remove non-Kokkos code for physics that has been ported to Kokkos? - hold off on this until we have one physics working well with Kokkos on all platforms.
 - Do something about Epetra tests with CUDA - turn off or put Kokkos_initialize/finalize in Main_Solve.cpp?  Are these tests meant to run on GPU?
 
 ##Generalization of physics-specific capabilities to all Albany projects
