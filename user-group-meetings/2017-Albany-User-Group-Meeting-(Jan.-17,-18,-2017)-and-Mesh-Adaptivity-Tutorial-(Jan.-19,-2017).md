@@ -28,7 +28,7 @@ problems](http://www.sandia.gov/~ikalash/AUM2017/2017AlbanyPresentation_Chen.pdf
 - B. Granzow (RPI), "[A template-based generic programming
 approach to goal-oriented error estimation and
 mesh adaptation](http://www.sandia.gov/~ikalash/AUM2017/albany_ug_goal.pdf)".
-- G. Hansen (SNL), "Mesh Adaptation in Albany".
+- G. Hansen (SNL), "[Mesh Adaptation in Albany](http://www.sandia.gov/~ikalash/AUM2017/GAH.pdf)".
 - J. Robbins (SNL), "Engineering with Albany: Using a non-conformal geometry description to enable optimizationbased
 design".
 - J. Fike (SNL), "[Model Reduction Capabilities in Albany](http://www.sandia.gov/~ikalash/AUM2017/fike_presentation_AlbanyUserMeeting_Jan2017.pdf)".
