@@ -34,7 +34,7 @@ design".
 - J. Fike (SNL), "[Model Reduction Capabilities in Albany](http://www.sandia.gov/~ikalash/AUM2017/fike_presentation_AlbanyUserMeeting_Jan2017.pdf)".
 - M. Perego (SNL), "[Solving PDE constrained optimization problems in Albany](http://www.sandia.gov/~ikalash/AUM2017/Perego_AUM_2017.pdf)".
 - E. Nielsen (SNL), "[Cooking with QCAD: Salt, Pepper, and Plans](http://www.sandia.gov/~ikalash/AUM2017/AUM_enielse.pdf)".
-- D. Littlewood (SNL), J. Ostien (SNL), "Technology Transfer from Albany to Sandia's Engineering Codes".
+- D. Littlewood (SNL), J. Ostien (SNL), "[Technology Transfer from Albany to Sandia's Engineering Codes](http://www.sandia.gov/~ikalash/AUM2017/LittlewoodOstien_AlbanyUsersMtg_2017_01_18.pdf)".
 - J. Watkins (SNL/Stanford University), "[Performance portability of the Aeras atmosphere model and FELIX land-ice model to next
 generation architectures using Kokkos](http://www.sandia.gov/~ikalash/AUM2017/AlbanyUserGroupMeeting_Watkins.pdf)".
 - E. Phipps (SNL), "[Automatic Differentiation on Emerging Manycore Architectures with Sacado and Kokkos](http://www.sandia.gov/~ikalash/AUM2017/phipps_aum2017.pdf)".
