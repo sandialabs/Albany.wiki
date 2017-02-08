@@ -45,3 +45,5 @@
 [[Building Albany on Debian 8.3 stable VM | Building Albany on Debian 8.3 stable VM]]
 
 [[Building Albany on CCI DRP | Building Albany on CCI DRP]]
+
+[[Building-Albany-on-Ride-or-White | Building-Albany-on-Ride-or-White]]
