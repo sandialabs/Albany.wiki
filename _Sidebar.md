@@ -2,6 +2,8 @@
 
 ### [[Capabilities|Albany-capabilities]]
 
+### [[Sub-Projects|Sub-Projects]]
+
 ### [[Compiling|building-albany-and-supporting-tools]]
 
 ### [Nightly Tests](http://my.cdash.org/index.php?project=Albany)
