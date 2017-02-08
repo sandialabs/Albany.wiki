@@ -77,7 +77,7 @@ make -j
 
 ## Building Albany with Kokkos::OpenMP
 
-The same build instructions for Albany with Kokkos::Serial can be used to build Albany with Kokkos::OpenMP except that the configuration file `${HOME}/Albany/doc/ride-white/do-cmake-trilinos-openmp` needs to be used instead of `${HOME}/Albany/doc/ride-white/do-cmake-trilinos-serial. Also, `hwloc` needs to be installed locally.
+The same build instructions for Albany with Kokkos::Serial can be used to build Albany with Kokkos::OpenMP except that the configuration file `${HOME}/Albany/doc/ride-white/do-cmake-trilinos-openmp` needs to be used instead of `${HOME}/Albany/doc/ride-white/do-cmake-trilinos-serial`. Also, `hwloc` needs to be installed locally.
 
 ### Building hwloc
 
