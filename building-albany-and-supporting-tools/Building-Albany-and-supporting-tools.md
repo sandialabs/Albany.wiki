@@ -2,6 +2,8 @@
 
 [[Simple Albany Configuration|simple-albany-configuration]]
 
+[[Building with SCOREC|Building-with-SCOREC]]
+
 [[Building on OSX Mountain Lion using Intel|mountain-lion-using-intel]]
 
 [[Building on OSX Mountain Lion using Clang|mountain-lion-using-clang]]
