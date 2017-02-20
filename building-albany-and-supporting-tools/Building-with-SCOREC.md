@@ -38,7 +38,12 @@ After which it should be as simple adding
 -DTrilinos_ENABLE_SCOREC:BOOL=ON
 ```
 to your Trilinos `do-configure` script,
-as well as pointing it to the right ParMETIS TPL location.
+as well as pointing it to the right ParMETIS TPL location like this:
+```
+-DTPL_ENABLE_ParMETIS:STRING=ON \
+-DParMETIS_INCLUDE_DIRS:PATH=$HOME/install/gcc/parmetis/include \
+-DParMETIS_LIBRARY_DIRS:PATH=$HOME/install/gcc/parmetis/lib \
+```
 
 ## Enable SCOREC in Albany
 
