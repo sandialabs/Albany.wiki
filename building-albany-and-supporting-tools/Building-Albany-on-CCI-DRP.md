@@ -277,7 +277,6 @@ This is what srun.sh contains:
 ln -s /usr/lib64/libslurm.so.30 libslurm.so.26
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$PWD
 
-export SIM_LICENSE_FILE=/gpfs/u/barn/PGES/shared/simmetrix/license.txt
 export LD_LIBRARY_PATH=/gpfs/u/home/ADDM/ADDMgnzw/barn-shared/albany/lib:$LD_LIBRARY_PATH
 export LD_LIBRARY_PATH=/gpfs/u/home/ADDM/ADDMgnzw/scratch/tpls/lib:$LD_LIBRARY_PATH
 export LD_LIBRARY_PATH=/gpfs/u/home/ADDM/ADDMgnzw/scratch/trilinos/install/lib:$LD_LIBRARY_PATH
