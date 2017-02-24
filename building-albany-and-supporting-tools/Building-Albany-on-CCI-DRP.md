@@ -264,6 +264,8 @@ cmake \
 
 ## Job Submission
 
+Before submitting a job ensure you have ssh'd to either drpfen01 or drpfen02 and loaded the modules [here](https://github.com/gahansen/Albany/wiki/Building-Albany-on-CCI-DRP#setup)
+
 ```
 sbatch -t 30 -p debug -n 1 srun.sh
 ```
