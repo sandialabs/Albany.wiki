@@ -7,7 +7,7 @@ module purge
 module load cmake/3.3.2
 module load gcc/4.9.1_1
 module load openmpi/1.8.1_1
-module load simmetrix/simModSuite/11.0-170119dev
+module load simmetrix/simModSuite/11.0-170217dev
 ```
 
 ## TPLS
