@@ -6,7 +6,7 @@ Trilinos:
 
 Albany:
 
-ffb9e2558f25dd1bbaa6709b7f1a8a89d7539d39
+46716734915cd4cb8637fd50abfc5c88c8589624
 
 To sync to these commits use the following command either in the Albany or Trilinos directories:
 
