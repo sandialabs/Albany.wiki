@@ -240,6 +240,18 @@ cmake \
 ## Albany
 
 ```
+git clone https://github.com/gahansen/Albany
+cd Albany
+mkdir build
+cd build
+./do-config-albany.sh
+```
+
+where the ./do-config-albany.sh looks like:
+
+(you will need to modify the ALB_DIR variable)
+
+```
 export TRI_DIR=/gpfs/u/home/ADDM/ADDMgnzw/scratch/trilinos/install
 export ALB_DIR=/gpfs/u/home/ADDM/ADDMgnzw/barn-shared/albany
 cmake \
