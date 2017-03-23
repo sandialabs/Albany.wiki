@@ -4,6 +4,8 @@
 
 [[Building with SCOREC|Building-with-SCOREC]]
 
+[[Building with YAML|Building-Trilinos-with-YAML]]
+
 [[Building on OSX Mountain Lion using Intel|mountain-lion-using-intel]]
 
 [[Building on OSX Mountain Lion using Clang|mountain-lion-using-clang]]
