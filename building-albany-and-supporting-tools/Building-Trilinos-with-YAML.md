@@ -20,6 +20,7 @@ cmake $HOME/src/yaml-cpp \
 -DCMAKE_INSTALL_PREFIX:PATH=$HOME/install/gcc/yaml-cpp \
 -DCMAKE_BUILD_TYPE:STRING=RelWithDebInfo \
 -DBUILD_SHARED_LIBS:BOOL=ON \
+-DYAML_CPP_BUILD_TOOLS:BOOL=OFF \
 2>&1 | tee config_log
 ```
 
