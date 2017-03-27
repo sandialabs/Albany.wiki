@@ -85,6 +85,17 @@ cmake \
  -D GKLIB_PATH=${metis}/GKlib \
 ```
 
+### yaml-cpp
+```
+cmake .. \
+-DCMAKE_CXX_COMPILER=mpicxx \
+-DCMAKE_INSTALL_PREFIX=/gpfs/u/home/ADDM/ADDMgnzw/scratch/tpls \
+-DCMAKE_BUILD_TYPE=RelWithDebInfo \
+-DBUILD_SHARED_LIBS=ON \
+-DYAML_CPP_BUILD_TOOLS=OFF \
+2>&1 | tee config_log
+```
+
 ## Trilinos
 
 ```
