@@ -220,7 +220,7 @@ cmake \
 \
  -D TPL_ENABLE_yaml-cpp=ON \
  -D yaml-cpp_INCLUDE_DIRS=$YAMLDIR/include \
- -D yaml-cpp_LIBRARY_DIRS=$YAMLDIR/install/gcc/yaml-cpp/lib \
+ -D yaml-cpp_LIBRARY_DIRS=$YAMLDIR/lib \
 \
  -D Zoltan_ENABLE_ULLONG_IDS=ON \
  -D Teuchos_ENABLE_LONG_LONG_INT=$HAVE_LL \
