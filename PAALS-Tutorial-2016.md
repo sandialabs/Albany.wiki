@@ -20,7 +20,9 @@
 ATPESC 2016 Unstructured Mesh Technologies  [[Slides|http://press3.mcs.anl.gov/atpesc/files/2016/08/Hansen_315aug5_fastmath-unstructuredmesh.pdf]] and [[Video|https://youtu.be/a2WzWPl2j04]].
 
 ## Exercise 1 - Partitioning
+
 <table align="right"><caption align="bottom">Partition of 100,000 element mesh of Greenland to 16 parts using ParMA and Zoltan's interface to ParMETIS (left) and recursive inertial bi-section (right).  In each image the initial Zoltan partition is shown on the left and the ParMA partition on the right. </caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/pmetis.png"><img width=300 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/pmetis.png"></a></td><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/rib.png"><img width=300 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/rib.png"></a></td></tr></table>
+
 * Demonstrates
   * SCOREC API interfacing with Zoltan to control mesh partitioning
   * SCOREC ParMA diffusive partition improvement
@@ -86,6 +88,7 @@ src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/greenland_vel_n
 <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/greenland_fields.png"><img width=600 align="right" 
 src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/greenland_fields.png"></a>
 </td></tr></table> 
+
 
 * Background: The above figure shows the magnitude of the ice velocity of the Greenland ice sheet. Accuracy in the calculated ice velocity is essential to determine ice sheet dynamics. In particular, we need to accurately compute the velocity in ice streams because they significantly impact how much ice is discharged into the ocean.
 * Question: Is the mesh fine enough to accurately model high velocities? Where you expect that the mesh should be refined to accurately simulate the velocity? 
