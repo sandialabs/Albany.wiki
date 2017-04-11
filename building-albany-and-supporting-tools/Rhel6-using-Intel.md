@@ -1,11 +1,11 @@
 This set of build instructions are for the Albany suite on Rhel6 linux.
 
-The compilers are Intel 16.0, Intel MPI 5.0, and RHEL 6 linux.
+The compilers are Intel 17.0, Intel MPI 5.1, and RHEL 6 linux.
 
 Modules on CEE:
 
-		module load sierra-devel/intel-16.0-intelmpi-5.0
-		module load sierra-mkl/16.0-2016.3.210
+		module load sierra-devel/intel-17.0.1-intelmpi-5.1
+		module load sierra-mkl/17.0-2017.2.174
 
 
 # Build supporting packages
@@ -19,9 +19,9 @@ Notes: In this example
 
 ## Building ZLib
 
-* Version 1.2.8
+* Version 1.2.11
 
-		CC=mpiicc CFLAGS=-O3 ./configure --64 --archs="-arch x86_64" --prefix=/projects/albany/intel5.0
+		CC=mpiicc CFLAGS=-O1 ./configure --64 --prefix=/projects/albany/intel5.1
         make -j 4
         make install
 
@@ -80,9 +80,16 @@ Notes: In this example
 
 		echo "using intel-linux : : /sierra/sntools/SDK/compilers/intel/composer_xe_2015.3.187/bin/intel64/icpc : <cxxflags>"-xHOST -O3 -no-prec-div -fp-model fast=2" ;" >> ./tools/build/v2/user-config.jam
 		echo "using mpi : /sierra/sntools/SDK/mpi/intel/5.0.1.035/bin64/mpiicpc : <cxxflags>"-I/sierra/sntools/SDK/mpi/intel/5.0.1.035/intel64/include -xHOST -O3 -no-prec-div -fp-model fast=2" ;" >> ./tools/build/v2/user-config.jam
-		./bootstrap.sh --with-libraries=signals,regex,filesystem,system,mpi,serialization,thread,program_options,exception --prefix=/projects/albany
-		./b2 -j 4
-		./b2 -j 4 install
+		./bootstrap.sh --with-toolset=intel-linux --with-libraries=signals,regex,filesystem,system,mpi,serialization,thread,program_options,exception --prefix=/projects/albany/intel5.0
+		./b2 toolset=intel-linux -j 4
+		./b2 toolset=intel-linux -j 4 install
+
+* The above bjam command gave me an error, so I removed the following lines from project-config.jam:
+
+        if ! intel-linux in [ feature.values <toolset> ]
+        {
+            using intel-linux ;
+        }
 
 ## Building ParMetis
 
@@ -153,9 +160,11 @@ Notes: In this example
 
 * Build SuperLU
 
-		make -j 4
+		make
 		cd SRC
 		cp *.h /projects/albany/intel5.0/SuperLU_4.3/include		
+
+* Note: Do not make SuperLU in parallel (-j * make argument) as the build will be incomplete.
 
 ## Build HWLOC
 
