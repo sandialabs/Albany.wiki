@@ -25,6 +25,26 @@ Notes: In this example
         make -j 4
         make install
 
+## Building Yaml
+
+* git clone git@github.com:jbeder/yaml-cpp.git
+
+		INTEL_MPI_DIR=/sierra/sntools/SDK/compilers/intel/composer_xe_2017.2.174/compilers_and_libraries_2017.2.174/linux/mpi/intel64
+
+		cmake \
+			-DCMAKE_CXX_COMPILER:STRING=${INTEL_MPI_DIR}/bin/mpiicpc \
+			-DCMAKE_CXX_FLAGS:STRING='-O3 -DNDEBUG -diag-disable=cpu-dispatch -mkl=sequential' \
+			-DCMAKE_C_COMPILER:STRING=${INTEL_MPI_DIR}/bin/mpiicc \
+			-DCMAKE_C_FLAGS:STRING='-O3 -DNDEBUG -diag-disable=cpu-dispatch -mkl=sequential' \
+			-DCMAKE_INSTALL_PREFIX:PATH=/projects/albany/intel5.1 \
+			-DCMAKE_BUILD_TYPE:STRING=Release \
+			-DBUILD_SHARED_LIBS:BOOL=ON \
+			-DYAML_CPP_BUILD_TOOLS:BOOL=OFF \
+		..
+
+        make -j 4
+        make install
+
 ## Building HDF5
 
 * Version 1.8.17

@@ -14,15 +14,35 @@
 
 ## Building ZLib
 
-* Version 1.2.8
+* Version 1.2.11
 
-		CFLAGS="-O3 -march=native" ./configure --64 --archs="-arch x86_64" --prefix=/usr/local/mpich-3.1.4
+		CC=mpicc CFLAGS="-O3 -march=native" ./configure --64 --archs="-arch x86_64" --prefix=/usr/local/mpich-3.1.4
+        make -j 4
+        make install
+
+## Building Yaml
+
+* git clone git@github.com:jbeder/yaml-cpp.git
+
+        GCC_MPI_DIR=/usr/local/mpich-3.1.4
+
+        cmake \
+            -DCMAKE_CXX_COMPILER:STRING=${GCC_MPI_DIR}/bin/mpicxx \
+            -DCMAKE_CXX_FLAGS:STRING='-march=native -O3 -DNDEBUG' \
+            -DCMAKE_C_COMPILER:STRING=${GCC_MPI_DIR}/bin/mpicc \
+            -DCMAKE_C_FLAGS:STRING='-march=native -O3 -DNDEBUG' \
+            -DCMAKE_INSTALL_PREFIX:PATH=/usr/local/mpich-3.1.4 \
+            -DCMAKE_BUILD_TYPE:STRING=Release \
+            -DBUILD_SHARED_LIBS:BOOL=ON \
+            -DYAML_CPP_BUILD_TOOLS:BOOL=OFF \
+        ..
+
         make -j 4
         make install
 
 ## Building HDF5
 
-* Version 1.8.17
+* Version 1.10.0-patch1
 
 		./configure CC=mpicc FC=mpifort CXX=mpicxx CXXFLAGS="-fPIC -march=native -O3" CFLAGS="-fPIC -march=native -O3" FCFLAGS="-fPIC -march=native -Wa,-q -O3" LDFLAGS="-fPIC -L/usr/local/mpich-3.1.4/lib -march=native -O3" --enable-parallel --with-zlib=/usr/local/mpich-3.1.4 --prefix=/usr/local/mpich-3.1.4
         make -j 4
@@ -30,20 +50,21 @@
 
 ## Building parallel-netcdf
 
-* Version 1.7.0
+* Version 1.8.1
 
 * Configure and build:
 
-
 		./configure --prefix=/usr/local/mpich-3.1.4 CC=/usr/local/mpich-3.1.4/bin/mpicc \
 		FC=/usr/local/mpich-3.1.4/bin/mpifort CXX=/usr/local/mpich-3.1.4/bin/mpicxx \
-		CXXFLAGS="-O3 -march=native -fPIC" CFLAGS="-O3 -march=native -fPIC" FFLAGS="-O3 -march=native -fPIC"
+		CXXFLAGS="-O3 -march=native -fPIC" CFLAGS="-O3 -march=native -fPIC" FFLAGS="-O3 -march=native -fPIC" \
+        FCFLAGS="-O3 -march=native -fPIC"
+
         make -j 4 
         make install
 
 ## Building Netcdf
 
-* Version 4.4.0
+* Version 4.4.1.1
 
 * Edit the file `include/netcdf.h`. Make the following edits near line 265:
 
@@ -56,9 +77,9 @@
 * Build
 
 		./configure --prefix=/usr/local/mpich-3.1.4 CC=mpicc FC=mpifort CXX=mpicxx \
-		CFLAGS="-I/usr/local/mpich-3.1.4/include -march=native -O3" \
-		CXXFLAGS="-I/usr/local/mpich-3.1.4/include -march=native -O3" \
-		FCFLAGS="-I/usr/local/mpich-3.1.4/include -march=native -Wa,-q -O3" \
+		CFLAGS="-fPIC -I/usr/local/mpich-3.1.4/include -march=native -O3" \
+		CXXFLAGS="-fPIC -I/usr/local/mpich-3.1.4/include -march=native -O3" \
+		FCFLAGS="-fPIC -I/usr/local/mpich-3.1.4/include -march=native -Wa,-q -O3" \
 		LDFLAGS=-L/usr/local/mpich-3.1.4/lib --disable-fsync --disable-doxygen --enable-netcdf4 --enable-pnetcdf
         make -j 4 
         make install
