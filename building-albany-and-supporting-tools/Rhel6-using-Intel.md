@@ -171,7 +171,6 @@ Notes: In this example
 		SUPERLULIB      = $(SuperLUroot)/lib/libsuperlu_4.3.a
 		TMGLIB          = libtmglib.a
 		MKLHOME         = /sierra/sntools/SDK/compilers/intel/composer_xe_2017.2.174/compilers_and_libraries_2017.2.174/linux/mkl/lib/intel64
-#		BLASDEF     = -DUSE_VENDOR_BLAS
 		BLASLIB     = -L${MKLHOME} -lmkl_intel_lp64 -lmkl_sequential -lmkl_core
 		LIBS        = $(SUPERLULIB) $(BLASLIB)
 		ARCH         = xiar
@@ -184,7 +183,6 @@ Notes: In this example
 		FFLAGS       = -O3 -mkl=sequential
 		LOADER       = $(CC)
 		LOADOPTS     =
-#		CDEFS        = -DAdd_
 		MATLAB       = /usr/sww/matlab
 
 * Build SuperLU
