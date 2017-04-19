@@ -40,6 +40,10 @@
         make -j 4
         make install
 
+* Need to edit the rpath after the dylib is installed
+
+		install_name_tool -id /usr/local/mpich-3.1.4/lib/libyaml-cpp.0.5.3.dylib /usr/local/mpich-3.1.4/lib/libyaml-cpp.0.5.3.dylib
+
 ## Building HDF5
 
 * Version 1.10.0-patch1
@@ -86,11 +90,19 @@
 
 ## Building Boost
 
-* Version 1.60.0
+* Version 1.63.0
+
+* I could not figure out how to get the boost build to properly treat the "rpath" on Yosemite, so I hacked it. Please edit "tools/build/src/tools/darwin.jam", changing the following line to change the install name to include the install path:
+
+		actions link.dll bind LIBRARIES
+		{
+		    "$(CONFIG_COMMAND)" -dynamiclib -Wl,-single_module -install_name "/usr/local/mpich-3.1.4/lib/$(<:B)$(<:S)" -L"$(LINKPATH)" -o "$(<)" "$(>)" "$(LIBRARIES)" -l$(FINDLIBS-SA) -l$(FINDLIBS-ST) $(FRAMEWORK_PATH) -framework$(_)$(FRAMEWORK:D=:S=) $(OPTIONS) $(USER_OPTIONS)
+		}
 
 * Build boost with the commands
 
-		echo "using mpi : /usr/local/mpich-3.1.4/bin/mpicxx ;" >> ./tools/build/v2/user-config.jam
+		echo "using mpi : /usr/local/mpich-3.1.4/bin/mpicxx : <cxxflags>"-O3 -DNDEBUG -march=native" <include>/usr/local/mpich-3.1.4/include <library-path>/usr/local/mpich-3.1.4/lib <find-shared-library>mpi ;" > ~/user-config.jam
+		echo 'using darwin : : : <compileflags>"-O3 -march=native" <library-path>/usr/local/mpich-3.1.4/lib <find-shared-library>mpi ;' >> ~/user-config.jam
 		./bootstrap.sh --with-libraries=signals,regex,filesystem,system,mpi,serialization,thread,program_options,exception,chrono,date_time --prefix=/usr/local/mpich-3.1.4
 		./b2 -j 4
 		./b2 -j 4 install
