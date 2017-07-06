@@ -21,12 +21,12 @@ To determine the version of open mpi that you are using, type:
 		wget http://www.netgull.com/gcc/releases/gcc-7.1.0/gcc-7.1.0.tar.bz2
 		tar -xvf gcc-7.1.0.tar.bz2
 		cd gcc-7.1.0
-        ./contrib/download_prerequisites
+		./contrib/download_prerequisites
 		mkdir ../gcc-build
 		cd ../gcc-build
 		../gcc-7.1.0/configure --prefix=/users/ghansen --disable-multilib --enable-languages=c,c++,fortran
 		make -j 8
-        < go have a coffee >
+		< go have a coffee >
 		make -j 8 install
 
 # Building OpenMPI 2.1.0
@@ -113,7 +113,7 @@ Notes: In this example
 
 * Now, configure and build:
 
-		LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/users/ghansen/lib:/users/ghansen/lib64 && \
+		LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/users/ghansen/lib:/users/ghansen/lib64 \
 		./configure --prefix=/users/ghansen CC=/users/ghansen/ompi-gcc/bin/mpicc \
         FC=/users/ghansen/ompi-gcc/bin/mpif90 CXX=/users/ghansen/ompi-gcc/bin/mpicxx \
         CXXFLAGS="-I/users/ghansen/include -O3 -march=native -fPIC" \
