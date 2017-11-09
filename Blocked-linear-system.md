@@ -1,5 +1,7 @@
 [issue 198](https://github.com/gahansen/Albany/issues/198)
 
+## First step: move to Thyra objects
+
 A first step towards the block linear algebra is to switch to Thyra linear algebra structures, without introducing blocked structures yet. This will change/add some interfaces, mostly in AbstractDiscretization (added) and Application/Workset (changed), plus some internal changes in the evaluators (only gather/scatter ones, in theory). Delaying the introduction of block structures to a second step will allow for a quick(er) merge into master, so that new features can be developed with the new interfaces.
 
 Here's a tentative todo list for the first step. If someone completes them, mark them as done.
