@@ -5,9 +5,8 @@
 ```
 module purge
 module load cmake/3.3.2
-module load gcc/4.9.1_1
-module load openmpi/1.8.1_1
-module load simmetrix/simModSuite/11.0-170217dev
+module load gcc/6.3.0_1
+module load openmpi/2.1.1_1
 ```
 
 ## TPLS
@@ -17,15 +16,16 @@ tarballs/config scripts of all TPLs in `/gpfs/u/home/ADDM/ADDMgnzw/barn-shared/t
 ### zlib - version 1.2.8
 
 ```
-export tpls=/gpfs/u/home/ADDM/ADDMgnzw/scratch/tpls
+# zlib v. 1.2.8
+export tpls=/gpfs/u/home/ADDM/ADDMgnzw/scratch-shared/tpls
 CC=mpicc CFLAGS="-O3 -fPIC" ./configure --64 --prefix=${tpls}
 ```
 
 ### hdf5 - version 1.8.11
 
 ```
-export tpls=/gpfs/u/home/ADDM/ADDMgnzw/scratch/tpls
-
+# hdf5 v 1.10.1
+export tpls=/gpfs/u/home/ADDM/ADDMgnzw/scratch-shared/tpls
 ./configure CC=mpicc CXX=mpicxx FC=mpif90 \
 CFLAGS="-O3 -fPIC -std=c99" CXXFLAGS="-O3 -fPIC" FCFLAGS="-O3 -fPIC" \
 --enable-parallel \
@@ -36,8 +36,8 @@ CFLAGS="-O3 -fPIC -std=c99" CXXFLAGS="-O3 -fPIC" FCFLAGS="-O3 -fPIC" \
 ### netcdf - version 4.3.2
 
 ```
-export tpls=/gpfs/u/home/ADDM/ADDMgnzw/scratch/tpls
-
+# netcdf v 4.5.0
+export tpls=/gpfs/u/home/ADDM/ADDMgnzw/scratch-shared/tpls
 ./configure CC=mpicc CXX=mpicxx FC=mpif90 \
 CFLAGS="-fPIC -I${tpls}/include -O3 -march=native" \
 CXXFLAGS="-fPIC -I${tpls}/include -O3 -march=native" \
@@ -51,14 +51,12 @@ LDFLAGS="-fPIC -L${tpls}/lib -O3 -march=native" \
 ### boost - version 1.55.0
 
 ```
-export tpls=/gpfs/u/home/ADDM/ADDMgnzw/scratch/tpls
-
-echo "using gcc : 4.9.1_1 : /gpfs/u/software/amd64-rhel6/compilers/gcc/4.9.1_1/bin/gcc ;" \
->> ./tools/build/v2/user-config.jam
-
-echo "using mpi : /gpfs/u/software/amd64-rhel6/mpi/openmpi/1.8.1_1/gcc-4.9.1_1/bin/mpicxx ;" \
->> ./tools/build/v2/user-config.jam
-
+# boost v 1.65.1
+export tpls=/gpfs/u/home/ADDM/ADDMgnzw/scratch-shared/tpls
+echo "using gcc : 6.3.0_1 : /gpfs/u/software/amd64-rhel6/compilers/gcc/6.3.0_1/bin/gcc ;" \
+>> ~/user-config.jam
+echo "using mpi : /gpfs/u/software/amd64-rhel6/mpi/openmpi/2.1.1_1/gcc-6.3.0_1/bin/mpicxx ;" \
+>> ~/user-config.jam
 ./bootstrap.sh \
 --with-libraries=signals,regex,filesystem,system,mpi,serialization,thread,program_options,exception \
 --prefix=${tpls}
@@ -67,33 +65,27 @@ echo "using mpi : /gpfs/u/software/amd64-rhel6/mpi/openmpi/1.8.1_1/gcc-4.9.1_1/b
 ### lapack - version 3.5.0
 
 ```
+# lapack v 3.5.0
 export tpls=/gpfs/u/home/ADDM/ADDMgnzw/scratch/tpls
+mkdir build
+cd build
 ccmake -DCMAKE_INSTALL_PREFIX=${tpls} ..
 ```
 
 ### parmetis - version 4.0.3
 
 ```
+# parmetis v 4.0.3
 export tpls=/gpfs/u/home/ADDM/ADDMgnzw/scratch/tpls
 export metis=/gpfs/u/home/ADDM/ADDMgnzw/scratch/parmetis-4.0.3/metis
-
+cd build
 cmake \
  -D CMAKE_INSTALL_PREFIX=${tpls} \
  -D CMAKE_C_COMPILER=mpicc \
  -D CMAKE_CXX_COMPILER=mpicxx \
  -D METIS_PATH=${metis} \
  -D GKLIB_PATH=${metis}/GKlib \
-```
-
-### yaml-cpp
-```
-cmake .. \
--DCMAKE_CXX_COMPILER=mpicxx \
--DCMAKE_INSTALL_PREFIX=/gpfs/u/home/ADDM/ADDMgnzw/scratch/tpls \
--DCMAKE_BUILD_TYPE=RelWithDebInfo \
--DBUILD_SHARED_LIBS=ON \
--DYAML_CPP_BUILD_TOOLS=OFF \
-2>&1 | tee config_log
+..
 ```
 
 ## Trilinos
@@ -101,18 +93,14 @@ cmake .. \
 ```
 #!/bin/bash
 # Modify these paths for your system.
-TOOLS=/gpfs/u/home/ADDM/ADDMgnzw/scratch/tpls
-MPIDIR=/gpfs/u/software/amd64-rhel6/mpi/openmpi/1.8.1_1/gcc-4.9.1_1/bin/mpicxx
-TRIL_INSTALL_DIR=../install
+TOOLS=/gpfs/u/home/ADDM/ADDMgnzw/scratch-shared/tpls
+MPIDIR=/gpfs/u/software/amd64-rhel6/mpi/openmpi/2.1.1_1/gcc-6.3.0_1/bin/mpicxx
+TRIL_INSTALL_DIR=/gpfs/u/home/ADDM/ADDMgnzw/scratch-shared/trilinos
 BOOSTDIR=$TOOLS
 NETCDFDIR=$TOOLS
 HDF5DIR=$TOOLS
 ZLIBDIR=$TOOLS
 PARMETISDIR=$TOOLS
-YAMLDIR=$TOOLS
-SIM_INCLUDE=$SIM_INSTALL_DIR/include
-SIM_LIB=$SIM_INSTALL_DIR/lib/x64_rhel5_gcc41
-HAVE_LL=OFF
 
 cmake \
 \
@@ -206,10 +194,6 @@ cmake \
  -D TPL_ENABLE_LAPACK=ON \
  -D TPL_LAPACK_LIBRARIES="$TOOLS/lib/liblapack.so" \
 \
- -D Trilinos_ENABLE_SCOREC=ON \
- -D Trilinos_ENABLE_EXPORT_MAKEFILES=OFF \
- -D Trilinos_ASSERT_MISSING_PACKAGES=OFF \
-\
  -D TPL_ENABLE_ParMETIS=ON \
  -D ParMETIS_INCLUDE_DIRS="$PARMETISDIR/include" \
  -D ParMETIS_LIBRARY_DIRS="$PARMETISDIR/lib" \
@@ -217,13 +201,8 @@ cmake \
  -D TPL_ENABLE_METIS=ON \
  -D METIS_INCLUDE_DIRS="$PARMETISDIR/include" \
  -D METIS_LIBRARY_DIRS="$PARMETISDIR/lib" \
-\
- -D TPL_ENABLE_yaml-cpp=ON \
- -D yaml-cpp_INCLUDE_DIRS=$YAMLDIR/include \
- -D yaml-cpp_LIBRARY_DIRS=$YAMLDIR/lib \
-\
  -D Zoltan_ENABLE_ULLONG_IDS=ON \
- -D Teuchos_ENABLE_LONG_LONG_INT=$HAVE_LL \
+ -D Teuchos_ENABLE_LONG_LONG_INT=ON \
 \
  -D Trilinos_ENABLE_EXPLICIT_INSTANTIATION=ON \
  -D Tpetra_INST_FLOAT=OFF \
@@ -231,28 +210,36 @@ cmake \
  -D Tpetra_INST_DOUBLE=ON \
  -D Tpetra_INST_COMPLEX_FLOAT=OFF \
  -D Tpetra_INST_COMPLEX_DOUBLE=OFF \
- -D Tpetra_INST_INT_LONG=OFF \
  -D Tpetra_INST_INT_UNSIGNED=OFF \
- -D Tpetra_INST_INT_LONG_LONG=$HAVE_LL \
-\
- -D SimMesh_INCLUDE_DIRS=$SIM_INCLUDE \
- -D SimMesh_LIBRARY_DIRS=$SIM_LIB \
- -D SimModel_INCLUDE_DIRS=$SIM_INCLUDE \
- -D SimModel_LIBRARY_DIRS=$SIM_LIB \
- -D TPL_ENABLE_SimParasolid=True \
- -D SimParasolid_INCLUDE_DIRS=$SIM_INCLUDE \
- -D SimParasolid_LIBRARY_DIRS="$SIM_LIB;$SIM_LIB/psKrnl" \
- -D TPL_ENABLE_SimAcis=True \
- -D SimAcis_INCLUDE_DIRS=$SIM_INCLUDE \
- -D SimAcis_LIBRARY_DIRS="$SIM_LIB;$SIM_LIB/acisKrnl" \
- -D TPL_ENABLE_SimField=True \
- -D SimField_INCLUDE_DIRS=$SIM_INCLUDE \
- -D SimField_LIBRARY_DIRS=$SIM_LIB \
- -D SIM_MPI='openmpi110' \
- -D SIM_BASEMPI='mpi' \
+ -D Tpetra_INST_INT_LONG_LONG=ON \
 \
 ..
 ```
+
+## SCOREC/core
+```
+TPL_INSTALL_DIR=/gpfs/u/home/ADDM/ADDMgnzw/scratch-shared/tpls
+TRIL_INSTALL_DIR=/gpfs/u/home/ADDM/ADDMgnzw/scratch-shared/trilinos
+CORE_INSTALL_DIR=/gpfs/u/home/ADDM/ADDMgnzw/scratch-shared/scorec
+
+cmake \
+-D CMAKE_C_COMPILER="mpicc" \
+-D CMAKE_CXX_COMPILER="mpicxx" \
+-D CMAKE_INSTALL_PREFIX=${CORE_INSTALL_DIR} \
+-D BUILD_SHARED_LIBS=ON \
+-D ENABLE_ZOLTAN=ON \
+-D ZOLTAN_LIBRARY=${TRIL_INSTALL_DIR}/lib/libzoltan.so \
+-D ZOLTAN_INCLUDE_DIR=${TRIL_INSTALL_DIR}/include \
+-D PARMETIS_LIBRARY=${TPL_INSTALL_DIR}/lib/libparmetis.a \
+-D METIS_LIBRARY=${TPL_INSTALL_DIR}/lib/libmetis.a \
+-D PARMETIS_INCLUDE_DIR=${TPL_INSTALL_DIR}/include \
+-D ENABLE_STK=ON \
+-D ENABLE_STK_MESH=ON \
+-D Trilinos_PREFIX=${TRIL_INSTALL_DIR} \
+..
+2>&1 | tee config_log
+```
+
 ## Albany
 
 ```
