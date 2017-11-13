@@ -53,3 +53,5 @@
 [[Building-Albany-on-Ride-or-White | Building-Albany-on-Ride-or-White]]
 
 [[Building Albany on Debian using gcc 7.1.0 | Debian-GCC-7.1]]
+
+[[Building Albany on Amos using bgclang 4.0.0 | Building-on-Amos-with-bgclang]]
