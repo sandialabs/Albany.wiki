@@ -179,3 +179,151 @@ echo "using mpi : /gpfs/u/home/PGES/PGESgnzw/scratch/bgq/bgclang/mpi/bgclang/bin
 cd $tpls/lib
 rm *.so *.so.*
 ```
+
+## Install Trilinos
+
+
+### Clone Trilinos
+
+```
+cd ~/scratch/bgq
+mkdir trilinos
+cd trilinos
+git clone https://github.com/trilinos/Trilinos.git src
+mkdir build
+```
+
+### Build Trilinos
+
+Presently, I am attempting to install a 'lite' version of Trilinos without netcdf and hdf5 dependencies.
+
+#### do-config-trilinos-lite.sh
+```
+#!/bin/bash
+# Modify these paths for your system.
+TOOLS=/gpfs/u/home/PGES/PGESgnzw/scratch/bgq/tpls/install
+MPIDIR=/gpf/u/home/PGES/PGESgnzw/scratch/bgq/bgclang/mpi/bgclang/bin
+TRIL_INSTALL_DIR=/gpfs/u/home/PGES/PGESgnzw/scratch/bgq/trilinos/install
+BOOSTDIR=$TOOLS
+ZLIBDIR=$TOOLS
+PARMETISDIR=$TOOLS
+LAPACKDIR=$TOOLS
+
+cmake \
+\
+ -D Trilinos_DISABLE_ENABLED_FORWARD_DEP_PACKAGES=ON \
+ -D Trilinos_ENABLE_Fortran=OFF \
+ -D CMAKE_INSTALL_PREFIX=$TRIL_INSTALL_DIR \
+ -D CMAKE_BUILD_TYPE=NONE \
+ -D TPL_ENABLE_MPI=ON \
+ -D MPI_BASE_DIR=$MPIDIR \
+ -D CMAKE_C_COMPILER=mpiclang \
+ -D CMAKE_CXX_COMPILER=mpiclang++11 \
+ -D CMAKE_C_FLAGS="-O2 -g" \
+ -D CMAKE_CXX_FLAGS="-O2 -g -Wno-deprecated-declarations -Wno-sign-compare" \
+ -D CMAKE_VERBOSE_MAKEFILE=OFF \
+ -D BUILD_SHARED_LIBS=OFF \
+ -D Trilinos_EXTRA_LINK_FLAGS="-ldl" \
+ -D Trilinos_ENABLE_SECONDARY_TESTED_CODE=ON \
+ -D Trilinos_ENABLE_EXPLICIT_INSTANTIATION=ON \
+ -D CMAKE_INSTALL_RPATH_USE_LINK_PATH=True \
+\
+ -D Trilinos_ENABLE_ALL_PACKAGES=OFF \
+ -D Trilinos_WARNINGS_AS_ERRORS_FLAGS="" \
+ -D Trilinos_ENABLE_Teuchos=ON \
+ -D Trilinos_ENABLE_Shards=ON \
+ -D Trilinos_ENABLE_Sacado=ON \
+ -D Trilinos_ENABLE_Epetra=OFF \
+ -D Trilinos_ENABLE_EpetraExt=OFF \
+ -D Trilinos_ENABLE_Ifpack=ON \
+ -D Trilinos_ENABLE_AztecOO=OFF \
+ -D Trilinos_ENABLE_Amesos=OFF \
+ -D Trilinos_ENABLE_Anasazi=OFF \
+ -D Trilinos_ENABLE_Belos=ON \
+ -D Trilinos_ENABLE_ML=OFF \
+ -D Trilinos_ENABLE_Phalanx=ON \
+ -D Trilinos_ENABLE_MiniTensor=ON \
+ -D Trilinos_ENABLE_NOX=OFF \
+ -D Trilinos_ENABLE_Stratimikos=OFF \
+ -D Trilinos_ENABLE_Thyra=OFF \
+ -D Trilinos_ENABLE_Rythmos=OFF \
+ -D Trilinos_ENABLE_Stokhos=OFF \
+ -D Trilinos_ENABLE_Piro=OFF \
+ -D Trilinos_ENABLE_Teko=OFF \
+ -D Trilinos_ENABLE_STKIO=OFF \
+ -D Trilinos_ENABLE_STKMesh=OFF \
+ -D Trilinos_ENABLE_Tpetra=ON \
+ -D Trilinos_ENABLE_Kokkos=ON \
+ -D Kokkos_ENABLE_Pthread=OFF \
+ -D Trilinos_ENABLE_Ifpack2=ON \
+ -D Trilinos_ENABLE_Zoltan2=ON \
+ -D Trilinos_ENABLE_MueLu=ON \
+ -D Trilinos_ENABLE_Intrepid2=ON \
+ -D Trilinos_ENABLE_Intrepid=OFF \
+\
+ -D Trilinos_ENABLE_Amesos2=ON \
+ -D Amesos2_ENABLE_KLU2=ON \
+ -D Amesos2_ENABLE_SuperLUDist=OFF \
+ -D Amesos2_ENABLE_Epetra=OFF \
+\
+ -D Trilinos_ENABLE_SEACAS=OFF \
+ -D Trilinos_ENABLE_SEACASIoss=OFF \
+ -D Trilinos_ENABLE_SEACASExodus=OFF \
+ -D SEACAS_ENABLE_SEACASSVDI=OFF \
+ -D Trilinos_ENABLE_SEACASFastq=OFF \
+ -D Trilinos_ENABLE_SEACASBlot=OFF \
+ -D Trilinos_ENABLE_SEACASPLT=OFF \
+\
+ -D TPL_ENABLE_Matio=OFF \
+ -D TPL_ENABLE_X11=OFF \
+\
+ -D TPL_ENABLE_BLAS=ON \
+ -D TPL_BLAS_LIBRARIES="$LAPACKDIR/lib/libblas.a" \
+\
+ -D TPL_ENABLE_LAPACK=ON \
+ -D TPL_LAPACK_LIBRARIES="$LAPACKDIR/lib/liblapack.a" \
+\
+ -D TPL_ENABLE_Zlib=ON \
+ -D Zlib_INCLUDE_DIRS="$ZLIBDIR/include" \
+ -D Zlib_LIBRARY_DIRS="$ZLIBDIR/lib" \
+\
+ -D TPL_ENABLE_ParMETIS=ON \
+ -D ParMETIS_INCLUDE_DIRS="$PARMETISDIR/include" \
+ -D ParMETIS_LIBRARY_DIRS="$PARMETISDIR/lib" \
+\
+ -D TPL_ENABLE_METIS=ON \
+ -D METIS_INCLUDE_DIRS="$PARMETISDIR/include" \
+ -D METIS_LIBRARY_DIRS="$PARMETISDIR/lib" \
+ -D Zoltan_ENABLE_ULLONG_IDS=ON \
+ -D Teuchos_ENABLE_LONG_LONG_INT=ON \
+\
+ -D TPL_ENABLE_Boost=ON \
+ -D Boost_INCLUDE_DIRS="$BOOSTDIR/include" \
+ -D Boost_LIBRARY_DIRS="$BOOSTDIR/lib" \
+ -D TPL_ENABLE_BoostLib=ON \
+ -D BoostLib_INCLUDE_DIRS="$BOOSTDIR/include" \
+ -D BoostLib_LIBRARY_DIRS="$BOOSTDIR/lib" \
+\
+ -D Tpetra_INST_INT_LONG_LONG=ON \
+ -D Tpetra_INST_INT_LONG=OFF \
+ -D Tpetra_INST_INT_INT=OFF \
+ -D Tpetra_INST_DOUBLE=ON \
+ -D Tpetra_INST_FLOAT=OFF \
+ -D Tpetra_INST_COMPLEX_FLOAT=OFF \
+ -D Tpetra_INST_COMPLEX_DOUBLE=OFF \
+ -D Tpetra_INST_INT_UNSIGNED=OFF \
+ -D Tpetra_INST_INT_UNSIGNED_LONG=OFF \
+ -D Zoltan_ENABLE_ULONG_IDS=ON \
+ -D Teuchos_ENABLE_COMPLEX=OFF \
+ -D ZOLTAN_BUILD_ZFDRIVE=OFF \
+ -D Phalanx_INDEX_SIZE_TYPE="KOKKOS" \
+ -D Kokkos_ENABLE_Serial=ON \
+ -D Kokkos_ENABLE_OpenMP=OFF \
+ -D Kokkos_ENABLE_Pthread=OFF \
+\
+ -D TPL_ENABLE_Netcdf=OFF \
+ -D TPL_ENABLE_HDF5=OFF \
+\
+../src \
+2>&1 | tee config_log
+```
