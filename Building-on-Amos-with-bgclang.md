@@ -1,11 +1,5 @@
 # Install bgclang on the RPI BGQ
 
-## Load the gcc 4.7.2 module (required?)
-
-```
-module load gcc/4.7.2
-```
-
 ## Get the bgclang rpms
 
 From the website
@@ -130,7 +124,6 @@ bgclang-mpich3-r284961-stable-1-5.ppc64.rpm
 ## Setup the environment
 
 ```
-module load gcc/4.7.2
 export PATH=/gpfs/u/home/PGES/PGESgnzw/scratch/bgq/bgclang/bin:$PATH
 export PATH=/gpfs/u/home/PGES/PGESgnzw/scratch/bgq/bgclang/mpi/bgclang/bin:$PATH
 export tpls=/gpfs/u/home/PGES/PGESgnzw/scratch/bgq/tpls/install
