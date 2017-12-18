@@ -208,93 +208,113 @@ mkdir build
 
 ### Build Trilinos
 
-Presently, I am attempting to install a 'lite' version of Trilinos without netcdf and hdf5 dependencies.
 
 #### do-config-trilinos-lite.sh
+
+Here is the Trilinos CMake configuration I used. For different installs,
+the first few lines of this file will need to be modified to point to the
+correct location.
+
 ```
 #!/bin/bash
 # Modify these paths for your system.
 TOOLS=/gpfs/u/home/PGES/PGESgnzw/scratch/bgq/tpls/install
 MPIDIR=/gpf/u/home/PGES/PGESgnzw/scratch/bgq/bgclang/mpi/bgclang/bin
 TRIL_INSTALL_DIR=/gpfs/u/home/PGES/PGESgnzw/scratch/bgq/trilinos/install
+LAPACKDIR=$TOOLS
 BOOSTDIR=$TOOLS
 ZLIBDIR=$TOOLS
 PARMETISDIR=$TOOLS
-LAPACKDIR=$TOOLS
 
 cmake \
 \
- -D Trilinos_DISABLE_ENABLED_FORWARD_DEP_PACKAGES=ON \
- -D Trilinos_ENABLE_Fortran=OFF \
  -D CMAKE_INSTALL_PREFIX=$TRIL_INSTALL_DIR \
  -D CMAKE_BUILD_TYPE=NONE \
- -D TPL_ENABLE_MPI=ON \
- -D MPI_BASE_DIR=$MPIDIR \
  -D CMAKE_C_COMPILER=mpiclang \
  -D CMAKE_CXX_COMPILER=mpiclang++11 \
  -D CMAKE_C_FLAGS="-O2 -g" \
  -D CMAKE_CXX_FLAGS="-O2 -g -Wno-deprecated-declarations -Wno-sign-compare" \
  -D CMAKE_VERBOSE_MAKEFILE=OFF \
  -D BUILD_SHARED_LIBS=OFF \
- -D Trilinos_EXTRA_LINK_FLAGS="-ldl" \
- -D Trilinos_ENABLE_SECONDARY_TESTED_CODE=ON \
- -D Trilinos_ENABLE_EXPLICIT_INSTANTIATION=ON \
  -D CMAKE_INSTALL_RPATH_USE_LINK_PATH=True \
 \
- -D Trilinos_ENABLE_ALL_PACKAGES=OFF \
  -D Trilinos_WARNINGS_AS_ERRORS_FLAGS="" \
- -D Trilinos_ENABLE_Teuchos=ON \
+ -D Trilinos_ENABLE_Fortran=OFF \
+ -D Trilinos_EXTRA_LINK_FLAGS="-ldl -lgfortran" \
+ -D Trilinos_ENABLE_ALL_PACKAGES=OFF \
+ -D Trilinos_ENABLE_EXPLICIT_INSTANTIATION=ON \
+ -D Trilinos_ENABLE_SECONDARY_TESTED_CODE=ON \
+ -D Trilinos_DISABLE_ENABLED_FORWARD_DEP_PACKAGES=ON \
+\
  -D Trilinos_ENABLE_Shards=ON \
  -D Trilinos_ENABLE_Sacado=ON \
- -D Trilinos_ENABLE_Epetra=OFF \
- -D Trilinos_ENABLE_EpetraExt=OFF \
+ -D Trilinos_ENABLE_Epetra=ON \
+ -D Trilinos_ENABLE_EpetraExt=ON \
  -D Trilinos_ENABLE_Ifpack=ON \
- -D Trilinos_ENABLE_AztecOO=OFF \
- -D Trilinos_ENABLE_Amesos=OFF \
- -D Trilinos_ENABLE_Anasazi=OFF \
+ -D Trilinos_ENABLE_AztecOO=ON \
+ -D Trilinos_ENABLE_Amesos=ON \
+ -D Trilinos_ENABLE_Anasazi=ON \
  -D Trilinos_ENABLE_Belos=ON \
- -D Trilinos_ENABLE_ML=OFF \
- -D Trilinos_ENABLE_Phalanx=ON \
+ -D Trilinos_ENABLE_ML=ON \
  -D Trilinos_ENABLE_MiniTensor=ON \
- -D Trilinos_ENABLE_NOX=OFF \
- -D Trilinos_ENABLE_Stratimikos=OFF \
- -D Trilinos_ENABLE_Thyra=OFF \
- -D Trilinos_ENABLE_Rythmos=OFF \
- -D Trilinos_ENABLE_Stokhos=OFF \
- -D Trilinos_ENABLE_Piro=OFF \
- -D Trilinos_ENABLE_Teko=OFF \
- -D Trilinos_ENABLE_STKIO=OFF \
- -D Trilinos_ENABLE_STKMesh=OFF \
- -D Trilinos_ENABLE_Tpetra=ON \
- -D Trilinos_ENABLE_Kokkos=ON \
- -D Kokkos_ENABLE_Pthread=OFF \
+ -D Trilinos_ENABLE_NOX=ON \
+ -D Trilinos_ENABLE_Stratimikos=ON \
+ -D Trilinos_ENABLE_Thyra=ON \
+ -D Trilinos_ENABLE_Rythmos=ON \
+ -D Trilinos_ENABLE_Piro=ON \
+ -D Trilinos_ENABLE_Teko=ON \
  -D Trilinos_ENABLE_Ifpack2=ON \
- -D Trilinos_ENABLE_Zoltan2=ON \
  -D Trilinos_ENABLE_MueLu=ON \
  -D Trilinos_ENABLE_Intrepid2=ON \
- -D Trilinos_ENABLE_Intrepid=OFF \
+ -D Trilinos_ENABLE_Intrepid=ON \
+\
+ -D Trilinos_ENABLE_Tpetra=ON \
+ -D Tpetra_INST_INT_LONG_LONG=ON \
+ -D Tpetra_INST_INT_LONG=OFF \
+ -D Tpetra_INST_INT_INT=OFF \
+ -D Tpetra_INST_DOUBLE=ON \
+ -D Tpetra_INST_FLOAT=OFF \
+ -D Tpetra_INST_COMPLEX_FLOAT=OFF \
+ -D Tpetra_INST_COMPLEX_DOUBLE=OFF \
+ -D Tpetra_INST_INT_UNSIGNED=OFF \
+ -D Tpetra_INST_INT_UNSIGNED_LONG=OFF \
+\
+ -D Trilinos_ENABLE_Zoltan2=ON \
+ -D Zoltan_ENABLE_ULONG_IDS=ON \
+ -D ZOLTAN_BUILD_ZFDRIVE=OFF \
+\
+ -D Trilinos_ENABLE_Teuchos=ON \
+ -D Teuchos_ENABLE_COMPLEX=OFF \
+ -D Teuchos_ENABLE_LONG_LONG_INT=ON \
+\
+ -D Trilinos_ENABLE_Phalanx=ON \
+ -D Phalanx_INDEX_SIZE_TYPE="KOKKOS" \
+\
+ -D Trilinos_ENABLE_Kokkos=ON \
+ -D Kokkos_ENABLE_Serial=ON \
+ -D Kokkos_ENABLE_OpenMP=OFF \
+ -D Kokkos_ENABLE_Pthread=OFF \
 \
  -D Trilinos_ENABLE_Amesos2=ON \
  -D Amesos2_ENABLE_KLU2=ON \
  -D Amesos2_ENABLE_SuperLUDist=OFF \
  -D Amesos2_ENABLE_Epetra=OFF \
 \
+ -D Trilinos_ENABLE_STKIO=OFF \
+ -D Trilinos_ENABLE_STKMesh=OFF \
+ -D Trilinos_ENABLE_Stokhos=OFF \
  -D Trilinos_ENABLE_SEACAS=OFF \
  -D Trilinos_ENABLE_SEACASIoss=OFF \
  -D Trilinos_ENABLE_SEACASExodus=OFF \
- -D SEACAS_ENABLE_SEACASSVDI=OFF \
  -D Trilinos_ENABLE_SEACASFastq=OFF \
  -D Trilinos_ENABLE_SEACASBlot=OFF \
  -D Trilinos_ENABLE_SEACASPLT=OFF \
 \
- -D TPL_ENABLE_Matio=OFF \
- -D TPL_ENABLE_X11=OFF \
-\
  -D TPL_ENABLE_BLAS=ON \
- -D TPL_BLAS_LIBRARIES="$LAPACKDIR/lib/libblas.a" \
+ -D TPL_BLAS_LIBRARIES="$LAPACKDIR/lib/librefblas-gnu472-O3-unroll-nofastmath.a" \
 \
  -D TPL_ENABLE_LAPACK=ON \
- -D TPL_LAPACK_LIBRARIES="$LAPACKDIR/lib/liblapack.a" \
+ -D TPL_LAPACK_LIBRARIES="$LAPACKDIR/lib/liblapack-gnu472-O3-unroll-nofastmath.a" \
 \
  -D TPL_ENABLE_Zlib=ON \
  -D Zlib_INCLUDE_DIRS="$ZLIBDIR/include" \
@@ -307,8 +327,6 @@ cmake \
  -D TPL_ENABLE_METIS=ON \
  -D METIS_INCLUDE_DIRS="$PARMETISDIR/include" \
  -D METIS_LIBRARY_DIRS="$PARMETISDIR/lib" \
- -D Zoltan_ENABLE_ULLONG_IDS=ON \
- -D Teuchos_ENABLE_LONG_LONG_INT=ON \
 \
  -D TPL_ENABLE_Boost=ON \
  -D Boost_INCLUDE_DIRS="$BOOSTDIR/include" \
@@ -317,26 +335,59 @@ cmake \
  -D BoostLib_INCLUDE_DIRS="$BOOSTDIR/include" \
  -D BoostLib_LIBRARY_DIRS="$BOOSTDIR/lib" \
 \
- -D Tpetra_INST_INT_LONG_LONG=ON \
- -D Tpetra_INST_INT_LONG=OFF \
- -D Tpetra_INST_INT_INT=OFF \
- -D Tpetra_INST_DOUBLE=ON \
- -D Tpetra_INST_FLOAT=OFF \
- -D Tpetra_INST_COMPLEX_FLOAT=OFF \
- -D Tpetra_INST_COMPLEX_DOUBLE=OFF \
- -D Tpetra_INST_INT_UNSIGNED=OFF \
- -D Tpetra_INST_INT_UNSIGNED_LONG=OFF \
- -D Zoltan_ENABLE_ULONG_IDS=ON \
- -D Teuchos_ENABLE_COMPLEX=OFF \
- -D ZOLTAN_BUILD_ZFDRIVE=OFF \
- -D Phalanx_INDEX_SIZE_TYPE="KOKKOS" \
- -D Kokkos_ENABLE_Serial=ON \
- -D Kokkos_ENABLE_OpenMP=OFF \
- -D Kokkos_ENABLE_Pthread=OFF \
+ -D TPL_ENABLE_MPI=ON \
+ -D MPI_BASE_DIR=$MPIDIR \
 \
  -D TPL_ENABLE_Netcdf=OFF \
  -D TPL_ENABLE_HDF5=OFF \
+ -D TPL_ENABLE_Matio=OFF \
+ -D TPL_ENABLE_X11=OFF \
 \
 ../src \
 2>&1 | tee config_log
+```
+
+
+On the BGQ, install
+```
+cd ~/scratch/bgq/trilinos/build
+chmod +x do-config-trilinos.sh
+./do-config-trilinos.sh
+make -j 4
+make install
+```
+
+### Build Albany
+
+#### do-config-albany.sh
+
+Here is my Albany CMake configuration script. The first two CMake option will need to be modified to point to the correct location.
+
+```
+#!/bin/sh
+
+cmake \
+ -D ALBANY_TRILINOS_DIR:FILEPATH=/gpfs/u/home/PGES/PGESgnzw/scratch/bgq/trilinos/install \
+ -D ALBANY_SCOREC_DIR:FILEPATH=/gpfs/u/home/PGES/PGESgnzw/scratch/bgq/core/install \
+ -D ENABLE_LCM:BOOL=ON \
+ -D ENABLE_CTM:BOOL=OFF \
+ -D ENABLE_AMP:BOOL=OFF \
+ -D ENABLE_ANISO:BOOL=OFF \
+ -D ENABLE_OMEGA_H:BOOL=OFF \
+ -D ENABLE_QCAD:BOOL=OFF \
+ -D ENABLE_LCM_SPECULATIVE:BOOL=OFF \
+ -D ENABLE_LAME:BOOL=OFF \
+ -D CMAKE_VERBOSE_MAKEFILE:BOOL=OFF \
+ -D ENABLE_DEBUGGING:BOOL=OFF \
+ -D ENABLE_CHECK_FPE:BOOL=OFF \
+ -D ENABLE_HYDRIDE:BOOL=OFF \
+ -D ENABLE_SCOREC:BOOL=ON \
+ -D ENABLE_FELIX:BOOL=OFF \
+ -D ENABLE_MOR:BOOL=OFF \
+ -D ENABLE_ALBANY_CI:BOOL=OFF \
+ -D ENABLE_ASCR:BOOL=OFF \
+ -D ENABLE_64BIT_INT:BOOL=ON \
+ -D ENABLE_ALBANY_EPETRA_EXE:BOOL=OFF \
+ .. \
+ 2>&1 | tee config_log
 ```
