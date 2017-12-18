@@ -347,6 +347,7 @@ cmake \
 2>&1 | tee config_log
 ```
 
+#### Install Trilinos
 
 On the BGQ, install
 ```
@@ -357,7 +358,18 @@ make -j 4
 make install
 ```
 
-### Build Albany
+## Install Albany
+
+### Clone Albany
+
+```
+cd ~/scratch/bgq
+mkdir trilinos
+cd trilinos
+git clone https://github.com/gahansen/Albany albany
+cd albany
+mkdir build
+```
 
 #### do-config-albany.sh
 
@@ -390,4 +402,14 @@ cmake \
  -D ENABLE_ALBANY_EPETRA_EXE:BOOL=OFF \
  .. \
  2>&1 | tee config_log
+```
+
+### Install Albany
+
+```
+cd ~/scratch/bgq/albany/build
+chmod +x do-config-albany.sh
+./do-config-albany.sh
+make -j 4
+make install
 ```
