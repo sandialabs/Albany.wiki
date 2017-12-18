@@ -193,8 +193,7 @@ mv liblapack-gnu472-O3-unroll-nofastmath.a ../install/lib
 mv librefblas-gnu472-O3-unroll-nofastmath.a ../install/lib
 ```
 
-## Install Trilinos
-
+# Install Trilinos
 
 ### Clone Trilinos
 
@@ -358,14 +357,53 @@ make -j 4
 make install
 ```
 
-## Install Albany
+# Install SCOREC/core
+
+### clone core
+```
+cd ~/scratch/bgq
+git clone https://github.com/SCOREC/core.git
+cd core
+mkdir build
+```
+
+### do-config-scorec.sh
+
+All appropriate file paths will need to be modified
+
+```
+cmake .. \
+-DCMAKE_C_COMPILER:FILEPATH=mpiclang \
+-DCMAKE_CXX_COMPILER:FILEPATH=mpiclang++11 \
+-DCMAKE_INSTALL_PREFIX:PATH=/gpfs/u/home/PGES/PGESgnzw/scratch/bgq/core/install \
+-DBUILD_SHARED_LIBS:BOOL=OFF \
+-DENABLE_ZOLTAN:BOOL=ON \
+-DENABLE_STK:BOOL=ON \
+-DENABLE_STK_MESH:BOOL=OFF \
+-DTrilinos_PREFIX:PATH=/gpfs/u/home/PGES/PGESgnzw/scratch/bgq/trilinos/install \
+-DZOLTAN_PREFIX:PATH=/gpfs/u/home/PGES/PGESgnzw/scratch/bgq/trilinos/install \
+-DPARMETIS_PREFIX:PATH=/gpfs/u/home/PGES/PGESgnzw/scratch/bgq/tpls/install \
+-DCMAKE_SKIP_RPATH:BOOL=ON \
+2>&1 | tee config_log
+```
+
+### Install SCOREC/core
+
+On the BGQ
+```
+cd ~/scratch/bgq/core/build
+chmod +x do-config-scorec.sh
+./do-config-scorec.sh
+make -j 4
+make install
+```
+
+# Install Albany
 
 ### Clone Albany
 
 ```
 cd ~/scratch/bgq
-mkdir trilinos
-cd trilinos
 git clone https://github.com/gahansen/Albany albany
 cd albany
 mkdir build
