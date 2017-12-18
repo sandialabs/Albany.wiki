@@ -173,6 +173,26 @@ cd $tpls/lib
 rm *.so *.so.*
 ```
 
+## Copy fortran math libraries
+
+Download the files found [here](https://github.com/gahansen/Albany/issues/227#issuecomment-348253644)
+(for-bgq.zip)
+
+scp the zip file to the BGQ
+
+```
+scp for-bgq.zip PGESgnzw@lp01.cci.rpi.edu:~/scratch/bgq/tpls
+```
+
+On the BGQ, unzip the files and move the libraries into the install directory
+```
+cd ~/scratch/bgq/tpls
+unzip for-bgq.zip
+cd for-bgq
+mv liblapack-gnu472-O3-unroll-nofastmath.a ../install/lib
+mv librefblas-gnu472-O3-unroll-nofastmath.a ../install/lib
+```
+
 ## Install Trilinos
 
 
