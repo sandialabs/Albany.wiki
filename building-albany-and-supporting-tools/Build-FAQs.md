@@ -1,5 +1,3 @@
-## Albany and Trilinos Build FAQs
-
 * When configuring Albany, I get the error:
 
 > Could not find a package configuration file provided by "Trilinos" with any
@@ -16,7 +14,7 @@
 > 
 > /home/user/build/Trilinos
 > 
-> you would perform your “configure”, “make”, and then “make install”.
+> you would perform your “configure”, “make”, and then “make install” to build and install Trilinos.
 > 
 > In your Trilinos configure step above, make sure you explicitly set the install directory, perhaps something like “-DCMAKE_INSTALL_PREFIX:PATH=/home/user/install/Trilinos” so the above “make install” should place the installation there.
 > 
