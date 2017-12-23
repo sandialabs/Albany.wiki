@@ -1,4 +1,4 @@
-* When configuring Albany, I get the error:
+## 1. When configuring Albany, I get the error:
 
 > Could not find a package configuration file provided by "Trilinos" with any
 > of the following names:
