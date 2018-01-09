@@ -10,7 +10,6 @@ Jonathan Hu (jhu@sandia.gov) has made it possible to get the sems modules on an 
 
 ```
 sudo ln –s /projects/sems/modulefiles/utils/sems-modules-init.sh /etc/profile.d/sems-modules-init.sh
-(if /etc/profile.d/sems-modules-init.sh exists already, remove it).
 ```
 
 3. Create new /projects directory (if it does not exist already):
