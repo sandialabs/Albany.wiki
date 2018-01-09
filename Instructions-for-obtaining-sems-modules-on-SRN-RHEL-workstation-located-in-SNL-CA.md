@@ -17,11 +17,10 @@ sudo mkdir /projects
 ```
 eleanor.ca.sandia.gov:/projects /projects nfs defaults,ro 0 0
 ```
-5. Run the following command:
+5. Run the following command (if you get an error the /projects is already mounted, first do sudo umount /projects, then try again):
 ```
 sudo mount -a 
 ```
-If you get an error the /projects is already mounted, first do sudo umount /projects, then try again.
 6. Run the following command: 
 ```
 source /etc/profile.d/sems-modules-init.sh
