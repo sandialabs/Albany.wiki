@@ -1,5 +1,7 @@
 [[Instructions on how to configure Trilinos|albany:-building-trilinos]]
 
+[[Instructions on how to get sems modules on SNL/CA SRN RHEL machine|https://github.com/gahansen/Albany/wiki/Instructions-for-obtaining-sems-modules-on-SRN-RHEL-workstation-located-in-SNL-CA]]
+
 [[Simple Albany Configuration|simple-albany-configuration]]
 
 [[Building with SCOREC|Building-with-SCOREC]]
