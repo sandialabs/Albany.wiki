@@ -18,4 +18,4 @@
 
 ### [[Wiki HowTo|Updating-the-wiki]]
 
-### [[Good Commits|LCM-Status:-Last-known-commits-that-work]]
+### [[Good Commits|Current-Working-Sha]]
