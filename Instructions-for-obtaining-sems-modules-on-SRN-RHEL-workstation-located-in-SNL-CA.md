@@ -7,7 +7,7 @@ Jonathan Hu (jhu@sandia.gov) has made it possible to get the sems modules on an 
 1. Email Jonathan Hu (jhu@sandia.gov) the name of your machine so he can add it to his list of machines that can access the modules.
 2. Run the following command: 
 ```
-sudo ln –s /projects/sems/modulefiles/utils/sems-modules-init.sh /etc/profile.d/sems-modules-init.sh
+sudo ln -s /projects/sems/modulefiles/utils/sems-modules-init.sh /etc/profile.d/sems-modules-init.sh
 ```
 3. Create new /projects directory (if it does not exist already):
 ```
