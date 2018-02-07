@@ -9,12 +9,12 @@ updated.
 
 Trilinos (develop branch):
 
-400765e21e17dfb995e0f4a2759ce9c5f961b685
+d2683f3d221e2220c1792c55f3f7bb547f5d8eb4
 
 
 Albany:
 
-a65d58c2a09c449883299be8fea2a3f56420b6e3
+0120e2e624dcbb403eccd8cd6cbd88dc37a09253
 
 
 To sync to these commits use the following command either in the Albany or Trilinos directories:
