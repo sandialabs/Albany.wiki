@@ -14,7 +14,7 @@ Trilinos (develop branch):
 
 Albany:
 
-4cfd5a17b26d2af6315486d7f3b2133c2960b386
+1c4ea6fcc36c4dfefc674848418ecc92b3742cda
 
 
 To sync to these commits use the following command either in the Albany or Trilinos directories:
