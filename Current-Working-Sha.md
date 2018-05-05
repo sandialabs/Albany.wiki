@@ -9,7 +9,7 @@ updated.
 
 Trilinos (develop branch):
 
-684a965e440469a42eeff42b0af3064017614154
+dbf51f816cce2cb323af1414cf91f76bd1a8e636
 
 
 Albany:
