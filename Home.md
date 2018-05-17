@@ -14,6 +14,8 @@ tasks such as the large deformation of the bracket shown below.
 
 * [[Updating the Wiki and Web Pages|Updating-the-wiki]]
 
+* [[Visualization Utilities|Visualization]]
+
 * [[Building Albany and Supporting Tools|building-albany-and-supporting-tools]]
 
 * [[2014 PAALS Tutorial|PAALS-Tutorial-2014]]
