@@ -4,7 +4,7 @@
 
 [[Simple Albany Configuration|simple-albany-configuration]]
 
-[[Building Albany using SPACK|spack-build]]
+[[Building Albany using SPACK|Building-Albany-using-SPACK]]
 
 [[Building with SCOREC|Building-with-SCOREC]]
 
