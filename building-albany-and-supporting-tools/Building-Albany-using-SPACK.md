@@ -22,7 +22,7 @@ Spack is a package manager for supercomputers, Linux, and macOS. It makes instal
 
 		spack --insecure install albany
 
-Note that ignoring ssp certificate issues can compromise your system's security.
+  Note that ignoring ssh certificate issues can compromise your system's security.
 
 * To build Albany your current shell environment, instead of the SPACK environment
 
