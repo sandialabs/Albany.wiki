@@ -27,3 +27,13 @@ Spack is a package manager for supercomputers, Linux, and macOS. It makes instal
 * To build Albany your current shell environment, instead of the SPACK environment
 
 		spack install --dirty albany
+
+* To build Albany using 16 processors with verbose build output
+
+		spack install -j 16 -v albany
+
+* To build Albany using 16 processors and run the Albany tests
+
+		spack install -j 16 --test root albany
+
+		spack install -j 16 -v albany
