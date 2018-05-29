@@ -16,6 +16,10 @@ Spack is a package manager for supercomputers, Linux, and macOS. It makes instal
 
 		spack install albany
 
+## Determining the installed location of Albany
+
+		spack location -i albany
+
 ## Other notes
 
 * Building some of the Albany dependencies might result in certificate errors. To ignore certificates, use the command
@@ -35,5 +39,3 @@ Spack is a package manager for supercomputers, Linux, and macOS. It makes instal
 * To build Albany using 16 processors and run the Albany tests
 
 		spack install -j 16 --test root albany
-
-		spack install -j 16 -v albany
