@@ -8,5 +8,5 @@ The Albany Docker container image is a stand-alone executable package of Albany 
 
 		https://github.com/OpenChemistry/albany-docker/blob/master/Dockerfile
 
-  Thanks to [Chris Harris](https://github.com/cjh1) at [Kitware}(http://kitware.com) for putting this build together and hosting it on the OpenChemistry GitHub site!
+  Thanks to [Chris Harris](https://github.com/cjh1) at [Kitware](http://kitware.com) for putting this build together and hosting it on the OpenChemistry GitHub site!
 
