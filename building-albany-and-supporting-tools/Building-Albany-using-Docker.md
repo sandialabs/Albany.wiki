@@ -8,7 +8,7 @@ The Albany Docker container image is a stand-alone executable package of Albany 
 
 		https://github.com/OpenChemistry/albany-docker/blob/master/Dockerfile
 
-* You can pull the build image using
+* You can pull the built image using
 
 		docker pull openchemistry/albany
 
