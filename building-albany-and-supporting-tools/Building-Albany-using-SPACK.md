@@ -43,4 +43,5 @@ Spack is a package manager for supercomputers, Linux, and macOS. It makes instal
 * To run the Albany regression tests post-build, change into the build stage directory and run them with CTest
 
 		spack cd albany
+        cd spack-build
 		ctest
