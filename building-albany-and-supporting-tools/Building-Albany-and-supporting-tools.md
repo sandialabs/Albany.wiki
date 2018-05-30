@@ -6,6 +6,8 @@
 
 [[Building Albany using SPACK|Building-Albany-using-SPACK]]
 
+[[Building Albany for a Docker container|Building-Albany-using-Docker]]
+
 [[Building with SCOREC|Building-with-SCOREC]]
 
 [[Building with YAML|Building-Trilinos-with-YAML]]

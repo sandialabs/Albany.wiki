@@ -16,6 +16,10 @@ Spack is a package manager for supercomputers, Linux, and macOS. It makes instal
 
 		spack install albany
 
+* Note: If you plan to run the Albany regression tests post-build, you should keep the build stage files. SPACK will default to removing the build files after the install. The following command will preserve the build stage files
+
+		spack install --keep-stage albany
+
 ## Determining the installed location of Albany
 
 		spack location -i albany
@@ -36,6 +40,7 @@ Spack is a package manager for supercomputers, Linux, and macOS. It makes instal
 
 		spack install -j 16 -v albany
 
-* To build Albany using 16 processors and run the Albany tests
+* To run the Albany regression tests post-build, change into the build stage directory and run them with CTest
 
-		spack install -j 16 --test root albany
+		spack cd albany
+		ctest
