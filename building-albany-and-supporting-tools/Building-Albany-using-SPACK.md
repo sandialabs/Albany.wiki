@@ -5,6 +5,7 @@ Spack is a package manager for supercomputers, Linux, and macOS. It makes instal
 * SPACK web page https://spack.io
 * SPACK documentation is at http://spack.readthedocs.io/en/latest/
 * SPACK Google Group https://groups.google.com/forum/#!forum/spack
+* Specific examples of ~/.spack/linux/compilers.yaml files are highlighted below
 
 ## Install SPACK
 
@@ -24,7 +25,7 @@ Spack is a package manager for supercomputers, Linux, and macOS. It makes instal
 
 		spack location -i albany
 
-## Other notes
+## Misc SPACK installation notes
 
 * Building some of the Albany dependencies might result in certificate errors. To ignore certificates, use the command
 
@@ -45,3 +46,41 @@ Spack is a package manager for supercomputers, Linux, and macOS. It makes instal
 		spack cd albany
         cd spack-build
 		ctest
+
+## Compilers.yaml Examples
+
+### CEE-COMPUTE Machines at Sandia
+
+		compilers:
+		- compiler:
+		    environment: {}
+		    extra_rpaths: []
+		    flags: {}
+		    modules:
+		      - sierra-compiler/clang/6.0
+		    operating_system: rhel6
+		    paths:
+		      cc: /sierra/sntools/SDK/compilers/clang/6.00-RHEL6/bin/clang
+		      cxx: /sierra/sntools/SDK/compilers/clang/6.00-RHEL6/bin/clang++
+		      f77: null
+		      fc: null
+		    spec: clang@6.0.0
+		    target: x86_64
+		- compiler:
+		    environment:
+		      set:
+		        LD_LIBRARY_PATH : /projects/sierra/linux_rh6/SDK/compilers/gcc/5.4.0-RHEL6/lib:/projects/sierra/linux_rh6/SDK/compilers/gcc/5.4.0-RHEL6/lib64
+		    extra_rpaths:
+		      - /projects/sierra/linux_rh6/SDK/compilers/gcc/5.4.0-RHEL6/lib
+		      - /projects/sierra/linux_rh6/SDK/compilers/gcc/5.4.0-RHEL6/lib64
+		    flags: {}
+		    modules:
+		      - sierra-compiler/gcc/5.4.0
+		    operating_system: rhel6
+		    paths:
+		      cc: /projects/sierra/linux_rh6/SDK/compilers/gcc/5.4.0-RHEL6/bin/gcc
+		      cxx: /projects/sierra/linux_rh6/SDK/compilers/gcc/5.4.0-RHEL6/bin/g++
+		      f77: /projects/sierra/linux_rh6/SDK/compilers/gcc/5.4.0-RHEL6/bin/gfortran
+		      fc: /projects/sierra/linux_rh6/SDK/compilers/gcc/5.4.0-RHEL6/bin/gfortran
+		    spec: gcc@5.4.0
+		    target: x86_64
