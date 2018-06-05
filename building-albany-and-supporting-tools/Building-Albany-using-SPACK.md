@@ -1,7 +1,5 @@
 Spack is a package manager for supercomputers, Linux, and macOS. It makes installing scientific software easy. With Spack, you can build a package with multiple versions, configurations, platforms, and compilers, and all of these builds can coexist on the same machine.
 
-### NOTE: SPACK support is a work in progress, it does not function as yet!
-
 * SPACK web page https://spack.io
 * SPACK documentation is at http://spack.readthedocs.io/en/latest/
 * SPACK Google Group https://groups.google.com/forum/#!forum/spack
@@ -56,8 +54,7 @@ Spack is a package manager for supercomputers, Linux, and macOS. It makes instal
 		    environment: {}
 		    extra_rpaths: []
 		    flags: {}
-		    modules:
-		      - sierra-compiler/clang/6.0
+		    modules: []
 		    operating_system: rhel6
 		    paths:
 		      cc: /sierra/sntools/SDK/compilers/clang/6.00-RHEL6/bin/clang
@@ -69,18 +66,15 @@ Spack is a package manager for supercomputers, Linux, and macOS. It makes instal
 		- compiler:
 		    environment:
 		      set:
-		        LD_LIBRARY_PATH : /projects/sierra/linux_rh6/SDK/compilers/gcc/5.4.0-RHEL6/lib:/projects/sierra/linux_rh6/SDK/compilers/gcc/5.4.0-RHEL6/lib64
-		    extra_rpaths:
-		      - /projects/sierra/linux_rh6/SDK/compilers/gcc/5.4.0-RHEL6/lib
-		      - /projects/sierra/linux_rh6/SDK/compilers/gcc/5.4.0-RHEL6/lib64
+		        LD_LIBRARY_PATH : /sierra/sntools/SDK/compilers/gcc/5.4.0-RHEL6/lib:/sierra/sntools/SDK/compilers/gcc/5.4.0-RHEL6/lib64
+		    extra_rpaths: []
 		    flags: {}
-		    modules:
-		      - sierra-compiler/gcc/5.4.0
+		    modules: []
 		    operating_system: rhel6
 		    paths:
-		      cc: /projects/sierra/linux_rh6/SDK/compilers/gcc/5.4.0-RHEL6/bin/gcc
-		      cxx: /projects/sierra/linux_rh6/SDK/compilers/gcc/5.4.0-RHEL6/bin/g++
-		      f77: /projects/sierra/linux_rh6/SDK/compilers/gcc/5.4.0-RHEL6/bin/gfortran
-		      fc: /projects/sierra/linux_rh6/SDK/compilers/gcc/5.4.0-RHEL6/bin/gfortran
+		      cc: /sierra/sntools/SDK/compilers/gcc/5.4.0-RHEL6/bin/gcc
+		      cxx: /sierra/sntools/SDK/compilers/gcc/5.4.0-RHEL6/bin/g++
+		      f77: /sierra/sntools/SDK/compilers/gcc/5.4.0-RHEL6/bin/gfortran
+		      fc: /sierra/sntools/SDK/compilers/gcc/5.4.0-RHEL6/bin/gfortran
 		    spec: gcc@5.4.0
 		    target: x86_64
