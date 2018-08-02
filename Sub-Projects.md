@@ -1,6 +1,6 @@
 | Name  | Developed | Used | Funding | POCs | Notes |
 |-------|-----------|------|---------|------|-------|
-|LandIce|Yes        |Yes   |FY17-FY22|@ikalash @mperego @agsalin||
+|LandIce|Yes        |Yes   |FY17-FY22|@bartgol @ikalash @jewatkins @mperego||
 |Aeras  |No         |Yes   |only for paper|@ikalash @wfspotz||
 |QCAD   |No         |Yes   |for maintance|@enielse|Epetra|
 |MOR    |Yes        |Yes   |FY17 runs & dev|@jfike|Epetra|
