@@ -20,3 +20,42 @@ Note: ModelEvaluator (epetra version) does not inherit from Thyra's ME, which co
 The thyra refactor is ongoing. So far, all inputs in the Workset (x,xdot,xdotdot,Vx,Vxdot,Vxdotdot,Vp) have been replaced with Thyra structures. The refactor for outputs (f,jac,g,gx,gxdot,gxdotdot,gp,fp,...) is ongoing. When this is completed (i.e., all structures in the workset that were Tpetra/Epetra are converted to thyra), there will be a cleaning phase, where all conversions thyra<->*petra are pushed down to the stack, to the very place where the knowledge of the backend linear algebra package is absolutely necessary (read/write/load/save/import/export).
 
 At that point, the thyra refactor will be pretty much over, and we can start thinking about blocks. This will include a serious thinking about how to perform assembly: by block (1 sweep per block), by dimension of mesh objects (1 sweep per dimension), a hybrid approach?
+
+Summary of block discretization meeting (8/21/18)
+
+Participants:
+  - Luca Bertagna
+  - Mauro Perego
+  - Irina Tezaur
+  - Jerry Watkins
+  - Dan Ibanez
+  - Eric Cyr 
+
+Discussion:
+
+  - DofManager: talk to Roger, find out if we can make panzer's adapter-stk independent
+    from disc-fe. If yes, then aim at pulling DofManager into Albany (offer to help).
+  - assembly: perform assembly by geometric entity. All n-dimensional assembly goes in the 
+    same field manager. This means different blocks on same geometry, are gathered,
+    assembled and scattered together. Also, if you have a 3d-2d coupling, have 1 FM
+    for the 3d stuff, and 1 FM for the bc of the 3d problem AND the 'volume' 2d assembly.
+  - even if using block, support the possibility of assembling monolithic linear algebra
+    structures. Note: it's tempting to say 'if you want monolithic, place all dofs in the
+    same block', but that may not be possible if the dofs have different discretizations.
+  - equation sets: can we implement 'block problems'? Perhaps have a 'BlockProblem', or
+    'AggregateProblem', which delegates the construction of the evaluators blocks to
+    its sub-problems...
+  - observer: how to save a block solution? Each block to a different discretization?
+    Or blocks share mesh? Ideally, support both.
+  - evaluators: must support test BF different from trial BF. Question: should we have a
+    specialized impl for when test=trial? It would be faster.
+  - Similar problem for interpolation evaluators: we could fuse all cell/side evaluators
+    in a single evaluator. However, for HGrad, the cell interpolation does not require
+    any metric (while the side interpolation does), so we could have a special case for
+    HGrad (which i 100% of Albany, right now), and make it faster.
+  - We should probably make every problem a block problem, possibly with 1 block. However,
+    we should support an input file that has no block information, for backward compatibility
+    (and for easy problems). In case no block info is passed, assume 1 block, and handle it.
+  - In case of a single block, we should *allow* the user to not have teko enabled.
+    This helps to keep dependencies of Albany under control. As a matter of fact, as of today,
+    teko has a required dependency on all the Epetra stack... (see Trilinos#3328)
