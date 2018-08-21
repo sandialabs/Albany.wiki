@@ -21,7 +21,7 @@ The thyra refactor is ongoing. So far, all inputs in the Workset (x,xdot,xdotdot
 
 At that point, the thyra refactor will be pretty much over, and we can start thinking about blocks. This will include a serious thinking about how to perform assembly: by block (1 sweep per block), by dimension of mesh objects (1 sweep per dimension), a hybrid approach?
 
-Summary of block discretization meeting (8/21/18)
+**Summary of block discretization meeting (8/21/18)**
 
 Participants:
   - Luca Bertagna
