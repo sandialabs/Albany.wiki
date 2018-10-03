@@ -233,6 +233,10 @@ src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/Temp.gif"></a>
 
 ## Additional References
 
+* Thermomechanical response of a heated can derived from
+  * V. Romero, A. Black, N. Breivik, G. Orient, J. Suo-Anttila, B. Antoun, A. Dodd, **Advanced UQ and V&V Procedures applied to 
+Thermal-Mechanical Response and Weld Failure in Heated Pressurizing Canisters**, 2015 SAE World Congress April 21-23, Detroit, MI, SAND2015-3005C
+
 * SCOREC tools
   * M. Zhou, O. Sahni, T. Xie, M.S. Shephard and K.E. Jansen, **Unstructured Mesh Partition Improvement for Implicit Finite Element at Extreme Scale**, Journal of Supercomputing, 59(3): 1218-1228, 2012. DOI 10.1007s11227-010-0521-0
   * M. Zhou, T. Xie, S. Seol, M.S. Shephard, O. Sahni and K.E. Jansen, **Tools to Support Mesh Adaptation on Massively Parallel Computers**, Engineering with Computers, 28(3):287-301, 2012. DOI: 10.1007s00366-011-0218-x
