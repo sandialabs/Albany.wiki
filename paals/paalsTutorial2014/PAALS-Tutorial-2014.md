@@ -189,6 +189,9 @@ The yy component of the Cauchy stress tensor at the first five load steps.
 
 ## Additional References
 
+* Weld Failure Presentation
+  * J. Foulk, M. Veilleux, J. Emery, J. Madison, H. Jin, J. Ostien, A. Mota, **Resolving the evolution of pore structures in 304-L laser welds**, USNCCM 13, San Diego, July 30, 2015, SAND2015-9289C
+
 * SCOREC tools
   * M. Zhou, O. Sahni, T. Xie, M.S. Shephard and K.E. Jansen, **Unstructured Mesh Partition Improvement for Implicit Finite Element at Extreme Scale**, Journal of Supercomputing, 59(3): 1218-1228, 2012. DOI 10.1007s11227-010-0521-0
   * M. Zhou, T. Xie, S. Seol, M.S. Shephard, O. Sahni and K.E. Jansen, **Tools to Support Mesh Adaptation on Massively Parallel Computers**, Engineering with Computers, 28(3):287-301, 2012. DOI: 10.1007s00366-011-0218-x
