@@ -59,3 +59,7 @@ Discussion:
   - In case of a single block, we should *allow* the user to not have teko enabled.
     This helps to keep dependencies of Albany under control. As a matter of fact, as of today,
     teko has a required dependency on all the Epetra stack... (see Trilinos#3328)
+
+**Updates (11/14/18)**
+
+@bartgol and @ikalash
