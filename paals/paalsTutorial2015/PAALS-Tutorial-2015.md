@@ -11,14 +11,14 @@
 [Recursive Inertial Bisection (RIB)]: http://www.cs.sandia.gov/Zoltan/ug_html/ug_alg_rib.html
 [Unstructured mesh based diffusive improvement (ParMA)]: https://www.scorec.rpi.edu/reports/view_report.php?id=665
 [PAALS]: http://www.fastmath-scidac.org/research/parallel-albany-adaptive-loop-scorec.html
-[Albany]: https://gahansen.github.io/Albany/
+[Albany]: https://SNLComputation.github.io/Albany/
 [Trilinos]: http://trilinos.sandia.gov/
 [MeshAdapt]: http://www.fastmath-scidac.org/research/meshadapt-unstructured-high-order-mesh-adaptation-procedure.html
 
 ## Exercise 1 - Parallel Mesh Generation 
 <table align="right">
 <caption align="bottom">Suspension upright from the RPI Formula Hybrid race car (left) and Simmetrix SimModeler mesh generation and problem definition GUI (right).</caption>
-<tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/uprightMdl.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/uprightMdl.png"></a></td><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/meshGeneration.png"><img width=300 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/meshGeneration.png"></a></td></tr></table> 
+<tr><td><a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex1/uprightMdl.png"><img width=200 align="right" src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex1/uprightMdl.png"></a></td><td><a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex1/meshGeneration.png"><img width=300 align="right" src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex1/meshGeneration.png"></a></td></tr></table> 
 
 * Demonstrates
   * Parallel unstructured mesh generation of 13 million element mesh on a complex geometric model from mesh controls defined in GUI (shown above).
@@ -47,7 +47,7 @@ qsub -A ATPESC2015 -q ATPESC2015 -O generate -n 16 --mode c8 --proccount 128 -t 
 * Examining results
   * Follow the output as the example runs <code>tail -f generate.output</code>, hold <code>Ctrl</code> then press <code>c</code> to exit.
   * Compare <code>generate.output</code> to <code>out/out.txt</code>.
-  * The partition used by parallel mesh generation is balanced for its procedures.  The image below shows 16 of the 128 parts.  <table><caption align="bottom">Parts 0-15 of initial 128 part partitioning of 13 million element mesh of upright model.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"></a></td></tr></table> In this figure parts appear to be fragmented (small disconnected components) and have a high part surface area - undesirable qualities for most analysis codes.  
+  * The partition used by parallel mesh generation is balanced for its procedures.  The image below shows 16 of the 128 parts.  <table><caption align="bottom">Parts 0-15 of initial 128 part partitioning of 13 million element mesh of upright model.</caption><tr><td><a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"><img width=200 align="right" src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"></a></td></tr></table> In this figure parts appear to be fragmented (small disconnected components) and have a high part surface area - undesirable qualities for most analysis codes.  
   * In Exercise 3 the mesh will be re-partitioned and the subsequent change to partition qualities computed.
   * _Optional_ - Follow Exercise 2 to visualize the partition.
 
@@ -58,12 +58,12 @@ qsub -A ATPESC2015 -q ATPESC2015 -O generate -n 16 --mode c8 --proccount 128 -t 
   * Load the mesh
     * Select the folder icon in the top left then browse to your home directory and select the <code>pvtu</code> file.  
     * Click 'Apply' to render. 
-    * Select 'Surface With Edges' as shown. <table><caption align="bottom">Enabling edge rendering in Paraview.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/showEdges.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/showEdges.png"></a></td></tr></table> 
-    * Select 'apf_parts' to color the mesh elements by their part id. <table><caption align="bottom">Enabling part id coloring in Paraview.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/colorParts.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/colorParts.png"></a></td></tr></table> 
+    * Select 'Surface With Edges' as shown. <table><caption align="bottom">Enabling edge rendering in Paraview.</caption><tr><td><a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex2/showEdges.png"><img width=200 align="right" src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex2/showEdges.png"></a></td></tr></table> 
+    * Select 'apf_parts' to color the mesh elements by their part id. <table><caption align="bottom">Enabling part id coloring in Paraview.</caption><tr><td><a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex2/colorParts.png"><img width=200 align="right" src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex2/colorParts.png"></a></td></tr></table> 
     * Click 'Apply' to render. 
 
 ## Exercise 3 - Partitioning
-<table align="right"><caption align="bottom">Partition of 13 million element mesh of upright model from 128 parts (left; parts 0-15 shown) to 512 parts (middle and right; parts 0-63 shown) using Zoltan's interface to ParMETIS.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"></a></td><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64.png"></a></td><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64noMdl.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64noMdl.png"></a></td></tr></table>
+<table align="right"><caption align="bottom">Partition of 13 million element mesh of upright model from 128 parts (left; parts 0-15 shown) to 512 parts (middle and right; parts 0-63 shown) using Zoltan's interface to ParMETIS.</caption><tr><td><a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"><img width=200 align="right" src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"></a></td><td><a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex3/13M512p0_64.png"><img width=200 align="right" src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex3/13M512p0_64.png"></a></td><td><a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex3/13M512p0_64noMdl.png"><img width=200 align="right" src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex3/13M512p0_64noMdl.png"></a></td></tr></table>
 * Demonstrates
   * SCOREC API interfacing with Zoltan to control mesh partitioning
   * SCOREC ParMA diffusive partition improvement
@@ -106,8 +106,8 @@ qsub -A ATPESC2015 -q ATPESC2015 -O ptnParma -n 16 --mode c32 --proccount 512 -t
 <table align="right">
 <caption align="bottom">Heating of the can drives a decomposition process that pressurizes the can.</caption>
 <tr><td>
-<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/CanTemp.png"><img width=600 align="right" 
-src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/CanTemp.png"></a>
+<a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex4/CanTemp.png"><img width=600 align="right" 
+src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex4/CanTemp.png"></a>
 </td></tr></table> 
 
 * Background: The above figure shows the can near thermal equilibrium at 700 K. The can starts at room
@@ -181,8 +181,8 @@ qsub -A ATPESC2015 -q ATPESC2015 -O albany -n 4 -t 59 --mode c16 ./AlbanyT Mecha
 <table align="right">
 <caption align="bottom">Heating and pressurization drives an evolution of stress in the root of the weld.</caption>
 <tr><td>
-<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/CanStress.png"><img width=600 align="right" 
-src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/CanStress.png"></a>
+<a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex4/CanStress.png"><img width=600 align="right" 
+src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex4/CanStress.png"></a>
 </td></tr></table> 
 
   * The above shows the final time value of the can deformation sequence, with the "warp based on displacements" function
@@ -196,8 +196,8 @@ src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/CanStress.png">
 <caption align="bottom">Cauchy stress evolution within the can as the decompositio process increases the internal pressure.
 </caption>
 <tr><td>
-<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/Cauchy.gif"><img width=600 align="right" 
-src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/Cauchy.gif"></a>
+<a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex4/Cauchy.gif"><img width=600 align="right" 
+src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex4/Cauchy.gif"></a>
 </td></tr></table> 
 
   * The movie above shows the time evolution of the wall displacement (again "warp" is active in Paraview), with the surface 
@@ -206,8 +206,8 @@ src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/Cauchy.gif"></a
 <table align="right">
 <caption align="bottom">Cauchy stress concentration near the weld root.</caption>
 <tr><td>
-<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/closeup.png"><img width=600 align="right" 
-src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/closeup.png"></a>
+<a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex4/closeup.png"><img width=600 align="right" 
+src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex4/closeup.png"></a>
 </td></tr></table> 
 
   * The above is a static closeup of the Cauchy stress near the root of the weld. The weld will fail if the stress
@@ -216,8 +216,8 @@ src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/closeup.png"></
 <table align="right">
 <caption align="bottom">Temperature profile in the can near during the heating process.</caption>
 <tr><td>
-<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/Temp.gif"><img width=600 align="right" 
-src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/Temp.gif"></a>
+<a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex4/Temp.gif"><img width=600 align="right" 
+src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex4/Temp.gif"></a>
 </td></tr></table> 
 
   * The temperature profile shows the heating of the can from the initial condition of 300 K. The temperature increase
@@ -228,7 +228,7 @@ src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/Temp.gif"></a>
     we have just undertaken here. Mesh adaptation allows us to manage the spatial discretization error of the simulation
     as it evolves.
 
-  * The Albany multiphysics code is open source, and is available at http://gahansen.github.io/Albany
+  * The Albany multiphysics code is open source, and is available at http://SNLComputation.github.io/Albany
 
 
 ## Additional References
@@ -267,4 +267,4 @@ Thermal-Mechanical Response and Weld Failure in Heated Pressurizing Canisters**,
   * Eric Phipps. **A Path Forward to Embedded Sensitivity Analysis, Uncertainty Quantification and Optimization**.	https://cfwebprod.sandia.gov/cfdocs/CompResearch/docs/Phipps_Embedded_SA_UQ_Opt_web.pdf 
   * Eric Phipps and Roger Pawlowski. **Efficient Expression Templates for Operator Overloading-based Automatic Differentiation**. Preprint, 2012. http://arxiv.org/abs/1205.3506v1
   * Eric Phipps, H. Carter Edwards, Jonathan Hu, and Jakob T. Ostien. **Exploring Emerging Manycore Architectures for Uncertainty Quantification through Embedded Stochastic Galerkin Methods**. International Journal of Computer Mathematics, 91(4):707-729, 2014. http://www.tandfonline.com/doi/abs/10.1080/00207160.2013.840722
-  * A. Salinger et al. **Albany website**. http://gahansen.github.io/Albany
+  * A. Salinger et al. **Albany website**. http://SNLComputation.github.io/Albany

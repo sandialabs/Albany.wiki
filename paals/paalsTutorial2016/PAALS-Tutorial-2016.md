@@ -11,7 +11,7 @@
 [Recursive Inertial Bisection (RIB)]: http://www.cs.sandia.gov/Zoltan/ug_html/ug_alg_rib.html
 [Unstructured mesh based diffusive improvement (ParMA)]: https://www.scorec.rpi.edu/reports/view_report.php?id=665
 [PAALS]: http://www.fastmath-scidac.org/research/parallel-albany-adaptive-loop-scorec.html
-[Albany]: https://gahansen.github.io/Albany/
+[Albany]: https://SNLComputation.github.io/Albany/
 [Trilinos]: http://trilinos.sandia.gov/
 [MeshAdapt]: http://www.fastmath-scidac.org/research/meshadapt-unstructured-high-order-mesh-adaptation-procedure.html
 
@@ -21,7 +21,7 @@ ATPESC 2016 Unstructured Mesh Technologies  [[Slides|http://press3.mcs.anl.gov/a
 
 ## Exercise 1 - Partitioning
 
-<table align="right"><caption align="bottom">Partition of 100,000 element mesh of Greenland to 16 parts using ParMA and Zoltan's interface to ParMETIS (left) and recursive inertial bi-section (right).  In each image the initial Zoltan partition is shown on the left and the ParMA partition on the right. </caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/pmetis.png"><img width=300 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/pmetis.png"></a></td><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/rib.png"><img width=300 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/rib.png"></a></td></tr></table>
+<table align="right"><caption align="bottom">Partition of 100,000 element mesh of Greenland to 16 parts using ParMA and Zoltan's interface to ParMETIS (left) and recursive inertial bi-section (right).  In each image the initial Zoltan partition is shown on the left and the ParMA partition on the right. </caption><tr><td><a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut2016/pmetis.png"><img width=300 align="right" src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut2016/pmetis.png"></a></td><td><a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut2016/rib.png"><img width=300 align="right" src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut2016/rib.png"></a></td></tr></table>
 
 * Demonstrates
   * SCOREC API interfacing with Zoltan to control mesh partitioning
@@ -66,8 +66,8 @@ ATPESC 2016 Unstructured Mesh Technologies  [[Slides|http://press3.mcs.anl.gov/a
   * Load the mesh
     * Select the folder icon in the top left then browse to the <code>final-pmetis</code> directory and select the <code>final-pmetis.pvtu</code> file.  
     * Click 'Apply' to render. 
-    * Select 'Surface With Edges' as shown. <table><caption align="bottom">Enabling edge rendering in Paraview.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/showEdges.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/showEdges.png"></a></td></tr></table> 
-    * Select 'apf_parts' to color the mesh elements by their part id. <table><caption align="bottom">Enabling part id coloring in Paraview.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/colorParts.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/colorParts.png"></a></td></tr></table> 
+    * Select 'Surface With Edges' as shown. <table><caption align="bottom">Enabling edge rendering in Paraview.</caption><tr><td><a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex2/showEdges.png"><img width=200 align="right" src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex2/showEdges.png"></a></td></tr></table> 
+    * Select 'apf_parts' to color the mesh elements by their part id. <table><caption align="bottom">Enabling part id coloring in Paraview.</caption><tr><td><a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex2/colorParts.png"><img width=200 align="right" src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex2/colorParts.png"></a></td></tr></table> 
     * Click 'Apply' to render. 
 
 The above steps can be repeated for the <code>final-rib</code> partition.
@@ -77,16 +77,16 @@ The above steps can be repeated for the <code>final-rib</code> partition.
 <table align="right">
 <caption align="bottom">Magnitude of ice velocity. Left: 3D rendering of Greenland ice sheet with vertical coordinate scaled by a factor of 70. Right: top surface of Greenland ice sheet showing the mesh.</caption>
 <tr><td>
-<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/greenland_vel_noadapt_and_grid.png"><img width=600 align="right" 
-src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/greenland_vel_noadapt_and_grid.png"></a>
+<a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut2016/greenland_vel_noadapt_and_grid.png"><img width=600 align="right" 
+src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut2016/greenland_vel_noadapt_and_grid.png"></a>
 </td></tr></table> 
 
 
 <table align="right">
 <caption align="bottom"> Left: ice temperature at the top surface. Right: basal friction field at the ice sheet bed.</caption>
 <tr><td>
-<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/greenland_fields.png"><img width=600 align="right" 
-src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/greenland_fields.png"></a>
+<a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut2016/greenland_fields.png"><img width=600 align="right" 
+src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut2016/greenland_fields.png"></a>
 </td></tr></table> 
 
 
@@ -155,15 +155,15 @@ qsub -A ATPESC2016 -q training -O albany -n 2 --mode c16 -t 10 ./AlbanyT input_g
 <table align="right">
 <caption align="bottom">Detail of ice velocity magnitude in the Ryder glacier (North coast). Left: before mesh adaptation. Right: after mesh adaptation. The bottom images show the meshed ice sheet.</caption>
 <tr><td>
-<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/ryder_glacier.png"><img width=600 align="right" 
-src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/ryder_glacier.png"></a>
+<a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut2016/ryder_glacier.png"><img width=600 align="right" 
+src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut2016/ryder_glacier.png"></a>
 </td></tr></table> 
 
 <table align="right">
 <caption align="bottom">Detail of ice velocity magnitude in the Nioghalvfjerdsfjorden ice stream (East coast). Left: before mesh adaptation. Right: after mesh adaptation. The bottom images show the meshed ice sheet.</caption>
 <tr><td>
-<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/nioghalvfjerdsfjorden.png"><img width=600 align="right" 
-src="https://github.com/gahansen/Albany/wiki/images/paalsTut2016/nioghalvfjerdsfjorden.png"></a>
+<a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut2016/nioghalvfjerdsfjorden.png"><img width=600 align="right" 
+src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut2016/nioghalvfjerdsfjorden.png"></a>
 </td></tr></table> 
 
   * The above shows a comparison between the solution and the mesh before and after adaptation of two ice streams, the Ryder glacier and the Nioghalvfjerdsfjorden stream.
@@ -205,4 +205,4 @@ Although the differences in the solution are minor for this simple steady proble
   * Eric Phipps. **A Path Forward to Embedded Sensitivity Analysis, Uncertainty Quantification and Optimization**.	https://cfwebprod.sandia.gov/cfdocs/CompResearch/docs/Phipps_Embedded_SA_UQ_Opt_web.pdf 
   * Eric Phipps and Roger Pawlowski. **Efficient Expression Templates for Operator Overloading-based Automatic Differentiation**. Preprint, 2012. http://arxiv.org/abs/1205.3506v1
   * Eric Phipps, H. Carter Edwards, Jonathan Hu, and Jakob T. Ostien. **Exploring Emerging Manycore Architectures for Uncertainty Quantification through Embedded Stochastic Galerkin Methods**. International Journal of Computer Mathematics, 91(4):707-729, 2014. http://www.tandfonline.com/doi/abs/10.1080/00207160.2013.840722
-  * A. Salinger et al. **Albany website**. http://gahansen.github.io/Albany
+  * A. Salinger et al. **Albany website**. http://SNLComputation.github.io/Albany

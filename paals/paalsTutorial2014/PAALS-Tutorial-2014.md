@@ -10,14 +10,14 @@
 [Multi-level graph partitioning]: http://glaros.dtc.umn.edu/gkhome/node/82
 [Recursive Inertial Bisection (RIB)]: http://www.cs.sandia.gov/Zoltan/ug_html/ug_alg_rib.html)
 [PAALS]: http://www.fastmath-scidac.org/research/parallel-albany-adaptive-loop-scorec.html
-[Albany]: https://gahansen.github.io/Albany/
+[Albany]: https://SNLComputation.github.io/Albany/
 [Trilinos]: http://trilinos.sandia.gov/
 [MeshAdapt]: http://www.fastmath-scidac.org/research/meshadapt-unstructured-high-order-mesh-adaptation-procedure.html
 
 ## Exercise 1 - Parallel Mesh Generation 
 <table align="right">
 <caption align="bottom">Suspension upright from the RPI Formula Hybrid race car (left) and Simmetrix SimModeler mesh generation and problem definition GUI (right).</caption>
-<tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/uprightMdl.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/uprightMdl.png"></a></td><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/meshGeneration.png"><img width=300 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/meshGeneration.png"></a></td></tr></table> 
+<tr><td><a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex1/uprightMdl.png"><img width=200 align="right" src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex1/uprightMdl.png"></a></td><td><a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex1/meshGeneration.png"><img width=300 align="right" src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex1/meshGeneration.png"></a></td></tr></table> 
 
 * Demonstrates
   * Parallel unstructured mesh generation of 13 million element mesh on a complex geometric model from mesh controls defined in GUI (shown above).
@@ -50,7 +50,7 @@ qsub -A ATPESC2014 -q Q.ATPESC -O generate -n 16 --mode c8 --proccount 128 -t 10
 * Examining results
   * Follow the output as the example runs <code>tail -f generate.output</code>, hold <code>Ctrl</code> then press <code>c</code> to exit.
   * Compare <code>generate.output</code> to <code>out/out.txt</code>.
-  * The partition used by parallel mesh generation is balanced for its procedures.  The image below shows 16 of the 128 parts.  <table><caption align="bottom">Parts 0-15 of initial 128 part partitioning of 13 million element mesh of upright model.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"></a></td></tr></table> In this figure parts appear to be fragmented (small disconnected components) and have a high part surface area - undesirable qualities for most analysis codes.  
+  * The partition used by parallel mesh generation is balanced for its procedures.  The image below shows 16 of the 128 parts.  <table><caption align="bottom">Parts 0-15 of initial 128 part partitioning of 13 million element mesh of upright model.</caption><tr><td><a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"><img width=200 align="right" src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"></a></td></tr></table> In this figure parts appear to be fragmented (small disconnected components) and have a high part surface area - undesirable qualities for most analysis codes.  
   * In Exercise 3 the mesh will be re-partitioned and the subsequent change to partition qualities computed.
   * _Optional_ - Follow Exercise 2 to visualize the partition.
 
@@ -61,12 +61,12 @@ qsub -A ATPESC2014 -q Q.ATPESC -O generate -n 16 --mode c8 --proccount 128 -t 10
   * Load the mesh
     * Select the folder icon in the top left then browse to your home directory and select one of the <code>*vtu/m.pvtu</code> files.  
     * Click 'Apply' to render. 
-    * Select 'Surface With Edges' as shown. <table><caption align="bottom">Enabling edge rendering in Paraview.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/showEdges.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/showEdges.png"></a></td></tr></table> 
-    * Select 'apf_parts' to color the mesh elements by their part id. <table><caption align="bottom">Enabling part id coloring in Paraview.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/colorParts.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/colorParts.png"></a></td></tr></table> 
+    * Select 'Surface With Edges' as shown. <table><caption align="bottom">Enabling edge rendering in Paraview.</caption><tr><td><a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex2/showEdges.png"><img width=200 align="right" src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex2/showEdges.png"></a></td></tr></table> 
+    * Select 'apf_parts' to color the mesh elements by their part id. <table><caption align="bottom">Enabling part id coloring in Paraview.</caption><tr><td><a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex2/colorParts.png"><img width=200 align="right" src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex2/colorParts.png"></a></td></tr></table> 
     * Click 'Apply' to render. 
 
 ## Exercise 3 - Partitioning
-<table align="right"><caption align="bottom">Partition of 13 million element mesh of upright model from 128 parts (left; parts 0-15 shown) to 512 parts (middle and right; parts 0-63 shown) using Zoltan's interface to ParMETIS.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"></a></td><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64.png"></a></td><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64noMdl.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex3/13M512p0_64noMdl.png"></a></td></tr></table>
+<table align="right"><caption align="bottom">Partition of 13 million element mesh of upright model from 128 parts (left; parts 0-15 shown) to 512 parts (middle and right; parts 0-63 shown) using Zoltan's interface to ParMETIS.</caption><tr><td><a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"><img width=200 align="right" src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex1/13MinitPtn.png"></a></td><td><a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex3/13M512p0_64.png"><img width=200 align="right" src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex3/13M512p0_64.png"></a></td><td><a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex3/13M512p0_64noMdl.png"><img width=200 align="right" src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex3/13M512p0_64noMdl.png"></a></td></tr></table>
 * Demonstrates
   * SCOREC API interfacing with Zoltan to control mesh partitioning
   * Software
@@ -106,7 +106,7 @@ qsub -A ATPESC2014 -q Q.ATPESC -O zsplit -n 16 --mode c32 --proccount 512 -t 20 
 <table align="right">
 <caption align="bottom">Load-displacement behavior showing the failure of a welded joint.</caption>
 <tr><td>
-<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/ExpFailure.png"><img width=600 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/ExpFailure.png"></a>
+<a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex4/ExpFailure.png"><img width=600 align="right" src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex4/ExpFailure.png"></a>
 </td></tr></table> 
 
 * Motivational exercise: predict (computationally) the peak strength of the welded joint, 
@@ -117,7 +117,7 @@ diagram.
 <table align="right">
 <caption align="bottom">Comparison of the computed load-displacement curve vs. experiment.</caption>
 <tr><td>
-<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/VoidConv.png"><img width=600 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex4/VoidConv.png"></a>
+<a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex4/VoidConv.png"><img width=600 align="right" src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex4/VoidConv.png"></a>
 </td></tr></table> 
 
 * Note that none of the simulations match the experimental data beyond a displacement of 0.4 mm.
@@ -133,7 +133,7 @@ begins to fail in the ligament (the area shown in red in the "onset of necking" 
 * How might these issues be mitigated?
 
 ## Exercise 5 - Adaptive J2 Plasticity
-<table align="right"><caption align="bottom">Initial curved mesh with 170k tets (left) and detail of mesh (right).</caption> <tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upQuadInit_wbox.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upQuadInit_wbox.png"></a></td> <td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upQuadInit_detail.png"><img style='border:1px solid red' width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upQuadInit_detail.png"></a></td></tr> </table> 
+<table align="right"><caption align="bottom">Initial curved mesh with 170k tets (left) and detail of mesh (right).</caption> <tr><td><a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex5/upQuadInit_wbox.png"><img width=200 align="right" src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex5/upQuadInit_wbox.png"></a></td> <td><a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex5/upQuadInit_detail.png"><img style='border:1px solid red' width=200 align="right" src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex5/upQuadInit_detail.png"></a></td></tr> </table> 
 
 * Problem Description
   * Upright geometry
@@ -179,11 +179,11 @@ tar xzf mesh.tar.gz</pre>
 qsub -A ATPESC2014 -q Q.ATPESC -O albany --proccount 1024 -n 64 -t 30 --mode c16 ./Albany.exe</pre>
 * Examining results
   * Compare <code>albany.output</code> to <code>out/out.txt</code>.
-  * Load the out.vtd file following Exercise 2 to visualize the analysis output.  Note, loading the out.vtd file loads all five time steps.  The time steps can be controlled using the controls shown below. <table><caption align="bottom">Paraview step controls.</caption><tr><td><a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/vcrControls.png"><img width=200 align="right" src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex2/vcrControls.png"></a></td></tr></table> 
+  * Load the out.vtd file following Exercise 2 to visualize the analysis output.  Note, loading the out.vtd file loads all five time steps.  The time steps can be controlled using the controls shown below. <table><caption align="bottom">Paraview step controls.</caption><tr><td><a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex2/vcrControls.png"><img width=200 align="right" src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex2/vcrControls.png"></a></td></tr></table> 
 
 | **1** | **2** | **3** | **4** | **5** |
 |:--:|:--:|:--:|:--:|:--:|
-|<a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0001.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0001.jpg"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0002.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0002.jpg"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0003.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0003.jpg"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0004.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0004.jpg"></a> | <a href="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0005.jpg"><img width=200 src="https://github.com/gahansen/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0005.jpg"></a>|
+|<a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0001.jpg"><img width=200 src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0001.jpg"></a> | <a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0002.jpg"><img width=200 src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0002.jpg"></a> | <a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0003.jpg"><img width=200 src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0003.jpg"></a> | <a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0004.jpg"><img width=200 src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0004.jpg"></a> | <a href="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0005.jpg"><img width=200 src="https://github.com/SNLComputation/Albany/wiki/images/paalsTut/ex5/upAdaptJ2quad/upright.0005.jpg"></a>|
 
 The yy component of the Cauchy stress tensor at the first five load steps. 
 
@@ -222,4 +222,4 @@ The yy component of the Cauchy stress tensor at the first five load steps.
   * Eric Phipps. **A Path Forward to Embedded Sensitivity Analysis, Uncertainty Quantification and Optimization**.	https://cfwebprod.sandia.gov/cfdocs/CompResearch/docs/Phipps_Embedded_SA_UQ_Opt_web.pdf 
   * Eric Phipps and Roger Pawlowski. **Efficient Expression Templates for Operator Overloading-based Automatic Differentiation**. Preprint, 2012. http://arxiv.org/abs/1205.3506v1
   * Eric Phipps, H. Carter Edwards, Jonathan Hu, and Jakob T. Ostien. **Exploring Emerging Manycore Architectures for Uncertainty Quantification through Embedded Stochastic Galerkin Methods**. International Journal of Computer Mathematics, 91(4):707-729, 2014. http://www.tandfonline.com/doi/abs/10.1080/00207160.2013.840722
-  * A. Salinger et al. **Albany website**. http://gahansen.github.io/Albany
+  * A. Salinger et al. **Albany website**. http://SNLComputation.github.io/Albany
