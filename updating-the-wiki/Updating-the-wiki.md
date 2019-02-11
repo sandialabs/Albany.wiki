@@ -2,7 +2,7 @@
 
 * The wiki can also be updated by cloning it using *git*. To do this, first clone the wiki repo:
 
-		git clone git@github.com:gahansen/Albany.wiki.git
+		git clone git@github.com:SNLComputation/Albany.wiki.git
 	
 * Make your edits, commit the changes, and push the changes just like the main repository.
 
@@ -10,7 +10,7 @@
 
 * The web pages exist on a separate branch called *gh-pages* inside the main Albany repo. To do this, first clone a copy of the main repo if you do not have one handy:
 
-		git clone git@github.com:gahansen/Albany.git
+		git clone git@github.com:SNLComputation/Albany.git
 	
 * Next, checkout the *gh-pages* branch:
 
@@ -35,5 +35,3 @@
 
 		/doc/user-guide
 		
-* gahansen will move these changes to the website manually occasionally. This will soon be replaced with a subtree merge.
-* **Note:** Please do not modify the *html* pages in the *gh-pages*, these changes will be erased when the contents of the main repo are copied to the *gh-pages* branch.

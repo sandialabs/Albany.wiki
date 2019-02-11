@@ -1,4 +1,4 @@
-[issue 198](https://github.com/gahansen/Albany/issues/198)
+[issue 198](https://github.com/SNLComputation/Albany/issues/198)
 
 ## First step: move to Thyra objects
 

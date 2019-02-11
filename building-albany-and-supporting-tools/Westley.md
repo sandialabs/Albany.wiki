@@ -303,7 +303,7 @@ Note that the build fails as expected (above website, step (6)). Follow the inst
 * Clone the repo
 
 		cd /usr/local/src
-		git clone git@github.com:gahansen/Albany.git
+		git clone git@github.com:SNLComputation/Albany.git
 		cd Albany
 
 * Configure the Albany build

@@ -6,7 +6,7 @@ solve a wide variety of multiphysics problems.
   others.
 
 * Albany participated in the [2013](http://redmine.scorec.rpi.edu/projects/pumi/wiki/Albany_Tutorial) and
-[2014 Argonne Training Programs on Extreme-Scale Computing (ATPESC)](https://github.com/gahansen/Albany/wiki/PAALS-Tutorial)
+[2014 Argonne Training Programs on Extreme-Scale Computing (ATPESC)](https://github.com/SNLComputation/Albany/wiki/PAALS-Tutorial)
 
 * Albany implements embedded stochastic Galerkin projection and solver methods using [template-based generic programming (TBGP)](http://www.csm.ornl.gov/workshops/applmath11/documents/posters/Phipps_poster.pdf)
 

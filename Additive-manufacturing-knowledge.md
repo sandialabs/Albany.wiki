@@ -100,10 +100,10 @@ NOX::Solver::SingleStep - Unable to solve Newton system
 ```
 
 ## Previous progress
-* uncovered bug in how scaling is applied: [#77](https://github.com/gahansen/Albany/issues/77)
+* uncovered bug in how scaling is applied: [#77](https://github.com/SNLComputation/Albany/issues/77)
 * fix scaling bug ONLY for `Nonlinear Solver = Single Step` : 
-[in Albany](https://github.com/gahansen/Albany/commit/117500c6e63fdd8f471a666e9d6f3b530678a945),
-[in Albany](https://github.com/gahansen/Albany/commit/04d3f9c0b888c882dc5eaee109c95d0af58e5f92),
+[in Albany](https://github.com/SNLComputation/Albany/commit/117500c6e63fdd8f471a666e9d6f3b530678a945),
+[in Albany](https://github.com/SNLComputation/Albany/commit/04d3f9c0b888c882dc5eaee109c95d0af58e5f92),
 and [in Trilinos](https://github.com/trilinos/Trilinos/commit/1aabd0a683c2da7415600cad7d4260a906675fc6)
 
 ## Should be investigated

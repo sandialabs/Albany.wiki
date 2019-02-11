@@ -222,7 +222,7 @@ Finally, we get to Albany.
 Albany also uses CMake in a similar manner to Trilinos. First, we clone the repository:
 
 ```sh
-git clone https://github.com/gahansen/Albany.git
+git clone https://github.com/SNLComputation/Albany.git
 pushd Albany
 mkdir -p build
 cd build

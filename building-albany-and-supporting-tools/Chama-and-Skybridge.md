@@ -431,7 +431,7 @@ These install instructions assume that a base install directory of `/ascldap/use
 * Clone the repository
 
 		cd /ascldap/users/$USER/src
-		git clone git@github.com:gahansen/Albany.git
+		git clone git@github.com:SNLComputation/Albany.git
 		cd Albany
 
 * Configure the Albany build

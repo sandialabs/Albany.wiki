@@ -1,6 +1,6 @@
 The tpetra_kokkos branch was created in 2014 and is branch of Albany that is based on the new Kokkos-based implementation of the Phalanx package. The goal is to provide Albany with performance portability across multicore architectures (e.g., Intel Phi, Nvidia GPUs, multicore CPUs). 
 
-More information about Kokkos can be found [here](https://github.com/gahansen/Albany/wiki/Introduction-to-Kokkos). 
+More information about Kokkos can be found [here](https://github.com/SNLComputation/Albany/wiki/Introduction-to-Kokkos). 
 
 The cmake configure script for building Trilinos in this branch requires some additional cmake flags. Please use this configure script as a reference. 
 

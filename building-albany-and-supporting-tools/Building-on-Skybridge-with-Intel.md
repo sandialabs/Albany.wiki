@@ -62,7 +62,7 @@ Back in terminal,
     make install
 
 ### Building Trilinos
-Use the configure script provided by [Albany:Building Trilinos](https://github.com/gahansen/Albany/wiki/Albany:-Building-Trilinos).  Save it in `configureTrilinosForAlbany-kokkosSerial.sh`.  Note that SuperLU is not required.  Edit the paths near the top of the configure script file to reflect the paths of your Boost, HDF5, and NetCDF libraries.
+Use the configure script provided by [Albany:Building Trilinos](https://github.com/SNLComputation/Albany/wiki/Albany:-Building-Trilinos).  Save it in `configureTrilinosForAlbany-kokkosSerial.sh`.  Note that SuperLU is not required.  Edit the paths near the top of the configure script file to reflect the paths of your Boost, HDF5, and NetCDF libraries.
 
     # Modify these paths for your system.
     TRILINSTALLDIR=$HOME/trilinos-intel-kokkosSerial/install

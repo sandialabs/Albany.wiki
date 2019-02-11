@@ -317,7 +317,7 @@ release, so we are using the votd for now.
 * Clone the repo
 
 		cd /ascldap/users/gahanse/src
-		git clone git@github.com:gahansen/Albany.git
+		git clone git@github.com:SNLComputation/Albany.git
 		cd Albany
 
 * Configure the Albany build

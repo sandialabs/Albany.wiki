@@ -7,5 +7,5 @@ https://scorec.rpi.edu/~granzb/notes/dbcs/dbcs.pdf
 
 ## Implementation
 
-https://github.com/gahansen/Albany/blob/master/src/evaluators/bc/PHAL_SDirichlet.hpp
-https://github.com/gahansen/Albany/blob/master/src/evaluators/bc/PHAL_SDirichlet_Def.hpp
+https://github.com/SNLComputation/Albany/blob/master/src/evaluators/bc/PHAL_SDirichlet.hpp
+https://github.com/SNLComputation/Albany/blob/master/src/evaluators/bc/PHAL_SDirichlet_Def.hpp

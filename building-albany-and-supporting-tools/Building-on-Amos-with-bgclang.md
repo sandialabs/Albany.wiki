@@ -175,7 +175,7 @@ rm *.so *.so.*
 
 ## Copy fortran math libraries
 
-Download the files found [here](https://github.com/gahansen/Albany/issues/227#issuecomment-348253644)
+Download the files found [here](https://github.com/SNLComputation/Albany/issues/227#issuecomment-348253644)
 (for-bgq.zip)
 
 scp the zip file to the BGQ
@@ -404,7 +404,7 @@ make install
 
 ```
 cd ~/scratch/bgq
-git clone https://github.com/gahansen/Albany albany
+git clone https://github.com/SNLComputation/Albany albany
 cd albany
 mkdir build
 ```

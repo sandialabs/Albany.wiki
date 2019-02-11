@@ -217,7 +217,7 @@ SuperLU is optional in a Trilinos build.
 
 # Build Trilinos
 
-* do-configure script in the [Albany Repo](https://github.com/gahansen/Albany/blob/master/doc/do-cmake-trilinos-mac-yosemite-mpi-rel)
+* do-configure script in the [Albany Repo](https://github.com/SNLComputation/Albany/blob/master/doc/do-cmake-trilinos-mac-yosemite-mpi-rel)
 
 * Make a build directory at the top level of your Trilinos repo clone
 
@@ -239,7 +239,7 @@ SuperLU is optional in a Trilinos build.
 
 # Build Albany
 
-* CMake configure script in the [Albany Repo](https://github.com/gahansen/Albany/blob/master/doc/do-cmake-albany-mac-yosemite-mpi-rel)
+* CMake configure script in the [Albany Repo](https://github.com/SNLComputation/Albany/blob/master/doc/do-cmake-albany-mac-yosemite-mpi-rel)
 
 * Make a "build" directory at the top level of the Albany repo clone, download the "do-configure" file, and edit as appropriate
 

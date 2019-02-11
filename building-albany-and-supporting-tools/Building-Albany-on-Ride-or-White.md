@@ -6,7 +6,7 @@ Download Trilinos and Albany to the home directory by using `git`:
 cd ${HOME}
 module load git
 git clone https://github.com/trilinos/Trilinos.git
-git clone https://github.com/gahansen/Albany.git
+git clone https://github.com/SNLComputation/Albany.git
 ```
 
 ## Building Albany with Kokkos::Serial

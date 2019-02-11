@@ -502,7 +502,7 @@ release, so we are using the votd for now.
 * Clone the repo
 
 		cd /home/ghansen/FASTMath/src
-		git clone https://github.com/gahansen/Albany.git
+		git clone https://github.com/SNLComputation/Albany.git
 		cd Albany
 		git checkout -b tpetra origin/tpetra
 

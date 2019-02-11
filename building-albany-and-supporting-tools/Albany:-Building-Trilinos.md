@@ -210,7 +210,7 @@ or
     -D Trilinos_ENABLE_MueLu:BOOL=ON \
     -D Amesos2_ENABLE_KLU2:BOOL=ON \
 ```
-The first requires [building SuperLU](https://github.com/gahansen/Albany/wiki/T64-Rhel5-using-Gcc#superlu).
+The first requires [building SuperLU](https://github.com/SNLComputation/Albany/wiki/T64-Rhel5-using-Gcc#superlu).
 
 If you are developing Kokkos kernels in Albany, add the following flag to your Albany configuration:
 ```

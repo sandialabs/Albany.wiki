@@ -4,5 +4,5 @@
 
 		/tools/paraview
 		
-* The [README](https://github.com/gahansen/Albany/tree/master/tools/paraview/README.md) there contains a set of notes about how to use Paraview to visualize interesting things from an Albany simulation:
+* The [README](https://github.com/SNLComputation/Albany/tree/master/tools/paraview/README.md) there contains a set of notes about how to use Paraview to visualize interesting things from an Albany simulation:
 

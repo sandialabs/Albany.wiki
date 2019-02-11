@@ -10,7 +10,7 @@ In purpose to clone Albnay form the github you need to set up proxy:
 
 Then you run:
 
-     git clone https://github.com/gahansen/Albany.git
+     git clone https://github.com/SNLComputation/Albany.git
 
 Once you have cloned Albany, checkout and switch to tpetra_kokkos:
 

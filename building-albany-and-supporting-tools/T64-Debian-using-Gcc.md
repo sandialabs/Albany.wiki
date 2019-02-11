@@ -328,7 +328,7 @@ the configure, build, and install:
 Clone the Albany repo in a suitable place:
 
 		cd /users/ghansen
-		git clone https://github.com/gahansen/Albany.git
+		git clone https://github.com/SNLComputation/Albany.git
 
 * Create an out-of-source build directory
 

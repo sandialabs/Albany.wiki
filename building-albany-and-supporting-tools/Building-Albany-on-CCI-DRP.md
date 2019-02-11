@@ -243,7 +243,7 @@ cmake \
 ## Albany
 
 ```
-git clone https://github.com/gahansen/Albany
+git clone https://github.com/SNLComputation/Albany
 cd Albany
 mkdir build
 cd build
@@ -280,7 +280,7 @@ cmake \
 
 ## Job Submission
 
-Before submitting a job ensure you have ssh'd to either drpfen01 or drpfen02 and loaded the modules [here](https://github.com/gahansen/Albany/wiki/Building-Albany-on-CCI-DRP#setup)
+Before submitting a job ensure you have ssh'd to either drpfen01 or drpfen02 and loaded the modules [here](https://github.com/SNLComputation/Albany/wiki/Building-Albany-on-CCI-DRP#setup)
 
 ```
 sbatch -t 30 -p debug -n 1 srun.sh
