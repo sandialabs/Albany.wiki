@@ -13,7 +13,7 @@ Three topics are discussed:
 2. Defining Element Order
 3. Assigning Multiple Materials/Material Models (In progress as of 06/19/2019).
 
-To use a `Gmsh` mesh, set the discretization method to `Gmsh` and `Gmsh input file` 
+To use a `Gmsh` mesh, set the discretization method to `Gmsh` and `Gmsh Input Mesh File Name` 
 to your `.msh` file within your Albany input file. 
 
 ## Boundary Conditions
@@ -21,9 +21,14 @@ Neumann and Dirichlet boundary conditions both depend on the
 boundary of interest having a `Physical Label` assigned by Gmsh.
 `Boundary` in this sense are features one dimension less than the
 rest of the problem.
-E.g., a volume has the boundaries of surfaces; a surfaces has boundaries of edges.
+E.g., a volume has the boundaries of surfaces; a face has boundaries of edges.
 The physical label is treated as a string literal and used to define 
 boundary condition names. 
+A surface label called `foo` will created two boundaries in Albany:
+1. `BoundaryNodeSet_foo` which has all nodes on that surface.
+1. `BoundarySideSet_foo` which has all element surfaces on that surface.
+
+Note that the element surfaces within a physical surface must be contiguous. 
 
 ## Defining Element Order
 
