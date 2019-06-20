@@ -50,3 +50,70 @@ Progress can be followed on the [add_multiple_elem_blocks_to_gmsh_4_1_reader bra
 
 
 # Example
+An example set of Gmsh and Albany input files are shown below. 
+This example creates a unit cube and labels boundaries of interest in Gmsh;
+the cube then undergoes a simple linear extension due to an applied traction.
+
+An example `.geo` file is shown below (copied from `tests/small/LCM/Read_Gmsh_4_1_tet10/box.geo`):
+```
+// box.geo
+// This script creates a unit cube.
+// The min x,y, and z faces are labeled.
+// The max x face is labeled as well.
+
+// Set the geometry kernel
+SetFactory("OpenCASCADE");
+
+// Set mesh output style: 
+// 1 for .msh, 16 for .vtk (for use with paraview)
+Mesh.Format = 1;
+
+// Characteristic length
+l = 1.0;
+
+// Create the unit cube
+box_corner  = {0, 0, 0};
+box_extents = {l, l, l};
+box_v       = newv;
+Box (box_v) = { box_corner[0],  box_corner[1],  box_corner[2], 
+                box_extents[0], box_extents[1], box_extents[2]};
+
+// Label surfaces to use with Albany boundary conditions
+Physical Surface("max_x") = {2};
+Physical Surface("min_x") = {1};
+Physical Surface("min_z") = {5};
+Physical Surface("min_y") = {3};
+
+// Save all elements to file, not just labeled ones
+Mesh.SaveAll=1;
+```
+Use the command line options `gmsh box.geo -3 -order 2` to 
+create a mesh of this box with second order tet elements.
+This mesh is then written to disk as `box.geo`.
+
+The surface numbers used to label Physical Surfaces (the right hand values) are 
+taken from the `Gmsh` GUI.
+
+In your Albany input file, use the following block 
+to use the `Gmsh` file:
+```
+...
+  Dirichlet BCs:
+      SDBC on NS BoundaryNodeSet_min_x for DOF X: 0.00000000e+00
+      SDBC on NS BoundaryNodeSet_min_y for DOF Y: 0.00000000e+00
+      SDBC on NS BoundaryNodeSet_min_z for DOF Z: 0.00000000e+00
+    Neumann BCs:
+      'NBC on SS BoundarySideSet_max_x for DOF all set (t_x, t_y, t_z)': [1.0, 0.0, 0.0]
+    MaterialDB Filename: 'material.yaml'
+  Discretization: 
+    Method: Gmsh
+    Gmsh Input Mesh File Name: box.msh
+...
+```
+
+The full Albany input file is available in `test/small/LCM/Read_Gmsh_4_1_tet10/input.yaml`.
+From here, Albany can be run as usual with
+```
+mpirun -n <n> Albany input.yaml
+```
+
