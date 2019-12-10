@@ -2,6 +2,10 @@ Most of the effort of building Albany is in configuring and building Trilinos. A
 ```
     Albany/doc/do-cmake-trilinos-instructional
 ```
+A basic graph showing the dependencies needed to build Albany is shown below:
+
+![Graph of albany build dependencies. Only directly relies on Trilinos but Trilinos relies on many things.](https://github.com/SNLComputation/Albany/blob/master/doc/Albany_dependency_graph.jpg)
+
 
 
 **Frequent Issues**
