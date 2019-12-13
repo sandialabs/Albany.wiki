@@ -6,6 +6,27 @@ A basic graph showing the dependencies needed to build Albany is shown below:
 
 ![Graph of albany build dependencies. Only directly relies on Trilinos but Trilinos relies on many things.](https://github.com/SNLComputation/Albany/blob/master/doc/Albany_dependency_graph.jpg)
 
+**Building from Scratch**
+The remainder of the instructions are known to work for Ubuntu 16.04.5 LTS and 19.04.
+It is not assumed or required that you have admin privileges on the machine you want to 
+build Albany on. 
+The correct order to build is:
+ 1. gcc
+ 2. OpenMPI
+ 3. CMake
+ 4. Zlib
+ 5. HDF5
+ 6. Parallel-NetCDF
+ 7. NetCDF
+ 8. BLAS Family:
+   a. BLAS
+   b. CBLAS
+   c. LAPack
+   d. SuperLU
+ 9. Boost
+ 10. Yaml-cpp
+
+
 
 
 **Frequent Issues**
