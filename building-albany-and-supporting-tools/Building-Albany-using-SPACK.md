@@ -8,7 +8,7 @@ Spack is a package manager for supercomputers, Linux, and macOS. It makes instal
 ## Clone and setup SPACK
 
 		git clone https://github.com/spack/spack
-                cd spack
+            cd spack
 		. share/spack/setup-env.sh
 
 ## Building Albany using SPACK
