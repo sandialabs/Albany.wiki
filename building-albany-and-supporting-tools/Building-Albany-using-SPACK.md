@@ -5,11 +5,11 @@ Spack is a package manager for supercomputers, Linux, and macOS. It makes instal
 * SPACK Google Group https://groups.google.com/forum/#!forum/spack
 * Specific examples of ~/.spack/linux/compilers.yaml files are highlighted below
 
-## Install SPACK
+## Clone and setup SPACK
 
 		git clone https://github.com/spack/spack
+                cd spack
 		. share/spack/setup-env.sh
-		make install
 
 ## Building Albany using SPACK
 
