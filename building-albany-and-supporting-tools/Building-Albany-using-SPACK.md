@@ -11,6 +11,8 @@ Spack is a package manager for supercomputers, Linux, and macOS. It makes instal
             cd spack
 		. share/spack/setup-env.sh
 
+An alternative to the first line above is: ``git clone git@github.com:spack/spack.git`` if you prefer cloning using SSH instead of HTTPS.  This approach requires uploading the ssh-keys for your machine to github (under Settings).
+
 ## Building Albany using SPACK
 
 		spack install albany
