@@ -34,4 +34,13 @@ Presentations should be no longer than 30min, to leave some room for discussion/
 Tuesday will be focused on discussions on development/planning for Albany. You are welcome to edit this list to add your topic of discussion. Note: I put 5pm as end-time, but we may consider ending a earlier, so those coming from out of town have plenty of time to catch their flights out.
 
 * **Block discretization:** this is a major topic, which we've been thinking about for over a year. It would allow Albany to tackle more complex problems (e.g., mixed FE discretizations, 2D-3D couplings) without the need of ad-hoc tricks, and deep code hacks. The discussion could/should cover timings, development strategies, legacy support, and all the ramifications that such effort could entail.
-* **Performance: ** since Albany is used in production runs at large scales, it is essential to keep our performance efforts on track. Topics can include portability (e.g., CPU/GPU support), regression, ideas for handling current bottlenecks, etc.
+* **Performance maintenance/monitoring:** since Albany is used in production runs at large scales, it is essential to keep our performance efforts on track. Topics can include:
+   - Portability (e.g., CPU/GPU support)
+   - Regression testing
+   - Ideas for handling current bottlenecks
+   - Tools for performance testing 
+   - Continuous integration (CI) testing 
+* **Usability:** how can we make Albany easier to use/develop?
+   - Reviving/maintaining SPACK build originally created by @gahansen
+   - How to get people to develop in master rather than in branches/forks?
+   - Ownership of Albany 
