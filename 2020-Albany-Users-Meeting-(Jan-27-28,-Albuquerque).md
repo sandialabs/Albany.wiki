@@ -39,6 +39,7 @@ Tuesday will be focused on discussions on development/planning for Albany. You a
    - Regression testing
    - Ideas for handling current bottlenecks
    - Tools for performance testing 
+* **Maintaining software quality:** 
    - Continuous integration (CI) testing 
    - Integrating better with Trilinos team - how can we make it so Trilinos does not break Albany as often (e.g. push Trilinos folks to test with same environments / on same machines as we do) 
 * **Usability:** how can we make Albany easier to use/develop?
