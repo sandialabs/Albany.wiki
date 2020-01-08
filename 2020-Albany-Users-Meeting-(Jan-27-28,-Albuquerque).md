@@ -39,9 +39,10 @@ Tuesday will be focused on discussions on development/planning for Albany. You a
    - Regression testing
    - Ideas for handling current bottlenecks
    - Tools for performance testing 
-* **Maintaining software quality:** 
+* **Maintaining software quality:** how can we prevent Albany from breaking?
    - Continuous integration (CI) testing 
    - Integrating better with Trilinos team - how can we make it so Trilinos does not break Albany as often (e.g. push Trilinos folks to test with same environments / on same machines as we do) 
+   - 2-branch workflow? 
 * **Usability:** how can we make Albany easier to use/develop?
    - Reviving/maintaining SPACK build originally created by @gahansen
    - How to get people to develop in master rather than in branches/forks?
