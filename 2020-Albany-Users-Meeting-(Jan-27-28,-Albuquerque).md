@@ -17,17 +17,17 @@ For lunch, we usually have a different food truck every day down the street (tho
 
 Presentations should be no longer than 30min, to leave some room for discussion/questions. Here's a tentative list of presenters, with their title/topic of the presentation.
 
-1. Josh Robbins: "Albany and Plato Engine: Multi-objective optimization using MPMD"
-2. Tim Fuller [tentative; may not be able to travel, so this may be a talk via Skype]: "PFLOTRAN: Implementing an external flow code as an Albany evaluator"
-3. Irina Tezaur: "The Schwarz alternating method for continuum-to-continuum multiscale coupling in solid mechanics"
-4. Roger Pawlowski [may not be able to travel, so this may be a talk via Skype]: Sacado hierarchical parallelism / recent Phalanx changes (debugging tools, shared memory features) [title TBD]
-5. Jerry Watkins (@jewatkins ): update on performance portability work in Albany [title TBD]
-6. Luca Bertagna: hydrology for LandIce + recap of thyra refactor
-7. Jacob Pessin: "A Thermal-Mechanical Finite Element Formulation for Simulating Additive and Subtractive Manufacturing"
-8. Ruixiong Hu: "Finite Element Modeling of Additive and Subtractive Manufacturing accounting for Geometry Evolution"
-9. Alejandro Mota: [tentative - may have a conflict the week of AUM] - Arctic Coastal Erosion (ACE) project
-10. Mauro Perego: Albany Land-Ice (ALI) and optimization [title TBD]
-11. Justin Clough: "Inelastic deformation of a panel subject to hypersonic loads"
+1. **Josh Robbins:** "Albany and Plato Engine: Multi-objective optimization using MPMD"
+2. **Tim Fuller** [tentative; may not be able to travel, so this may be a talk via Skype]: "PFLOTRAN: Implementing an external flow code as an Albany evaluator"
+3. **Irina Tezaur**: "The Schwarz alternating method for continuum-to-continuum multiscale coupling in solid mechanics"
+4. **Roger Pawlowski** [may not be able to travel, so this may be a talk via Skype]: Sacado hierarchical parallelism / recent Phalanx changes (debugging tools, shared memory features) [title TBD]
+5. **Jerry Watkins:** update on performance portability work in Albany [title TBD]
+6.** Luca Bertagna:** hydrology for LandIce + recap of thyra refactor
+7. **Jacob Pessin:** "A Thermal-Mechanical Finite Element Formulation for Simulating Additive and Subtractive Manufacturing"
+8. **Ruixiong Hu:** "Finite Element Modeling of Additive and Subtractive Manufacturing accounting for Geometry Evolution"
+9.** Alejandro Mota: **[tentative - may have a conflict the week of AUM] - Arctic Coastal Erosion (ACE) project
+10. **Mauro Perego:** Albany Land-Ice (ALI) and optimization [title TBD]
+11. **Justin Clough:** "Inelastic deformation of a panel subject to hypersonic loads"
 
 ## Discussions (Tuesday, 9am-5pm)
 
@@ -40,6 +40,7 @@ Tuesday will be focused on discussions on development/planning for Albany. You a
    - Ideas for handling current bottlenecks
    - Tools for performance testing 
    - Continuous integration (CI) testing 
+   - Integrating better with Trilinos team - how can we make it so Trilinos does not break Albany as often (e.g. push Trilinos folks to test with same environments / on same machines as we do) 
 * **Usability:** how can we make Albany easier to use/develop?
    - Reviving/maintaining SPACK build originally created by @gahansen
    - How to get people to develop in master rather than in branches/forks?
