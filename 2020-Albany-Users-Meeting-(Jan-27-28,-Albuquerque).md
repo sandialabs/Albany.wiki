@@ -7,7 +7,13 @@ The purpose of AUG is to bring together Albany users and developers to exchange 
 * Developments among different projects (LandIce, LCM, AMP, etc.).
 * Future directions.
 
-## Presentations (Monday)
+## Logistic
+
+The CSRI building is located at 1450 Innovation Pkwy SE, Albuquerque, 87123. In order to gain access to CSRI, you need to get your badge at the badge office in the IPOC building, located at 1611 Innovation Pkwy Albuquerque, 87123. That's just half a mile from the CSRI building. Both the buildings are outside the Kirtland Air Force Base (KAFB). Keep in mind that Mondays can be a little busier at the badge office, so plan accordingly. We start at 9am, so I would suggest to be at the badge office no later than 8:30am, to avoid surprises.
+
+For lunch, we usually have a different food truck every day down the street (though Monday is not the greatest). Jimmy John's is also very close, and we can have sandwiches/coffee ordered in. We will have a few options for lunch/dinner to vote on first thing Monday morning.
+
+## Presentations (Monday, 9am-5pm)
 
 Presentations should be no longer than 30min, to leave some room for discussion/questions. Here's a tentative list of presenters, with their title/topic of the presentation.
 
@@ -20,9 +26,9 @@ Presentations should be no longer than 30min, to leave some room for discussion/
 - Jacob Pessin: A Thermal-Mechanical Finite Element Formulation for Simulating Additive and Subtractive Manufacturing
 - Ruixiong Hu: Finite Element Modeling of Additive and Subtractive Manufacturing accounting for Geometry Evolution
 
-## Discussions (Tuesday)
+## Discussions (Tuesday, 9am-5pm)
 
-Tuesday will be focused on discussions on development/planning for Albany. You are welcome to edit this list to add your topic of discussion.
+Tuesday will be focused on discussions on development/planning for Albany. You are welcome to edit this list to add your topic of discussion. Note: I put 5pm as end-time, but we may consider ending a earlier, so those coming from out of town have plenty of time to catch their flights out.
 
 * Block discretization: this is a major topic, which we've been thinking about for over a year. It would allow Albany to tackle more complex problems (e.g., mixed FE discretizations, 2D-3D couplings) without the need of ad-hoc tricks, and deep code hacks. The discussion could/should cover timings, development strategies, legacy support, and all the ramifications that such effort could entail.
 * Performance: since Albany is used in production runs at large scales, it is essential to keep our performance efforts on track. Topics can include portability (e.g., CPU/GPU support), regression, ideas for handling current bottlenecks, etc.
