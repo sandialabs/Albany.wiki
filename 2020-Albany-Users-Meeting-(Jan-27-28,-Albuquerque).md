@@ -45,3 +45,4 @@ Tuesday will be focused on discussions on development/planning for Albany. You a
    - Reviving/maintaining SPACK build originally created by @gahansen
    - How to get people to develop in master rather than in branches/forks?
    - Ownership of Albany 
+   - Documentation/outreach?
