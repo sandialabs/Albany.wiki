@@ -25,7 +25,7 @@ Presentations should be no longer than 30min, to leave some room for discussion/
 6. **Luca Bertagna:** hydrology for LandIce + recap of thyra refactor
 7. **Jacob Pessin:** "A Thermal-Mechanical Finite Element Formulation for Simulating Additive and Subtractive Manufacturing"
 8. **Ruixiong Hu:** "Finite Element Modeling of Additive and Subtractive Manufacturing accounting for Geometry Evolution"
-9. **Alejandro Mota:**: "Strongly-coupled thermo-mechanical model of permafrost for the simulation of Arctic coastal erosion"
+9. **Alejandro Mota:** "Strongly-coupled thermo-mechanical model of permafrost for the simulation of Arctic coastal erosion"
 10. **Mauro Perego:** Albany Land-Ice (ALI) and optimization [title TBD]
 11. **Justin Clough:** "Inelastic deformation of a panel subject to hypersonic loads"
 
