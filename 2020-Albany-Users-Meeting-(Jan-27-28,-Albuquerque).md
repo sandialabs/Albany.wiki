@@ -15,7 +15,7 @@ For lunch, we usually have a different food truck every day down the street (tho
 
 ## Presentations (Monday, 9am-5pm)
 
-Presentations should be no longer than 30min, to leave some room for discussion/questions. Here's a tentative list of presenters, with their title/topic of the presentation.
+Presentations should be no longer than 30min, including time for discussion/questions. Therefore, you should shoot for a 20-25m presentation. Here's a tentative list of presenters, with their title/topic of the presentation.
 
 1. **Josh Robbins:** "Albany and Plato Engine: Multi-objective optimization using MPMD"
 2. **Tim Fuller** [tentative; may not be able to travel, so this may be a talk via Skype]: "PFLOTRAN: Implementing an external flow code as an Albany evaluator"
@@ -29,9 +29,9 @@ Presentations should be no longer than 30min, to leave some room for discussion/
 10. **Mauro Perego:** Albany Land-Ice (ALI) and optimization [title TBD]
 11. **Justin Clough:** "Inelastic deformation of a panel subject to hypersonic loads"
 
-## Discussions (Tuesday, 9am-5pm)
+## Discussions (Tuesday, 9am-1pm)
 
-Tuesday will be focused on discussions on development/planning for Albany. You are welcome to edit this list to add your topic of discussion. Note: I put 5pm as end-time, but we may consider ending a earlier, so those coming from out of town have plenty of time to catch their flights out.
+Tuesday will be focused on discussions on development/planning for Albany. You are welcome to edit this list to add your topic of discussion. We are trying to keep the end time around 1pm, so that people coming in from out of town can catch an afternoon flight if they want. We don't have a specific time limit per topic (some may be faster than others), but given the 4h total time, we should aim at 1h per topic.
 
 * **Block discretization:** this is a major topic, which we've been thinking about for over a year. It would allow Albany to tackle more complex problems (e.g., mixed FE discretizations, 2D-3D couplings) without the need of ad-hoc tricks, and deep code hacks. The discussion could/should cover timings, development strategies, legacy support, and all the ramifications that such effort could entail.
 * **Performance maintenance/monitoring:** since Albany is used in production runs at large scales, it is essential to keep our performance efforts on track. Topics can include:
