@@ -24,10 +24,10 @@ Presentations should be no longer than 30min, including time for discussion/ques
 4. (11:00-11:30) **Roger Pawlowski** [may not be able to travel, so this may be a talk via Skype]: Sacado hierarchical parallelism / recent Phalanx changes (debugging tools, shared memory features) [title TBD]
 5. (11:30-12:00) **Jerry Watkins:** update on performance portability work in Albany [title TBD]
    (12:00- 1:30) **Lunch**
-6. ( 1:30- 2:00) **Luca Bertagna:** hydrology for LandIce + recap of thyra refactor
+6. ( 1:30- 2:00) **Alejandro Mota:** "Strongly-coupled thermo-mechanical model of permafrost for the simulation of Arctic coastal erosion"
 7. ( 2:00- 2:30) **Jacob Pessin:** "A Thermal-Mechanical Finite Element Formulation for Simulating Additive and Subtractive Manufacturing"
 8. ( 2:30- 3:00) **Ruixiong Hu:** "Finite Element Modeling of Additive and Subtractive Manufacturing accounting for Geometry Evolution"
-9. ( 3:00- 3:30) **Alejandro Mota:** "Strongly-coupled thermo-mechanical model of permafrost for the simulation of Arctic coastal erosion"
+9. ( 3:00- 3:30) **Luca Bertagna:** hydrology for LandIce + recap of thyra refactor
 10.( 3:30- 4:00) **Mauro Perego:** Albany Land-Ice (ALI) and optimization [title TBD]
 11.( 4:00- 4:30) **Justin Clough:** "Inelastic deformation of a panel subject to hypersonic loads"
 
