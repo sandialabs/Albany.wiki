@@ -19,7 +19,7 @@ Presentations should be no longer than 30min, including time for discussion/ques
 
 0. ( 9:00- 9:30) **Andy Salinger, Luca Bertagna:** Welcome remarks, logistic info
 1. ( 9:30-10:00) **Josh Robbins:** "Albany and Plato Engine: Multi-objective optimization using MPMD"
-2. (10:00-10:30) **Tim Fuller** [tentative; may not be able to travel, so this may be a talk via Skype]: "PFLOTRAN: Implementing an external flow code as an Albany evaluator"
+2. (10:00-10:30) **Tim Fuller**: "PFLOTRAN: Implementing an external flow code as an Albany evaluator"
 3. (10:30-11:00) **Irina Tezaur**: "The Schwarz alternating method for continuum-to-continuum multiscale coupling in solid mechanics"
 4. (11:00-11:30) **Roger Pawlowski** [may not be able to travel, so this may be a talk via Skype]: Sacado hierarchical parallelism / recent Phalanx changes (debugging tools, shared memory features) [title TBD]
 5. (11:30-12:00) **Jerry Watkins:** update on performance portability work in Albany [title TBD]
