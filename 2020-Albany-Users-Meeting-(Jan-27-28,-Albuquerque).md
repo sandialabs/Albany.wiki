@@ -52,7 +52,7 @@ Tuesday will be focused on discussions on development/planning for Albany. You a
    - Ownership of Albany 
    - Documentation/outreach?
 
-##Skype for Business/Call-in Information
+#Skype for Business/Call-in Information
 
 
 The Albany User Meeting presentations and discussion will be live-streamed using Skype for Business.  Here is the Skype information to join the meeting:
