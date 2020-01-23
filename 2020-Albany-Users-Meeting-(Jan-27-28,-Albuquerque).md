@@ -1,6 +1,6 @@
-The 5th Albany User Group (AUG) meeting will be held on Monday-Tuesday January 27-28, 2020 at the Computer Science Research Institute (CSRI) building (room 279) at the Sandia National Laboratories site in Albuquerque, NM.
+The 5th Albany User Meeting (AUM) will be held on Monday-Tuesday January 27-28, 2020 at the Computer Science Research Institute (CSRI) building (room 279) at the Sandia National Laboratories site in Albuquerque, NM.
 
-The purpose of AUG is to bring together Albany users and developers to exchange ideas, discuss developments, and to foster the growth of Albany as a powerful tool for computational methods and applications in mechanics, engineering and applied sciences. The topics covered will include:
+The purpose of AUM is to bring together Albany users and developers to exchange ideas, discuss developments, and to foster the growth of Albany as a powerful tool for computational methods and applications in mechanics, engineering and applied sciences. The topics covered will include:
 
 * The current state of Albany
 * General Albany development, issues and concerns.
@@ -52,7 +52,7 @@ Tuesday will be focused on discussions on development/planning for Albany. You a
    - Ownership of Albany 
    - Documentation/outreach?
 
-#Skype for Business/Call-in Information
+## Skype for Business/Call-in Information
 
 
 The Albany User Meeting presentations and discussion will be live-streamed using Skype for Business.  Here is the Skype information to join the meeting:
