@@ -31,16 +31,6 @@ Presentations should be no longer than 30min, including time for discussion/ques
 10. ( 3:30- 4:00) **Mauro Perego:** Albany Land-Ice (ALI) and optimization [title TBD]
 11. ( 4:00- 4:30) **Justin Clough:** "Inelastic deformation of a panel subject to hypersonic loads"
 
-The Albany User Meeting presentations and discussion will be live-streamed using Skype for Business.  Here is the Skype information to join the meeting:
-
-```
-Join Skype Meeting<https://meeting.sandia.gov/dsflane/06DZQ47P>
-Trouble Joining? Try Skype Web App<https://meeting.sandia.gov/dsflane/06DZQ47P?sl=1>
-
-Join by phone: 1-505-844-5300, Conference ID: 479716239
-```
-If you are outside of Sandia and your institution does not have Skype for Business, the only option to join is by phone.  In this case, you will be able to hear the meeting, but not see the slides/streamed content, regrettably. 
-
 ## Discussions (Tuesday, 9am-1pm)
 
 Tuesday will be focused on discussions on development/planning for Albany. You are welcome to edit this list to add your topic of discussion. We are trying to keep the end time around 1pm, so that people coming in from out of town can catch an afternoon flight if they want. We don't have a specific time limit per topic (some may be faster than others), but given the 4h total time, we should aim at 1h per topic.
@@ -61,3 +51,16 @@ Tuesday will be focused on discussions on development/planning for Albany. You a
    - How to get people to develop in master rather than in branches/forks?
    - Ownership of Albany 
    - Documentation/outreach?
+
+##Skype for Business/Call-in Information
+
+
+The Albany User Meeting presentations and discussion will be live-streamed using Skype for Business.  Here is the Skype information to join the meeting:
+
+```
+Join Skype Meeting<https://meeting.sandia.gov/dsflane/06DZQ47P>
+Trouble Joining? Try Skype Web App<https://meeting.sandia.gov/dsflane/06DZQ47P?sl=1>
+
+Join by phone: 1-505-844-5300, Conference ID: 479716239
+```
+If you are outside of Sandia and your institution does not have Skype for Business, the only option to join is by phone.  In this case, you will be able to hear the meeting, but not see the slides/streamed content, regrettably. 
