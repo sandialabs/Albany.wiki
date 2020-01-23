@@ -7,7 +7,7 @@ The purpose of AUG is to bring together Albany users and developers to exchange 
 * Developments among different projects (LandIce, LCM, AMP, etc.).
 * Future directions.
 
-## Logistic
+## Logistics
 
 The CSRI building is located at 1450 Innovation Pkwy SE, Albuquerque, 87123. In order to gain access to CSRI, you need to get your badge at the badge office in the IPOC building, located at 1611 Innovation Pkwy Albuquerque, 87123. That's just half a mile from the CSRI building. Both the buildings are outside the Kirtland Air Force Base (KAFB). Keep in mind that Mondays can be a little busier at the badge office, so plan accordingly. We start at 9am, so I would suggest to be at the badge office no later than 8:30am, to avoid surprises. Bring your photo ID (must be a real ID, so make sure your state issued ID is compliant with federal regulations). If your a foreign national, bring your passport, with your visa/EAD card. If you're a permanent resident, bring your LPR card (green card). If you are a naturalized US citizen, you may need naturalization documents in addition to your ID (we had a person denied a badge cause they only brought their US passport, but the system showed him as a naturalized citizen, and badge office personnel required naturalization docs, which this person didn't have).
 
@@ -31,6 +31,14 @@ Presentations should be no longer than 30min, including time for discussion/ques
 10. ( 3:30- 4:00) **Mauro Perego:** Albany Land-Ice (ALI) and optimization [title TBD]
 11. ( 4:00- 4:30) **Justin Clough:** "Inelastic deformation of a panel subject to hypersonic loads"
 
+The Albany User Meeting presentations and discussion will be live-streamed using Skype for Business.  Here is the Skype information to join the meeting:
+
+```
+Join Skype Meeting<https://meeting.sandia.gov/dsflane/06DZQ47P>
+Trouble Joining? Try Skype Web App<https://meeting.sandia.gov/dsflane/06DZQ47P?sl=1>
+
+Join by phone: 1-505-844-5300, Conference ID: 479716239
+```
 ## Discussions (Tuesday, 9am-1pm)
 
 Tuesday will be focused on discussions on development/planning for Albany. You are welcome to edit this list to add your topic of discussion. We are trying to keep the end time around 1pm, so that people coming in from out of town can catch an afternoon flight if they want. We don't have a specific time limit per topic (some may be faster than others), but given the 4h total time, we should aim at 1h per topic.
