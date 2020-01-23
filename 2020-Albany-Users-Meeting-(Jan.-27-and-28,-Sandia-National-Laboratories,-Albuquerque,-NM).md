@@ -13,25 +13,25 @@ The CSRI building is located at 1450 Innovation Pkwy SE, Albuquerque, 87123. In 
 
 For lunch, we usually have a different food truck every day down the street (though Monday is not the greatest). Jimmy John's is also very close, and we can have sandwiches/coffee ordered in. We will have a few options for lunch/dinner to vote on first thing Monday morning.
 
-## Presentations (Monday, 9am-5pm)
+## Presentations (Monday, 9am -5pm MST)
 
 Presentations should be no longer than 30min, including time for discussion/questions. Therefore, you should shoot for a 20-25m presentation. Here's a tentative list of presenters, with their title/topic of the presentation.
 
-0. ( 9:00- 9:30) **Andy Salinger, Luca Bertagna:** Welcome remarks, logistic info
-1. ( 9:30-10:00) **Josh Robbins:** "Albany and Plato Engine: Multi-objective optimization using MPMD"
-2. (10:00-10:30) **Tim Fuller**: "PFLOTRAN: Implementing an external flow code as an Albany evaluator"
-3. (10:30-11:00) **Irina Tezaur**: "The Schwarz alternating method for multiscale coupling in solid mechanics"
-4. (11:00-11:30) **Roger Pawlowski** [Skype talk]: "Hierarchic Parallelism, Memory Management and Helpful Debugging Tools: Updates on Trilinos Discretization Packages"
-5. (11:30-12:00) **Jerry Watkins:** update on performance portability work in Albany [title TBD]
-   (12:00- 1:30) **Lunch**
-6. ( 1:30- 2:00) **Alejandro Mota:** "Strongly-coupled thermo-mechanical model of permafrost for the simulation of Arctic coastal erosion"
-7. ( 2:00- 2:30) **Jacob Pessin:** "A Thermal-Mechanical Finite Element Formulation for Simulating Additive and Subtractive Manufacturing"
-8. ( 2:30- 3:00) **Ruixiong Hu:** "Finite Element Modeling of Additive and Subtractive Manufacturing accounting for Geometry Evolution"
-9. ( 3:00- 3:30) **Luca Bertagna:** hydrology for LandIce + recap of thyra refactor
-10. ( 3:30- 4:00) **Mauro Perego:** Albany Land-Ice (ALI) and optimization [title TBD]
-11. ( 4:00- 4:30) **Justin Clough:** "Inelastic deformation of a panel subject to hypersonic loads"
+0. ( 9:00- 9:30 MST) **Andy Salinger, Luca Bertagna:** Welcome remarks, logistic info
+1. ( 9:30-10:00 MST) **Josh Robbins:** "Albany and Plato Engine: Multi-objective optimization using MPMD"
+2. (10:00-10:30 MST) **Tim Fuller**: "PFLOTRAN: Implementing an external flow code as an Albany evaluator"
+3. (10:30-11:00 MST) **Irina Tezaur**: "The Schwarz alternating method for multiscale coupling in solid mechanics"
+4. (11:00-11:30 MST) **Roger Pawlowski** [Skype talk]: "Hierarchic Parallelism, Memory Management and Helpful Debugging Tools: Updates on Trilinos Discretization Packages"
+5. (11:30-12:00 MST) **Jerry Watkins:** update on performance portability work in Albany [title TBD]
+   (12:00- 1:30 MST) **Lunch**
+6. ( 1:30- 2:00 MST) **Alejandro Mota:** "Strongly-coupled thermo-mechanical model of permafrost for the simulation of Arctic coastal erosion"
+7. ( 2:00- 2:30 MST) **Jacob Pessin:** "A Thermal-Mechanical Finite Element Formulation for Simulating Additive and Subtractive Manufacturing"
+8. ( 2:30- 3:00 MST) **Ruixiong Hu:** "Finite Element Modeling of Additive and Subtractive Manufacturing accounting for Geometry Evolution"
+9. ( 3:00- 3:30 MST) **Luca Bertagna:** hydrology for LandIce + recap of thyra refactor
+10. ( 3:30- 4:00 MST) **Mauro Perego:** Albany Land-Ice (ALI) and optimization [title TBD]
+11. ( 4:00- 4:30 MST) **Justin Clough:** "Inelastic deformation of a panel subject to hypersonic loads"
 
-## Discussions (Tuesday, 9am-1pm)
+## Discussions (Tuesday, 9am-1pm MST)
 
 Tuesday will be focused on discussions on development/planning for Albany. You are welcome to edit this list to add your topic of discussion. We are trying to keep the end time around 1pm, so that people coming in from out of town can catch an afternoon flight if they want. We don't have a specific time limit per topic (some may be faster than others), but given the 4h total time, we should aim at 1h per topic.
 
