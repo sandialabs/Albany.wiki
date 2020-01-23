@@ -39,6 +39,8 @@ Trouble Joining? Try Skype Web App<https://meeting.sandia.gov/dsflane/06DZQ47P?s
 
 Join by phone: 1-505-844-5300, Conference ID: 479716239
 ```
+If you are outside of Sandia and your institution does not have Skype for Business, the only option to join is by phone.  In this case, you will be able to hear the meeting, but not see the slides/streamed content, regrettably. 
+
 ## Discussions (Tuesday, 9am-1pm)
 
 Tuesday will be focused on discussions on development/planning for Albany. You are welcome to edit this list to add your topic of discussion. We are trying to keep the end time around 1pm, so that people coming in from out of town can catch an afternoon flight if they want. We don't have a specific time limit per topic (some may be faster than others), but given the 4h total time, we should aim at 1h per topic.
