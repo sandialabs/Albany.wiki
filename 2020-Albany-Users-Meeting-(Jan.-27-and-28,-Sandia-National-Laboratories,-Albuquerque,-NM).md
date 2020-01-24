@@ -1,1 +1,1 @@
-See [this](https://github.com/SNLComputation/Albany/wiki/2020-Albany-Users-Meeting-(Jan-27-28,-Albuquerque)) page.
+This page has been moved. Please, see [this](https://github.com/SNLComputation/Albany/wiki/2020-Albany-Users-Meeting-(Jan-27-28,-Albuquerque)) page.
