@@ -22,7 +22,7 @@ Presentations should be no longer than 30min, including time for discussion/ques
 2. (10:00-10:30 MST) **Tim Fuller**: "PFLOTRAN: Implementing an external flow code as an Albany evaluator"
 3. (10:30-11:00 MST) **Irina Tezaur**: "The Schwarz alternating method for multiscale coupling in solid mechanics"
 4. (11:00-11:30 MST) **Roger Pawlowski** [Skype talk]: "Hierarchic Parallelism, Memory Management and Helpful Debugging Tools: Updates on Trilinos Discretization Packages"
-5. (11:30-12:00 MST) **Jerry Watkins:** update on performance portability work in Albany [title TBD]
+5. (11:30-12:00 MST) **Jerry Watkins:** "Performance portability in Albany"  
    (12:00- 1:30 MST) **Lunch**
 6. ( 1:30- 2:00 MST) **Alejandro Mota:** "Strongly-coupled thermo-mechanical model of permafrost for the simulation of Arctic coastal erosion"
 7. ( 2:00- 2:30 MST) **Jacob Pessin:** "A Thermal-Mechanical Finite Element Formulation for Simulating Additive and Subtractive Manufacturing"
