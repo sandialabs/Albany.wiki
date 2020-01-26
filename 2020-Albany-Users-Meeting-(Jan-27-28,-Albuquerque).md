@@ -46,6 +46,7 @@ Tuesday will be focused on discussions on development/planning for Albany. You a
    - Integrating better with Trilinos team - how can we make it so Trilinos does not break Albany as often (e.g. push Trilinos folks to test with same environments / on same machines as we do) 
    - 2-branch workflow? 
    - Move CDash site to one supported by SEMS (perhaps SEMS folks can help us in other ways with code maintenance?)
+   - To fork or not to fork, that is the question?  How to deal with forked versions of Albany going forward.
 * **Usability:** how can we make Albany easier to use/develop?
    - Reviving/maintaining SPACK build originally created by @gahansen
    - How to get people to develop in master rather than in branches/forks?
