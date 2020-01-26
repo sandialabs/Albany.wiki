@@ -5,24 +5,26 @@ Unfortunately, the standard approach for obtaining the sems modules (https://sem
 Jonathan Hu (jhu@sandia.gov) has made it possible to get the sems modules on an SNL/CA machine on the SRN, fortunately.  Here is how this can be done:
 
 1. Email Jonathan Hu (jhu@sandia.gov) the name of your machine so he can add it to his list of machines that can access the modules.
-2. Create new /projects directory (if it does not exist already):
+2. Create new /projects/sems directory (if it does not exist already):
 ```
 sudo mkdir /projects
+cd /projects
+sudo mkdir sems
 ```
-3. Edit the /etc/fstab file on your machine (requires elevation to sudo).  Add the following line to it:
+3. Mount the modules from kahuna-sems.ca.sandia.gov:
 ```
-eleanor.ca.sandia.gov:/projects /projects nfs defaults,ro 0 0
+sudo mount -o port=10000,rw -v kahuna-sems.ca.sandia.gov:/ /projects/sems
 ```
-4. Run the following command (if you get an error the /projects is already mounted, first do sudo umount /projects, then try again):
-```
-sudo mount -a 
-```
-5. Run the following command: 
+4. Run the following command: 
 ```
 sudo ln -s /projects/sems/modulefiles/utils/sems-modules-init.sh /etc/profile.d/sems-modules-init.sh
 ```
-6. Run the following command: 
+5. Run the following command: 
 ```
 source /etc/profile.d/sems-modules-init.sh
 ```
 Now, when you do module avail, you should see "sems-env" appear.  
+6. If this works, edit ``/etc/fstab``` (required elevation to sudo) to auto-mount the modules when the machine reboots:
+```
+kahuna-sems.ca.sandia.gov:/ /projects/sems nfs4 rw,relatime,hard,proto=tcp,port=10000,timeo=600 0 0
+```
