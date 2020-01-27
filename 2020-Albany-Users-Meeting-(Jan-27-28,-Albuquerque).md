@@ -17,19 +17,19 @@ For lunch, we usually have a different food truck every day down the street (tho
 
 Presentations should be no longer than 30min, including time for discussion/questions. Therefore, you should shoot for a 20-25m presentation. Here's a tentative list of presenters, with their title/topic of the presentation.
 
-0. ( 9:00- 9:30 MST) **Andy Salinger, Luca Bertagna:** Welcome remarks, logistic info
-1. ( 9:30-10:00 MST) **Josh Robbins:** "Albany and Plato Engine: Multi-objective optimization using MPMD"
+0. (9:00- 9:30 MST) **Andy Salinger, Luca Bertagna:** Welcome remarks, logistic info
+1. (9:30-10:00 MST) **Josh Robbins:** "Albany and Plato Engine: Multi-objective optimization using MPMD"
 2. (10:00-10:30 MST) **Tim Fuller**: "PFLOTRAN: Implementing an external flow code as an Albany evaluator"
 3. (10:30-11:00 MST) **Irina Tezaur**: "The Schwarz alternating method for multiscale coupling in solid mechanics"
-4. (11:00-11:30 MST) **Roger Pawlowski** [Skype talk]: "Hierarchic Parallelism, Memory Management and Helpful Debugging Tools: Updates on Trilinos Discretization Packages"
-5. (11:30-12:00 MST) **Jerry Watkins:** "Performance portability in Albany"  
-   (12:00- 1:30 MST) **Lunch**
-6. ( 1:30- 2:00 MST) **Alejandro Mota:** "Strongly-coupled thermo-mechanical model of permafrost for the simulation of Arctic coastal erosion"
-7. ( 2:00- 2:30 MST) **Jacob Pessin:** "A Thermal-Mechanical Finite Element Formulation for Simulating Additive and Subtractive Manufacturing"
-8. ( 2:30- 3:00 MST) **Ruixiong Hu:** "Finite Element Modeling of Additive and Subtractive Manufacturing accounting for Geometry Evolution"
-9. ( 3:00- 3:30 MST) **Luca Bertagna:** hydrology for LandIce + recap of thyra refactor
-10. ( 3:30- 4:00 MST) **Mauro Perego:** Albany Land-Ice (ALI) and optimization [title TBD]
-11. ( 4:00- 4:30 MST) **Justin Clough:** "Inelastic deformation of a panel subject to hypersonic loads"
+4. (11:00-12:00 MST) **Roger Pawlowski** [Skype talk]: "Hierarchic Parallelism, Memory Management and Helpful Debugging Tools: Updates on Trilinos Discretization Packages"
+   (12:00-1:30 MST) **Lunch**
+5. (1:30-2:00 MST) **Alejandro Mota:** "Strongly-coupled thermo-mechanical model of permafrost for the simulation of Arctic coastal erosion"
+6. (2:00-2:30 MST) **Mauro Perego:** Albany Land-Ice (ALI) and optimization [title TBD]
+7. (2:30-3:00 MST) **Jerry Watkins:** "Performance portability in Albany"  
+9. (3:00- 3:30 MST) **Luca Bertagna:** hydrology for LandIce + recap of thyra refactor
+7. (3:30- 4:00 MST) **Ruixiong Hu:** "Finite Element Modeling of Additive and Subtractive Manufacturing accounting for Geometry Evolution"
+6. (4:00- 4:30 MST) **Jacob Pessin:** "A Thermal-Mechanical Finite Element Formulation for Simulating Additive and Subtractive Manufacturing"
+11. (4:30- 5:00 MST) **Justin Clough:** "Inelastic deformation of a panel subject to hypersonic loads"
 
 ## Discussions (Tuesday, 9am-1pm MST)
 
