@@ -20,7 +20,7 @@ Presentations should be no longer than 30min, including time for discussion/ques
 0. (9:00- 9:30 MST) **Andy Salinger, Luca Bertagna:** Welcome remarks, logistic info
 1. (9:30-10:00 MST) **Josh Robbins:** "Albany and Plato Engine: Multi-objective optimization using MPMD"
 2. (10:00-10:30 MST) **Tim Fuller**: "PFLOTRAN: Implementing an external flow code as an Albany evaluator"
-3. (10:30-11:00 MST) **Irina Tezaur**: "The Schwarz alternating method for multiscale coupling in solid mechanics"
+3. (10:30-11:00 MST) **Irina Tezaur**: "The Schwarz alternating method for multiscale coupling in solid mechanics" [[PPT](http://www.sandia.gov/~ikalash/_assets/documents/tezaur_aum2020_schwarz.pptx)] [[PDF](http://www.sandia.gov/~ikalash/_assets/documents/tezaur_aum2020_schwarz.pdf)]
 4. (11:00-12:00 MST) **Roger Pawlowski** [Skype talk]: "Hierarchic Parallelism, Memory Management and Helpful Debugging Tools: Updates on Trilinos Discretization Packages" [[PDF](https://drive.google.com/open?id=1pLLUhv7-jdp5HMv20pFQrWF4DntmcZic)]
 5. (12:00-1:30 MST) **Lunch**
 6. (1:30-2:00 MST) **Alejandro Mota:** "Strongly-coupled thermo-mechanical model of permafrost for the simulation of Arctic coastal erosion"
