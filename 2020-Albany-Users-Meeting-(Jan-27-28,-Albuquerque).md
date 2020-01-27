@@ -26,7 +26,7 @@ Presentations should be no longer than 30min, including time for discussion/ques
 6. (1:30-2:00 MST) **Alejandro Mota:** "Strongly-coupled thermo-mechanical model of permafrost for the simulation of Arctic coastal erosion"
 7. (2:00-2:30 MST) **Mauro Perego:** "Albany Land Ice (ALI) model,
 focus on optimization capability" [[PDF](https://drive.google.com/file/d/1NKX6ixXU-w3NhmWsG9f4qeAt4jP2HEYz/view?usp=sharing)]
-8. (2:30-3:00 MST) **Jerry Watkins:** "Performance portability in Albany"  
+8. (2:30-3:00 MST) **Jerry Watkins:** "Performance portability in Albany" [[PDF](https://drive.google.com/file/d/1hn5nEO_7P3_UeAPANlzw382KWdEf7mSV/view?usp=sharing)] 
 9. (3:00- 3:30 MST) **Luca Bertagna:** hydrology for LandIce + recap of thyra refactor
 10. (3:30- 4:00 MST) **Ruixiong Hu:** "Finite Element Modeling of Additive and Subtractive Manufacturing accounting for Geometry Evolution"
 11. (4:00- 4:30 MST) **Jacob Pessin:** "A Thermal-Mechanical Finite Element Formulation for Simulating Additive and Subtractive Manufacturing"
