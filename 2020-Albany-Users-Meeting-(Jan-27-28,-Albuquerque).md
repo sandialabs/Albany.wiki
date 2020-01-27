@@ -30,7 +30,7 @@ focus on optimization capability" [[PDF](https://drive.google.com/file/d/1NKX6ix
 9. (3:00- 3:30 MST) **Luca Bertagna:** hydrology for LandIce + recap of thyra refactor
 10. (3:30- 4:00 MST) **Ruixiong Hu:** "Finite Element Modeling of Additive and Subtractive Manufacturing accounting for Geometry Evolution"
 11. (4:00- 4:30 MST) **Jacob Pessin:** "A Thermal-Mechanical Finite Element Formulation for Simulating Additive and Subtractive Manufacturing"
-12. (4:30- 5:00 MST) **Justin Clough:** "Inelastic deformation of a panel subject to hypersonic loads"
+12. (4:30- 5:00 MST) **Justin Clough:** "Inelastic deformation of a panel subject to hypersonic loads" [[PDF](https://drive.google.com/file/d/1NJCG55wNN2lhexB7MoZmAgntYPFjVVMj/view?usp=sharing)]
 
 ## Discussions (Tuesday, 9am-1pm MST)
 
