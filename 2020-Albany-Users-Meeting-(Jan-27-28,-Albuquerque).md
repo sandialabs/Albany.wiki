@@ -22,14 +22,14 @@ Presentations should be no longer than 30min, including time for discussion/ques
 2. (10:00-10:30 MST) **Tim Fuller**: "PFLOTRAN: Implementing an external flow code as an Albany evaluator"
 3. (10:30-11:00 MST) **Irina Tezaur**: "The Schwarz alternating method for multiscale coupling in solid mechanics"
 4. (11:00-12:00 MST) **Roger Pawlowski** [Skype talk]: "Hierarchic Parallelism, Memory Management and Helpful Debugging Tools: Updates on Trilinos Discretization Packages"
-   ( 12:00-1:30 MST) **Lunch**
-5. (1:30-2:00 MST) **Alejandro Mota:** "Strongly-coupled thermo-mechanical model of permafrost for the simulation of Arctic coastal erosion"
-6. (2:00-2:30 MST) **Mauro Perego:** Albany Land-Ice (ALI) and optimization [title TBD]
-7. (2:30-3:00 MST) **Jerry Watkins:** "Performance portability in Albany"  
+5. (12:00-1:30 MST) **Lunch**
+6. (1:30-2:00 MST) **Alejandro Mota:** "Strongly-coupled thermo-mechanical model of permafrost for the simulation of Arctic coastal erosion"
+7. (2:00-2:30 MST) **Mauro Perego:** Albany Land-Ice (ALI) and optimization [title TBD]
+8. (2:30-3:00 MST) **Jerry Watkins:** "Performance portability in Albany"  
 9. (3:00- 3:30 MST) **Luca Bertagna:** hydrology for LandIce + recap of thyra refactor
-7. (3:30- 4:00 MST) **Ruixiong Hu:** "Finite Element Modeling of Additive and Subtractive Manufacturing accounting for Geometry Evolution"
-6. (4:00- 4:30 MST) **Jacob Pessin:** "A Thermal-Mechanical Finite Element Formulation for Simulating Additive and Subtractive Manufacturing"
-11. (4:30- 5:00 MST) **Justin Clough:** "Inelastic deformation of a panel subject to hypersonic loads"
+10. (3:30- 4:00 MST) **Ruixiong Hu:** "Finite Element Modeling of Additive and Subtractive Manufacturing accounting for Geometry Evolution"
+11. (4:00- 4:30 MST) **Jacob Pessin:** "A Thermal-Mechanical Finite Element Formulation for Simulating Additive and Subtractive Manufacturing"
+12. (4:30- 5:00 MST) **Justin Clough:** "Inelastic deformation of a panel subject to hypersonic loads"
 
 ## Discussions (Tuesday, 9am-1pm MST)
 
