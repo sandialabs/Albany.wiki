@@ -54,7 +54,7 @@ Tuesday will be focused on discussions on development/planning for Albany. You a
    - Ownership of Albany 
    - Documentation/outreach?
 
-## Discussion
+## Discussion Notes 
 
 * **Usability:** 
    - Documentation would be great! 
@@ -78,7 +78,19 @@ Tuesday will be focused on discussions on development/planning for Albany. You a
    - Reduce defaults!  We have been burned a lot of times with this! 
    - Reduce ``ifdef`` guards, e.g. LCM in [this](https://github.com/SNLComputation/Albany/edit/master/src/evaluators/bc/PHAL_SDirichlet_Def.hpp) evaluator. 
       - If you are putting a lot of ``ifdef``s in general code, consider creating another evaluator that inherits from the main one.
+   - SPACK build? 
+      - Tim Fuller did a lot of work with SPACK and Alegra.  Alegra uses its own branch of SPACK, which will never go into master SPACK.
+      - We can have a SPACK fork as a submodule in Albany.
+      - Glen: SPACK can be really great for users who have never compiled the code.
+      - Irina TODO: move Albany fork to SNLComputation github repo, scope out creating nightly build with SPACK.
 
+* **Block discretization:**
+   - Block gather/scatter
+      - Panzer has block gather/scatter (Roger) 
+         - Panzer originally had 32 gather/scatter combinations (block/non-block, Tpetra/Epetra, etc.) - trying to drop everything except blocks
+         - Teko preconditioning was a complication - all preconditioners need to be wrapped in Teko, which makes input file more complicated 
+         - Block DOFManager, block gather/scatter, Teko for preconditioning
+ 
 
 ## Skype for Business/Call-in Information
 
