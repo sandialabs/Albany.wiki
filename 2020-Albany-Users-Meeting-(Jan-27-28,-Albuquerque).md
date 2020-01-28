@@ -115,6 +115,22 @@ Tuesday will be focused on discussions on development/planning for Albany. You a
             - To discuss at Albany weekly meeting next week.  Also to discuss: who will have permissions to push to master?  Encourage PRs at next Albany meeting.
          - How much time will it take to maintain Autotester builds?  Is it worth developers time to maintain this?
  
+* **Performance testing:**
+   - Luca: on CPUs we should run each test multiple times (e.g. 5) to take into account variability that you see on CPUs.
+      - Jerry: some of the tests are too slow for multiple runs... 
+      - Request: add a plot with a window (moving) average on Jupyter notebook plots (e.g. [here](https://ikalash.github.io/ali/blake_nightly_data/Ali_PerfTestsBlake_01_27_2020.html).
+   - ProSPect-specific question: should SNL take over setting up MALI nightlies?  ORNL was supposed to do this...
+      - Irina: we will want to get Joe Kennedy's scripts for pushing to CDash site (nontrivial b/c build/test system is not cmake/ctest).
+      - There are different branches, which might complicate things...
+      - Purpose would be correctness, not performance 
+   - ML vs. MueLu performance for ProSPect
+      - TODO: make ML and MueLu performance tests have comparable settings (work with Ray).
+      - TODO: work with Ray to create good MueLu settings for MPAS, and switch to MueLu/Tpetra to give to client scientist collaborators, and to add to nightly testing.
+   - KNL vs. Haswell on Cori - KNL will be slower on Haswell even with OpenMP...  but they are charging less per CPU/hour to run on KNL, and getting through the queue will be faster.
+      - KNL will be maybe 20% slower - may be worth it still given the situation above.
+      - TODO (Jerry): create OpenMP KNL build on Cori, and provide input files.
+      - Larger problems (e.g. Antarctica) may not fit on Cori KNL, unless a ton of nodes are used.
+      - KNL nodes have less memory relative to MPI ranks 
 
 ## Skype for Business/Call-in Information
 
