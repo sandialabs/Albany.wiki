@@ -28,7 +28,7 @@ Presentations should be no longer than 30min, including time for discussion/ques
 focus on optimization capability" [[PDF](https://drive.google.com/file/d/1NKX6ixXU-w3NhmWsG9f4qeAt4jP2HEYz/view?usp=sharing)]
 8. (2:30-3:00 MST) **Jerry Watkins:** "Performance portability in Albany" [[PDF](https://drive.google.com/file/d/1hn5nEO_7P3_UeAPANlzw382KWdEf7mSV/view?usp=sharing)] 
 9. (3:00- 3:30 MST) **Luca Bertagna:** hydrology for LandIce + recap of thyra refactor
-10. (3:30- 4:00 MST) **Ruixiong Hu:** "Finite Element Modeling of Additive and Subtractive Manufacturing accounting for Geometry Evolution"
+10. (3:30- 4:00 MST) **Ruixiong Hu:** "Finite Element Modeling of Additive and Subtractive Manufacturing accounting for Geometry Evolution" [[PDF](https://drive.google.com/file/d/1nyDGB_zAi6V7KN4kQHE2wO99O1nbOJce/view?usp=sharing)]
 11. (4:00- 4:30 MST) **Jacob Pessin:** "A Thermal-Mechanical Finite Element Formulation for Simulating Additive and Subtractive Manufacturing"
 12. (4:30- 5:00 MST) **Justin Clough:** "Inelastic deformation of a panel subject to hypersonic loads" [[PDF](https://drive.google.com/file/d/1NJCG55wNN2lhexB7MoZmAgntYPFjVVMj/view?usp=sharing)]
 
