@@ -29,7 +29,7 @@ focus on optimization capability" [[PDF](https://drive.google.com/file/d/1NKX6ix
 8. (2:30-3:00 MST) **Jerry Watkins:** "Performance portability in Albany" [[PDF](https://drive.google.com/file/d/1hn5nEO_7P3_UeAPANlzw382KWdEf7mSV/view?usp=sharing)] 
 9. (3:00- 3:30 MST) **Luca Bertagna:** hydrology for LandIce + recap of thyra refactor
 10. (3:30- 4:00 MST) **Ruixiong Hu:** "Finite Element Modeling of Additive and Subtractive Manufacturing accounting for Geometry Evolution" [[PDF](https://drive.google.com/file/d/1nyDGB_zAi6V7KN4kQHE2wO99O1nbOJce/view?usp=sharing)]
-11. (4:00- 4:30 MST) **Jacob Pessin:** "A Thermal-Mechanical Finite Element Formulation for Simulating Additive and Subtractive Manufacturing"
+11. (4:00- 4:30 MST) **Jacob Pessin:** "A Thermal-Mechanical Finite Element Formulation for Simulating Additive and Subtractive Manufacturing" [[PDF](https://drive.google.com/file/d/1JDweJnqI_Rq08P0rNLHB2Q9ir2t9OEX5/view?usp=sharing)]
 12. (4:30- 5:00 MST) **Justin Clough:** "Inelastic deformation of a panel subject to hypersonic loads" [[PDF](https://drive.google.com/file/d/1NJCG55wNN2lhexB7MoZmAgntYPFjVVMj/view?usp=sharing)]
 
 ## Discussions (Tuesday, 9am-1pm MST)
