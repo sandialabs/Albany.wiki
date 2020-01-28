@@ -54,6 +54,24 @@ Tuesday will be focused on discussions on development/planning for Albany. You a
    - Ownership of Albany 
    - Documentation/outreach?
 
+## Discussion
+
+* **Usability:** 
+   - Documentation would be great! 
+   - Would be great to have documentation for input files, including solver settings.
+   - RPI has some documentation, currently on Google drive - can share it with people so they can add to it.
+   - Have ``Albany --help``?
+   - There is some documentation for adding new physics [here](https://github.com/SNLComputation/Albany/blob/master/doc/albanyNewPhysics.pdf).  Irina has some slides about Albany which can be shared (after being brought to be up-to-date).
+   - Eclipe can help figure out how code is structures (Jerry).
+   - Need to clean up doc folder and Demo PDEs.
+      - Cahn Hilliard problem?  Glen wrote, has to do with phase field model.
+      - utilities folder is kind of clogged.  
+   - Separate user and developer manual? 
+      - doxygen?  Luca is against - people do not put much in doxygen, just tiny decoration...
+
+
+
+
 ## Skype for Business/Call-in Information
 
 
