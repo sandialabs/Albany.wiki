@@ -68,8 +68,12 @@ Tuesday will be focused on discussions on development/planning for Albany. You a
       - utilities folder is kind of clogged.  
    - Separate user and developer manual? 
       - doxygen?  Luca is against - people do not put much in doxygen, just tiny decoration...
-
-
+   - Action items:
+      - Irina: get R&A for slides on Albany development, put into latex file
+      - Everyone: clean up/add to latex file 
+      - Do a survey of what documentation we do have: 
+         - RPI folks: share documentation so we can have a look at it.
+         - Irina: find Albany user manual that was started awhile ago by LCM guys and survey 
 
 
 ## Skype for Business/Call-in Information
