@@ -74,6 +74,10 @@ Tuesday will be focused on discussions on development/planning for Albany. You a
       - Do a survey of what documentation we do have: 
          - RPI folks: share documentation so we can have a look at it.
          - Irina: find Albany user manual that was started awhile ago by LCM guys and survey 
+      - Have a description in header file of what problem you are solving, what are units (and/or add reference to book/paper, with page number).  See [this](https://github.com/SNLComputation/Albany/blob/master/src/LandIce/evaluators/LandIce_HydrologyResidualCavitiesEqn.hpp) evaluator for an example of documenting PDE, and [this](https://github.com/SNLComputation/Albany/blob/master/src/LandIce/evaluators/LandIce_EnthalpyBasalResid.hpp) for documenting units.
+   - Reduce defaults!  We have been burned a lot of times with this! 
+   - Reduce ``ifdef`` guards, e.g. LCM in [this](https://github.com/SNLComputation/Albany/edit/master/src/evaluators/bc/PHAL_SDirichlet_Def.hpp) evaluator. 
+      - If you are putting a lot of ``ifdef``s in general code, consider creating another evaluator that inherits from the main one.
 
 
 ## Skype for Business/Call-in Information
