@@ -85,11 +85,35 @@ Tuesday will be focused on discussions on development/planning for Albany. You a
       - Irina TODO: move Albany fork to SNLComputation github repo, scope out creating nightly build with SPACK.
 
 * **Block discretization:**
+   - See [here](https://github.com/SNLComputation/Albany/wiki/Blocked-linear-system) for old notes on how to go about this.
    - Block gather/scatter
       - Panzer has block gather/scatter (Roger) 
          - Panzer originally had 32 gather/scatter combinations (block/non-block, Tpetra/Epetra, etc.) - trying to drop everything except blocks
          - Teko preconditioning was a complication - all preconditioners need to be wrapped in Teko, which makes input file more complicated 
-         - Block DOFManager, block gather/scatter, Teko for preconditioning
+         - Block DOFManager, block gather/scatter, Teko for preconditioning - 3 main places to explore (where everything comes in together for blocks) 
+         - Look at ``Panzer_ScatterResidual_BlockedTpetra_impl.cpp``
+         - Hijack Panzer block unit tester to unit test blocked gather/scatter 
+   - Output
+      - If have same mesh for 2 physics, need to be careful that write different fields correctly to mesh (i.e., that writeSolution gets called with right index, etc.). 
+   - Multiple FieldManagers for 2D and 3D equations? Similar to volume and sideset FieldManagers.
+   - Blocked DOFManager in Panzer - will be deprecated at some point (wraps vector of DOFManagers).
+      - just work with vector of DOFManagers.
+      - DOFManager supports multiple element blocks, as long as they are same cell topology
+
+* **Maintenance:**
+   - How to deal with forks, e.g. LCM fork for ACE created recently by @lxmota? 
+      - Unclear what are long term intentions for this fork...
+   - Create new directory with unit tests - ``gtest`` or ``catch`` libraries for unit tests (macro-based, header only) 
+      - Glen prefers ``gtest``; Jerry also uses ``gtest`` 
+      - Good for block discretization as we start to develop it
+   - Continuous integration (CI) testing
+      - Travis CI has limitations, e.g. 1 hour time limit, which are not feasible 
+      - Luca proposes using Autotester, developed by SEMS group, and works on SNL machines 
+         - Master Jenkins job launches separate Jenkins jobs either on SRN or SON machines - Luca does not have access to SRN Jenkins job. 
+         - Autotester is internal to Sandia 
+         - Regardless, preventing merge to master is probably a good idea.  In this case, set of admins will have permission to push to master.  Everyone else will have to submit PRs. 
+            - To discuss at Albany weekly meeting next week.  Also to discuss: who will have permissions to push to master?  Encourage PRs at next Albany meeting.
+         - How much time will it take to maintain Autotester builds?  Is it worth developers time to maintain this?
  
 
 ## Skype for Business/Call-in Information
