@@ -5,13 +5,14 @@ Spack is a package manager for supercomputers, Linux, and macOS. It makes instal
 * SPACK Google Group https://groups.google.com/forum/#!forum/spack
 * Specific examples of ~/.spack/linux/compilers.yaml files are highlighted below
 
-## Clone and setup SPACK
+## Clone and setup SPACK fron SNLComputation repo
 
-		git clone https://github.com/spack/spack
-            cd spack
+		git clone git@github.com:SNLComputation/spack.git
+                cd spack
+                git checkout albany 
 		. share/spack/setup-env.sh
 
-An alternative to the first line above is: ``git clone git@github.com:spack/spack.git`` if you prefer cloning using SSH instead of HTTPS.  This approach requires uploading the ssh-keys for your machine to github (under Settings).
+This approach requires uploading the ssh-keys for your machine to github (under Settings).  An alternative to the first line above is: ``https://github.com/SNLComputation/spack.git`` if you prefer cloning using HTTPS instead of SSH, which does not require uploading ssh-keys.  
 
 ## Building Albany using SPACK
 
