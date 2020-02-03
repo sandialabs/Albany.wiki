@@ -18,7 +18,7 @@ For lunch, we usually have a different food truck every day down the street (tho
 Presentations should be no longer than 30min, including time for discussion/questions. Therefore, you should shoot for a 20-25m presentation. Here's a tentative list of presenters, with their title/topic of the presentation.
 
 0. (9:00- 9:30 MST) **Andy Salinger, Luca Bertagna:** Welcome remarks, logistic info
-1. (9:30-10:00 MST) **Josh Robbins:** "Albany and Plato Engine: Multi-objective optimization using MPMD"
+1. (9:30-10:00 MST) **Josh Robbins:** "Albany and Plato Engine: Multi-objective optimization using MPMD" [[PDF](https://drive.google.com/file/d/1dIlGkoQ5k7pXytU7KnzYzj_8-eV3uSz5/view?usp=sharing)] [[PPT](https://drive.google.com/open?id=1vWzF8UzRL8VNB6Q14PD65jlCLyZu3f2X)]
 2. (10:00-10:30 MST) **Tim Fuller**: "PFLOTRAN: Implementing an external flow code as an Albany evaluator"
 3. (10:30-11:00 MST) **Irina Tezaur**: "The Schwarz alternating method for multiscale coupling in solid mechanics" [[PPT](http://www.sandia.gov/~ikalash/_assets/documents/tezaur_aum2020_schwarz.pptx)] [[PDF](http://www.sandia.gov/~ikalash/_assets/documents/tezaur_aum2020_schwarz.pdf)]
 4. (11:00-12:00 MST) **Roger Pawlowski** [Skype talk]: "Hierarchic Parallelism, Memory Management and Helpful Debugging Tools: Updates on Trilinos Discretization Packages" [[PDF](https://drive.google.com/open?id=1pLLUhv7-jdp5HMv20pFQrWF4DntmcZic)]
