@@ -32,7 +32,7 @@ This approach requires uploading the ssh-keys for your machine to github (under 
 
 		spack --insecure install albany
 
-  Note that ignoring ssh certificate issues can compromise your system's security.
+  Note that ignoring ssh certificate issues can compromise your system's security.  Note that ``spack --insecure install albany`` is equivalent to ``spack -k install albany``. 
 
 * To build Albany your current shell environment, instead of the SPACK environment
 
@@ -42,10 +42,21 @@ This approach requires uploading the ssh-keys for your machine to github (under 
 
 		spack install -j 16 -v albany
 
+* To build Albany using spack on machines with proxies, care needs to be taken to set the proxies prior to attempting the build.  The following steps have worked in the past: 
+
+                git clone git@github.com:SNLComputation/spack.git
+                cd spack
+                git checkout albany
+                export http_proxy=http://wwwproxy.sandia.gov:80 [or other proxy]
+                export https_proxy=http://wwwproxy.sandia.gov:80 [or other proxy]
+                . share/spack/setup-env.sh
+                spack --insecure install --dirty --keep-stage albany
+The ``--insecure`` flag in particular is important, as it tells spack to ignore the SSL certificates on the machine where you are attempting to build.  
+
 * To run the Albany regression tests post-build, change into the build stage directory and run them with CTest
 
 		spack cd albany
-        cd spack-build
+        cd ../spack-build
 		ctest
 
 ## Compilers.yaml Examples
