@@ -23,7 +23,7 @@ Presentations should be no longer than 30min, including time for discussion/ques
 3. (10:30-11:00 MST) **Irina Tezaur**: "The Schwarz alternating method for multiscale coupling in solid mechanics" [[PPT](http://www.sandia.gov/~ikalash/_assets/documents/tezaur_aum2020_schwarz.pptx)] [[PDF](http://www.sandia.gov/~ikalash/_assets/documents/tezaur_aum2020_schwarz.pdf)]
 4. (11:00-12:00 MST) **Roger Pawlowski** [Skype talk]: "Hierarchic Parallelism, Memory Management and Helpful Debugging Tools: Updates on Trilinos Discretization Packages" [[PDF](https://drive.google.com/open?id=1pLLUhv7-jdp5HMv20pFQrWF4DntmcZic)]
 5. (12:00-1:30 MST) **Lunch**
-6. (1:30-2:00 MST) **Alejandro Mota:** "Strongly-coupled thermo-mechanical model of permafrost for the simulation of Arctic coastal erosion"
+6. (1:30-2:00 MST) **Alejandro Mota:** "Strongly-coupled thermo-mechanical model of permafrost for the simulation of Arctic coastal erosion" [[PDF](https://drive.google.com/open?id=1j4Q1nK9JKwsZ8RX_p8K339byBE5-qc5v)] [[PPT](https://drive.google.com/file/d/1xe5dAPiStKBaTFoZ1hziz4TflKcwhG6c/view?usp=sharing)]
 7. (2:00-2:30 MST) **Mauro Perego:** "Albany Land Ice (ALI) model,
 focus on optimization capability" [[PDF](https://drive.google.com/file/d/1NKX6ixXU-w3NhmWsG9f4qeAt4jP2HEYz/view?usp=sharing)]
 8. (2:30-3:00 MST) **Jerry Watkins:** "Performance portability in Albany" [[PDF](https://drive.google.com/file/d/1hn5nEO_7P3_UeAPANlzw382KWdEf7mSV/view?usp=sharing)] 
