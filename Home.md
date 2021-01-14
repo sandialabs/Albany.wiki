@@ -23,3 +23,5 @@ tasks such as the large deformation of the bracket shown below.
 * [[2015 PAALS Tutorial|PAALS-Tutorial-2015]]
 
 * [[2016 PAALS Tutorial|PAALS-Tutorial-2016]]
+
+* [2021 PyAlbany Tutorial/Demo](https://drive.google.com/file/d/1VQwHbnDeuuiOrwY_yMXfuVirdLhu5VZF/view?usp=sharing) 
