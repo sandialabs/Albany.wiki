@@ -1,0 +1,1 @@
+* Slides on [CApp package manager](https://figshare.com/articles/presentation/Better_Package_Management/16556511), by Dan Ibanez.
