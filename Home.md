@@ -1,5 +1,5 @@
 Welcome to **Albany** - the open-source multiphysics analysis package based on the [Trilinos](trilinos/Trilinos)
-multiphysics framework. # and the [SCOREC](SCOREC/core) Parallel Unstructured Mesh Infrastructure (PUMI).
+multiphysics framework. <!-- and the [SCOREC](SCOREC/core) Parallel Unstructured Mesh Infrastructure (PUMI).-->
 
 Albany was designed to combine *agile components* from Trilinos, to perform adaptive, complex analysis
 tasks such as the large deformation of the bracket shown below.
