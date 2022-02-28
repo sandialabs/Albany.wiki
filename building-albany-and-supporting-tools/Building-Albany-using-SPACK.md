@@ -28,6 +28,15 @@ If you are interested in building Albany for the purpose of installing MPAS-Alba
 
                 spack --insecure install --dirty --keep-stage albany+mpas
 
+Note that Albany requires one to use one of the following compilers: 
+
+                Clang      4.0.0 or higher
+                GCC        5.3.0 or higher
+                Intel     17.0.0 or higher
+                NVCC      9.2.88 or higher
+
+Instructions are provided below for how to check what compiler you have, how to build a new compiler using spack, and how to tell spack with what compiler to build Albany.
+
 ## Determining the installed location of Albany
 
 		spack location -i albany
