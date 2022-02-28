@@ -5,14 +5,17 @@ Spack is a package manager for supercomputers, Linux, and macOS. It makes instal
 * SPACK Google Group https://groups.google.com/forum/#!forum/spack
 * Specific examples of ~/.spack/linux/compilers.yaml files are highlighted below
 
-## Clone and setup SPACK fron SNLComputation repo
+A working Albany build is supported in the E3SM fork of the spack repo: [https://github.com/E3SM-Project/spack](https://github.com/E3SM-Project/spack).
 
-		git clone git@github.com:SNLComputation/spack.git
+## Clone and setup SPACK fron E3SM-Project repo
+
+		git clone git@github.com:E3SM-Project/spack.git
             cd spack
             git checkout albany 
 		. share/spack/setup-env.sh
 
-This approach requires uploading the ssh-keys for your machine to github (under Settings).  An alternative to the first line above is: ``https://github.com/SNLComputation/spack.git`` if you prefer cloning using HTTPS instead of SSH, which does not require uploading ssh-keys.  
+This approach requires uploading the ssh-keys for your machine to github (under Settings).  An alternative to the first line above is: ``https://github.com/E3SM-Project/spack.git`` if you prefer cloning using HTTPS instead of SSH, which does not require uploading ssh-keys.  
+Note that spack will try to download and install packages from the web.  If your machine is behind a proxy, you will  need to set proxies (export http_proxy=..., export https_proxy=...) prior to running ```. share/spack/setup-env.sh''' above.
 
 ## Building Albany using SPACK
 
