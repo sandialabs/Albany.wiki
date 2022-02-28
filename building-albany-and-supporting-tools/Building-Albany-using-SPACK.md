@@ -61,6 +61,8 @@ If you are interested in building Albany for the purpose of installing MPAS-Alba
 
 ### CEE-COMPUTE Machines at Sandia
 
+The following is an example compilers.yaml file.  It is typically found in the following location on Linux: ```~/.spack/linux/compilers.yaml'''.
+
 		compilers:
 		- compiler:
 		    environment: {}
@@ -91,14 +93,22 @@ If you are interested in building Albany for the purpose of installing MPAS-Alba
 		    spec: gcc@5.4.0
 		    target: x86_64
 
-### Changing compiler used with spack
+### Changing the compiler used with spack
 
-To see what compilers you have on your machine, you can run ```spack compiles find'''.  Lets say this command returns the following:
+To see what compilers you have on your machine, you can run ```spack compilers'''.  Lets say this command returns the following:
 ```
 ==> Available compilers
 -- gcc rhel7-x86_64 ---------------------------------------------
 gcc@7.2.0  gcc@6.1.0  gcc@4.8.5  gcc@4.4.7
 ```
 and we wish to build Albany for MPAS with gcc-7.2.0.  This can be done as follows: 
+
+                     spack --insecure install --dirty --keep-stage albany%gcc@7.2.0+mpas
+
+Lets say the compiler you wish to use is not available on your system, e.g., it is gcc@8.4.0.  One first needs to build the compiler using spack:
+
+                     spack --insecure install --dirty --keep-stage gcc@8.4.0
+
+Once that is done, one needs to make a note of the location in which the compiler was installed, and update one's compilers.yaml file to have an entry for the new compiler.  Once this is done, one can run ```spack compilers''' again and verify that gcc@8.4.0 shows up.  Finally, to build Albany with gcc-8.4.0, one runs the following command: 
 
                      spack --insecure install --dirty --keep-stage albany%gcc@7.2.0+mpas
