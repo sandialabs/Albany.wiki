@@ -3,7 +3,7 @@ Spack is a package manager for supercomputers, Linux, and macOS. It makes instal
 * Spack web page https://spack.io
 * Spack documentation is at http://spack.readthedocs.io/en/latest/
 * Spack Google Group https://groups.google.com/forum/#!forum/spack
-* Specific examples of ~/.spack/linux/compilers.yaml files are highlighted below
+* Specific examples of ```~/.spack/linux/compilers.yaml``` files are highlighted below
 
 A working Albany build is supported in the E3SM fork of the spack repo: [https://github.com/E3SM-Project/spack](https://github.com/E3SM-Project/spack).
 
