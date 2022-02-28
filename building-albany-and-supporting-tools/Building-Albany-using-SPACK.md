@@ -118,6 +118,6 @@ Lets say the compiler you wish to use is not available on your system, e.g., it 
 
                      spack --insecure install --dirty --keep-stage gcc@8.4.0
 
-Once that is done, one needs to make a note of the location in which the compiler was installed, and update one's compilers.yaml file to have an entry for the new compiler.  Once this is done, one can run ```spack compilers``` again and verify that gcc@8.4.0 shows up.  Finally, to build Albany with gcc-8.4.0, one runs the following command: 
+Once that is done, one needs to make a note of the location in which the compiler was installed, and update one's compilers.yaml file to have an entry for the new compiler.  Next, one can run ```spack compilers``` again and verify that gcc@8.4.0 shows up.  Finally, to build Albany with gcc-8.4.0, one runs the following command: 
 
                      spack --insecure install --dirty --keep-stage albany%gcc@7.2.0+mpas
