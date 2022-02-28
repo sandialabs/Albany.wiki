@@ -63,7 +63,7 @@ Instructions are provided below for how to check what compiler you have, how to 
         cd ../spack-build
 		ctest
 
-## Uninstalling a spackage:
+* Uninstalling a spackage:
                 spack unistall albany
 
 ## Compilers.yaml Examples
