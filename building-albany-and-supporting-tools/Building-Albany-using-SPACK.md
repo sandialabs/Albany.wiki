@@ -16,13 +16,13 @@ A working Albany build is supported in the E3SM fork of the spack repo: [https:/
 
 This approach requires uploading the ssh-keys for your machine to github (under Settings).  An alternative to the first line above is: ``https://github.com/E3SM-Project/spack.git`` if you prefer cloning using HTTPS instead of SSH, which does not require uploading ssh-keys.  
 
-Note that spack will try to download and install packages from the web.  If your machine is behind a proxy, you will  need to set proxies (export http_proxy=..., export https_proxy=...) prior to running ```. share/spack/setup-env.sh''' above.
+Note that spack will try to download and install packages from the web.  If your machine is behind a proxy, you will  need to set proxies (export http_proxy=..., export https_proxy=...) prior to running ```. share/spack/setup-env.sh``` above.
 
 ## Building and installing Albany using SPACK
 
 		spack --insecure install --dirty --keep-stage albany
 
-The ```--keep-stage''' option will ensure that the Albany build is kept after the installation of Albany is complete.  This is required if you plan to run the Albany regression tests post-build.
+The ```--keep-stage``` option will ensure that the Albany build is kept after the installation of Albany is complete.  This is required if you plan to run the Albany regression tests post-build.
 
 If you are interested in building Albany for the purpose of installing MPAS-Albany on top of Albany, please use the following command:
 
@@ -38,7 +38,7 @@ If you are interested in building Albany for the purpose of installing MPAS-Alba
 
 		spack --insecure install albany
 
-  Note that ignoring ssh certificate issues can compromise your system's security.  Note that ``spack --insecure install albany`` is equivalent to ``spack -k install albany``. The ```--insecure''' option is in general required on machines behind firewalls (with proxies).
+  Note that ignoring ssh certificate issues can compromise your system's security.  Note that ``spack --insecure install albany`` is equivalent to ``spack -k install albany``. The ```--insecure``` option is in general required on machines behind firewalls (with proxies).
 
 * To build Albany your current shell environment, instead of the SPACK environment
 
@@ -61,7 +61,7 @@ If you are interested in building Albany for the purpose of installing MPAS-Alba
 
 ### CEE-COMPUTE Machines at Sandia
 
-The following is an example compilers.yaml file.  It is typically found in the following location on Linux: ```~/.spack/linux/compilers.yaml'''.
+The following is an example compilers.yaml file.  It is typically found in the following location on Linux: ```~/.spack/linux/compilers.yaml```.
 
 		compilers:
 		- compiler:
