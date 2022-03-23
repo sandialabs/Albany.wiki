@@ -11,7 +11,7 @@ A working Albany build is supported in the E3SM fork of the spack repo: [https:/
 
 		git clone git@github.com:E3SM-Project/spack.git
             cd spack
-            git checkout albany 
+            git checkout develop
 		. share/spack/setup-env.sh
 
 This approach requires uploading the ssh-keys for your machine to github (under Settings).  An alternative to the first line above is: ``https://github.com/E3SM-Project/spack.git`` if you prefer cloning using HTTPS instead of SSH, which does not require uploading ssh-keys.  
