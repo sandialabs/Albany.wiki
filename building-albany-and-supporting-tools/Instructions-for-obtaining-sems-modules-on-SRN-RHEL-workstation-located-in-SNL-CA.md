@@ -13,7 +13,7 @@ sudo mkdir sems
 ```
 3. Mount the modules from kahuna-sems.ca.sandia.gov:
 ```
-sudo mount -o port=10000,rw -v kahuna-sems.ca.sandia.gov:/ /projects/sems
+sudo mount -o ro -v kahuna-sems.ca.sandia.gov:/projects/sems /projects/sems
 ```
 4. Run the following command: 
 ```
