@@ -102,6 +102,8 @@ The following is an example compilers.yaml file.  It is typically found in the f
 		    spec: gcc@5.4.0
 		    target: x86_64
 
+To generate a default compilers.yaml file, please run ```spack compiler find```.
+
 ### Changing the compiler used with spack
 
 To see what compilers you have on your machine, you can run ```spack compilers```.  Lets say this command returns the following:
@@ -121,3 +123,12 @@ Lets say the compiler you wish to use is not available on your system, e.g., it 
 Once that is done, one needs to make a note of the location in which the compiler was installed, and update one's compilers.yaml file to have an entry for the new compiler.  Next, one can run ```spack compilers``` again and verify that gcc@8.4.0 shows up.  Finally, to build Albany with gcc-8.4.0, one runs the following command: 
 
                      spack --insecure install --dirty --keep-stage albany%gcc@7.2.0+mpas
+
+### Changing the spack-stage directory
+
+By default, spack will stage its builds in the ```/tmp/$USER/spack-stage``` directory.  To change this, edit the ```spack/etc/spack/default/config.yaml```, line 62 to specify the new path, e.g., 
+
+                    build_stage:
+                       - /scratch/albany/nightlySpackBuild/spack-stage
+
+  
