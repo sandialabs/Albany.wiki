@@ -131,4 +131,20 @@ By default, spack will stage its builds in the ```/tmp/$USER/spack-stage``` dire
                     build_stage:
                        - /scratch/albany/nightlySpackBuild/spack-stage
 
-  
+### Telling SPACK to use pre-built TPLs
+
+In some cases, a user may not want SPACK to build every single TPL on which Albany depends; rather, one may want to have SPACK use pre-built TPLs.  This can be accomplished by creating a ```~/.spack/packages.yaml``` file that points to the pre-installed TPLs.  This file will look as follows: 
+
+                    packages:
+                        openmpi:
+                            paths:
+                                openmpi@1.10.7: /projects/sems/install/rhel7-x86_64/sems/v2/tpl/openmpi/1.10.7/gcc/10.1.0/base/7jgrwmo
+                            buildable: False
+                        cmake:
+                            paths:
+                                cmake@3.23.1: /projects/sems/install/rhel7-x86_64/sems/v2/utility/cmake/3.23.1/gcc/8.3.0/base/frlm6uo
+                            buildable: False
+                        boost:
+                            paths:
+                                boost@1.74.0: /projects/sems/install/rhel7-x86_64/sems/v2/tpl/boost/1.74.0/gcc/10.1.0/base/ua5ge5q
+                            buildable: False
