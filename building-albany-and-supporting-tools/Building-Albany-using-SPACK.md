@@ -70,7 +70,7 @@ Instructions are provided below for how to check what compiler you have, how to 
 
 ### CEE-COMPUTE Machines at Sandia
 
-The following is an example compilers.yaml file.  It is typically found in the following location on Linux: ```~/.spack/linux/compilers.yaml```.
+The following is an example compilers.yaml file.  It is typically found in the following location on Linux: ```~/.spack/$arch/compilers.yaml```.
 
 		compilers:
 		- compiler:
@@ -124,14 +124,16 @@ Once that is done, one needs to make a note of the location in which the compile
 
                      spack --insecure install --dirty --keep-stage albany%gcc@7.2.0+mpas
 
-### Changing the spack-stage directory
+If you wish to use a different pre-built compiler for the SPACK build, you can add an entry to it in the ```~/.spack/$arch/compilers.yaml``` file, following the example above.
+
+## Changing the spack-stage directory
 
 By default, spack will stage its builds in the ```/tmp/$USER/spack-stage``` directory.  To change this, edit the ```spack/etc/spack/default/config.yaml```, line 62 to specify the new path, e.g., 
 
                     build_stage:
                        - /scratch/albany/nightlySpackBuild/spack-stage
 
-### Telling SPACK to use pre-built TPLs
+## Telling SPACK to use pre-built TPLs
 
 In some cases, a user may not want SPACK to build every single TPL on which Albany depends; rather, one may want to have SPACK use pre-built TPLs.  This can be accomplished by creating a ```~/.spack/packages.yaml``` file that points to the pre-installed TPLs.  This file will look as follows: 
 
