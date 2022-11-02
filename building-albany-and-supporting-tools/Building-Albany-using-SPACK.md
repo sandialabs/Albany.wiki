@@ -41,7 +41,7 @@ Instructions are provided below for how to check what compiler you have, how to 
 
 		spack location -i albany
 
-## Misc SPACK installation notes
+## Misc spack installation notes
 
 * Building some of the Albany dependencies might result in certificate errors. To ignore certificates, use the command
 
@@ -68,7 +68,7 @@ Instructions are provided below for how to check what compiler you have, how to 
 
 ## Compilers.yaml Examples
 
-### CEE-COMPUTE Machines at Sandia
+### cee-compute Machines at Sandia
 
 The following is an example compilers.yaml file.  It is typically found in the following location on Linux: ```~/.spack/$arch/compilers.yaml```.
 
@@ -124,7 +124,7 @@ Once that is done, one needs to make a note of the location in which the compile
 
                      spack --insecure install --dirty --keep-stage albany%gcc@7.2.0+mpas
 
-If you wish to use a different pre-built compiler for the SPACK build, you can add an entry to it in the ```~/.spack/$arch/compilers.yaml``` file, following the example above.
+If you wish to use a different pre-built compiler for the spack build, you can add an entry to it in the ```~/.spack/$arch/compilers.yaml``` file, following the example above.
 
 ## Changing the spack-stage directory
 
