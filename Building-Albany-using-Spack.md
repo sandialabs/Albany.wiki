@@ -8,7 +8,7 @@ Spack is a package manager for supercomputers, Linux, and macOS. It makes instal
 
 A working Albany build is supported in the E3SM fork of the spack repo: [https://github.com/E3SM-Project/spack](https://github.com/E3SM-Project/spack).
 
-## Clone and setup SPACK from E3SM-Project repo
+## Clone and setup Spack from E3SM-Project repo
 
 		git clone git@github.com:E3SM-Project/spack.git
             cd spack
