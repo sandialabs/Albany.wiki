@@ -50,7 +50,7 @@ To cd to that location automatically, one can run the following command:
 
 First, cd to the Albany build directory, which be default will be ```/tmp/$USER/spack-stage/spack-stage-albany-develop-*/spack-build*```.  From here, you can execute the command ```ctest -V``` to run the tests (or run the tests manually).  
 
-## Accessing Albany source code 
+## Accessing/recompiling Albany source code 
 
 If you have built Albany with the ```--keep-stage``` option, you can find the source code by default in the following directory: ```/tmp/$USER/spack-stage/spack-stage-albany-develop-*/spack-src```.  If you wish to make a change to the source code and recompile the code, you simply make the chance, then cd to the build directory (by default ```/tmp/$USER/spack-stage/spack-stage-albany-develop-*/spack-build*```) and type ```make -j 16```.  No module loading / environment specification should be necessary.
 
