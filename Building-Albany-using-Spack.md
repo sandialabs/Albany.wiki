@@ -48,7 +48,7 @@ To cd to that location automatically, one can run the following command:
 
 ## Running Albany tests
 
-First, cd to the Albany build directory, which be default will be ```/tmp/$USER/spack-stage/spack-stage-albany-develop-*/spack-build*```.  From here, you can execute the command ```ctest -V``` to run the tests (or run the tests manually).  
+First, cd to the Albany build directory, which be default will be ```/tmp/$USER/spack-stage/spack-stage-albany-develop-*/spack-build*``` (this can also be reached by running ```spack cd albany```.  From here, you can execute the command ```ctest -V``` to run the tests (or run the tests manually).  
 
 ## Accessing/recompiling Albany source code 
 
