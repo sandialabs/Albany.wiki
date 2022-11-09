@@ -19,7 +19,7 @@ This approach requires uploading the ssh-keys for your machine to github (under 
 
 Note that spack will try to download and install packages from the web.  If your machine is behind a proxy, you will  need to set proxies (export http_proxy=..., export https_proxy=...) prior to running ```. share/spack/setup-env.sh``` above.
 
-## Building and installing Albany using SPACK
+## Building and installing Albany using Spack
 
 		spack --insecure install --dirty --keep-stage albany
 
@@ -62,7 +62,7 @@ If you have built Albany with the ```--keep-stage``` option, you can find the so
 
   Note that ignoring ssh certificate issues can compromise your system's security.  Note that ``spack --insecure install albany`` is equivalent to ``spack -k install albany``. The ```--insecure``` option is in general required on machines behind firewalls (with proxies).
 
-* To build Albany your current shell environment, instead of the SPACK environment
+* To build Albany using your current shell environment, instead of the Spack environment
 
 		spack install --dirty albany
 
