@@ -29,6 +29,10 @@ If you are interested in building Albany for the purpose of installing MPAS-Alba
 
                 spack --insecure install --dirty --keep-stage albany+mpas
 
+If you are interested in building the PyAlbany capability within an MPAS-Albany-enabled build, the following command should be used: 
+
+                spack --insecure install --dirty --keep-stage albany+mpas
+
 Note that Albany requires one to use one of the following compilers: 
 
                 Clang      4.0.0 or higher
