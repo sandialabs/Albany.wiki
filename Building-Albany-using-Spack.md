@@ -31,7 +31,7 @@ If you are interested in building Albany for the purpose of installing MPAS-Alba
 
 If you are interested in building the PyAlbany capability within an MPAS-Albany-enabled build, the following command should be used: 
 
-                spack --insecure install --dirty --keep-stage albany+mpas
+                spack --insecure install --dirty --keep-stage albany+mpas+py
 
 Note that Albany requires one to use one of the following compilers: 
 
@@ -79,6 +79,10 @@ If you have built Albany with the ```--keep-stage``` option, you can find the so
 		spack cd albany
         cd ../spack-build
 		ctest
+
+To run just the PyAlbany tests, a user can execute the following command:
+
+                ctest -R PyAlbany
 
 * Uninstalling a spackage:
                 spack unistall albany
