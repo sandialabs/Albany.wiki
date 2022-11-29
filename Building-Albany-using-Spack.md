@@ -42,6 +42,12 @@ Note that Albany requires one to use one of the following compilers:
 
 Instructions are provided below for how to check what compiler you have, how to build a new compiler using spack, and how to tell spack with what compiler to build Albany.
 
+Also note that, in November 2022, an option to build Trilinos and Albany with C++17 flags enabled was added to spack. The option is not set by default.  To enable the option please do: 
+
+                spack --insecure install --dirty --keep-stage albany+cxx17
+
+Note that C++17 is not valid with all compilers, so please use the ```+cxx17``` option at your own risk.
+
 ## Determining the installed location of Albany
 
 		spack location -i albany
