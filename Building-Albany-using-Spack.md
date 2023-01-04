@@ -177,3 +177,7 @@ In some cases, a user may not want spack to build every single TPL on which Alba
                             paths:
                                 boost@1.74.0: /projects/sems/install/rhel7-x86_64/sems/v2/tpl/boost/1.74.0/gcc/10.1.0/base/ua5ge5q
                             buildable: False
+
+## Building MALI (MPAS-Albany Land Ice) on top of Albany
+
+Instructions for building the MALI code on top of an Albany install with the ``+mpas" option can be found [here](https://github.com/MALI-Dev/E3SM/wiki/Compiling-MALI).
