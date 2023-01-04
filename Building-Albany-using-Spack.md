@@ -180,4 +180,4 @@ In some cases, a user may not want spack to build every single TPL on which Alba
 
 ## Building MALI (MPAS-Albany Land Ice) on top of Albany
 
-Instructions for building the MALI code on top of an Albany install with the ``+mpas" option can be found [here](https://github.com/MALI-Dev/E3SM/wiki/Compiling-MALI).
+Instructions for building the MALI code on top of an Albany install with the "+mpas" option can be found [here](https://github.com/MALI-Dev/E3SM/wiki/Compiling-MALI).
