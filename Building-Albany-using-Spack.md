@@ -180,4 +180,45 @@ In some cases, a user may not want spack to build every single TPL on which Alba
 
 ## Building MALI (MPAS-Albany Land Ice) on top of Albany
 
-Instructions for building the MALI code on top of an Albany install with the "+mpas" option can be found [here](https://github.com/MALI-Dev/E3SM/wiki/Compiling-MALI).
+Instructions for building the MALI code on top of an Albany install with the "+mpas" option can be found [here](https://github.com/MALI-Dev/E3SM/wiki/Compiling-MALI).  The main steps are as follows:
+
+- Build and install pnetcdf, netcdf and netcdf-fortran (these are installed automatically when building Albany using spack). 
+- Build and install Scorpio from its repository found [here](https://github.com/E3SM-Project/scorpio).  Use head of master.  The following is an example cmake script to use: 
+
+```
+rm -fr CMake*
+
+INSTALLDIR="./install"
+CC=mpicc
+CXX=mpicxx
+FC=mpif90
+
+cmake \
+-D CMAKE_INSTALL_PREFIX:PATH=$INSTALLDIR \
+-D PnetCDF_PATH=${PARALLEL_NETCDF_ROOT} \
+-D NetCDF_C_PATH=${NETCDF_C_ROOT} \
+-D NetCDF_Fortran_PATH=${NETCDF_FORTRAN_ROOT} \
+-D PIO_ENABLE_TIMING=OFF \
+../scorpio
+```
+- Clone MALI as follows: 
+```
+git clone git@github.com:MALI-Dev/E3SM.git
+git checkout develop
+git submodule update --init --recursive
+cd components/mpas-albany-landice
+```
+- Build MALI by modifying and sourcing the following build script, which will build an executable called ``landice_model``.
+```
+#!/bin/bash
+
+SCORPIO= path-to-scorpio-install
+ALBANY= path-to-albany-install (from spack build)
+NETCDF_FORTRAN_ROOT= path-to-netcdf-fortran (from spack build)
+source ${ALBANY}/export_albany.in
+echo $ALBANY_LINK_LIBS  #make sure the albany libs are correct
+echo $SCORPIO  #make sure the scorpio path is correct
+
+make -j 12 gfortran ALBANY=true USE_PIO2=true CORE=landice PIO=$SCORPIO NETCDF=$NETCDF_FORTRAN_ROOT MPAS_EXTERNAL_LIBS="$ALBANY_LINK_LIBS" DEBUG=false EXE_NAME=landice_model
+```
+- To test that the build worked OK, you can download a smoke test [here](https://web.lcrc.anl.gov/public/e3sm/mpas_standalonedata/mpas-albany-landice/mali-smoke-test.tgz), and follow instructions in the README file for how to run the test.  Note that you will likely have to export the appropriate LD_LIBRARY_PATH to avoid errors when running.
