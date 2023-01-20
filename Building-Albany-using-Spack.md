@@ -183,7 +183,13 @@ In some cases, a user may not want spack to build every single TPL on which Alba
 Instructions for building the MALI code on top of an Albany install with the "+mpas" option can be found [here](https://github.com/MALI-Dev/E3SM/wiki/Compiling-MALI).  The main steps are as follows:
 
 - Build and install pnetcdf, netcdf and netcdf-fortran (these are installed automatically when building Albany using spack). 
-- Build and install Scorpio from its repository found [here](https://github.com/E3SM-Project/scorpio).  Use head of master.  The following is an example cmake script to use: 
+- Build and install Scorpio with PNetCDF enabled.  This can be done using spack as follows: 
+
+```
+                            spack --insecure install --dirty --keep-stage scorpio%gcc@10.1.0+pnetcdf
+```
+
+Alternatively, the code can be installed from its repository found [here](https://github.com/E3SM-Project/scorpio).  Please use head of master.  The following is an example cmake script to use: 
 
 ```
 rm -fr CMake*
