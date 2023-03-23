@@ -27,9 +27,6 @@ houses the land-ice component of the U.S. Department of Energy's [Energy Exascal
 * Albany has, in the past, combined template based generic programming with automatic differentiation and 
 [embedded uncertainty quantification.](http://www.samsi.info/sites/default/files/phipps_hpc_may2012.pdf)
 
-* Albany contains examples that demonstrate solutions to the 
-[Laplace-Beltrami](http://dx.doi.org/10.1016/j.jcp.2004.06.026) mesh generation equations.
-
 * Albany is a capability contributing to the Department of Energy's 
 [FASTMath SciDAC Institute](http://www.fastmath-scidac.org/software/albany.html)
 
