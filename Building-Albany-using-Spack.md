@@ -23,7 +23,11 @@ Note that spack will try to download and install packages from the web.  If your
 
 		spack --insecure install --dirty --keep-stage albany
 
-The ```--keep-stage``` option will ensure that the Albany build is kept after the installation of Albany is complete.  This is required if you plan to run the Albany regression tests post-build.
+The ```--keep-stage``` option will ensure that the Albany build is kept after the installation of Albany is complete.  This is required if you plan to run the Albany regression tests post-build.  Note that, by default, the TPLs built by spack will be stages in the ```/tmp/$user/spack-stage``` directory.  If you wish to change this, you can edit the following line in ```/path/to/spack/etc/spack/defaults/config.yaml```.
+
+                 build_stage:
+                   - /tmp/$user/spack-stage
+
 
 If you are interested in building Albany for the purpose of installing MPAS-Albany on top of Albany, please use the following command:
 
