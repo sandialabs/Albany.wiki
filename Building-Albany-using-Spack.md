@@ -14,8 +14,9 @@ A working Albany build is supported in the E3SM fork of the spack repo: [https:/
             cd spack
             git checkout develop
 		. share/spack/setup-env.sh
-
+ 
 This approach requires uploading the ssh-keys for your machine to github (under Settings).  An alternative to the first line above is: ``https://github.com/E3SM-Project/spack.git`` if you prefer cloning using HTTPS instead of SSH, which does not require uploading ssh-keys.  
+If you do not have access to the repo, please email Irina Tezaur (ikalash@sandia.gov) and/or Xylar Asay-Davis (xylar@lanl.gov). 
 
 Note that spack will try to download and install packages from the web.  If your machine is behind a proxy, you will  need to set proxies (export http_proxy=..., export https_proxy=...) prior to running ```. share/spack/setup-env.sh``` above.
 
@@ -36,6 +37,12 @@ If you are interested in building Albany for the purpose of installing MPAS-Alba
 If you are interested in building the PyAlbany capability within an MPAS-Albany-enabled build, the following command should be used: 
 
                 spack --insecure install --dirty --keep-stage albany+mpas+py
+
+Finally, if you are interested in using the PDE-constrained optimization capabilities within Albany, please add the ```+optimization``` option, e.g., 
+
+                 spack --insecure install --dirty --keep-stage albany+mpas+py+optimization
+
+The ```+optimization``` option will turn in libraries required for optimization within Trilinos, namely SuperLU, ROL and FROSch.  
 
 Note that Albany requires one to use one of the following compilers: 
 
