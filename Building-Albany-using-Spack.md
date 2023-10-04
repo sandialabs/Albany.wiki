@@ -22,9 +22,9 @@ Note that spack will try to download and install packages from the web.  If your
 
 ## Building and installing Albany using Spack
 
-		spack --insecure install --dirty --keep-stage albany
+		spack --insecure install --dirty --keep-stage albany@develop
 
-The ```--keep-stage``` option will ensure that the Albany build is kept after the installation of Albany is complete.  This is required if you plan to run the Albany regression tests post-build.  Note that, by default, the TPLs built by spack will be stages in the ```/tmp/$user/spack-stage``` directory.  If you wish to change this, you can edit the following line in ```/path/to/spack/etc/spack/defaults/config.yaml```.
+The ```--keep-stage``` option will ensure that the Albany build is kept after the installation of Albany is complete.  This is required if you plan to run the Albany regression tests post-build.  Note that, by default, the TPLs built by spack will be stages in the ```/tmp/$user/spack-stage``` directory.  If you wish to change this, you can edit the following line in ```/path/to/spack/etc/spack/defaults/config.yaml```.  By specifying the ```@develop``` option, you are telling spack to build Albany with the ```develop``` branch of Trilinos, which is downloaded/install from its [E3SM-Project repository](https://github.com/E3SM-Project/Trilinos).
 
                  build_stage:
                    - /tmp/$user/spack-stage
@@ -32,15 +32,15 @@ The ```--keep-stage``` option will ensure that the Albany build is kept after th
 
 If you are interested in building Albany for the purpose of installing MPAS-Albany on top of Albany, please use the following command:
 
-                spack --insecure install --dirty --keep-stage albany+mpas
+                spack --insecure install --dirty --keep-stage albany@develop+mpas
 
 If you are interested in building the PyAlbany capability within an MPAS-Albany-enabled build, the following command should be used: 
 
-                spack --insecure install --dirty --keep-stage albany+mpas+py
+                spack --insecure install --dirty --keep-stage albany@develop+mpas+py
 
 Finally, if you are interested in using the PDE-constrained optimization capabilities within Albany, please add the ```+optimization``` option, e.g., 
 
-                 spack --insecure install --dirty --keep-stage albany+mpas+py+optimization
+                 spack --insecure install --dirty --keep-stage albany@develop+mpas+py+optimization
 
 The ```+optimization``` option will turn in libraries required for optimization within Trilinos, namely SuperLU, ROL and FROSch.  
 
@@ -74,17 +74,17 @@ If you have built Albany with the ```--keep-stage``` option, you can find the so
 
 * Building some of the Albany dependencies might result in certificate errors. To ignore certificates, use the command
 
-		spack --insecure install albany
+		spack --insecure install albany@develop
 
   Note that ignoring ssh certificate issues can compromise your system's security.  Note that ``spack --insecure install albany`` is equivalent to ``spack -k install albany``. The ```--insecure``` option is in general required on machines behind firewalls (with proxies).
 
 * To build Albany using your current shell environment, instead of the Spack environment
 
-		spack install --dirty albany
+		spack install --dirty albany@develop
 
 * To build Albany using 16 processors with verbose build output
 
-		spack install -j 16 -v albany
+		spack install -j 16 -v albany@develop
 
 * To run the Albany regression tests post-build, change into the build stage directory and run them with CTest
 
@@ -147,7 +147,7 @@ gcc@7.2.0  gcc@6.1.0  gcc@4.8.5  gcc@4.4.7
 ```
 and we wish to build Albany for MPAS with gcc-7.2.0.  This can be done as follows: 
 
-                     spack --insecure install --dirty --keep-stage albany%gcc@7.2.0+mpas
+                     spack --insecure install --dirty --keep-stage albany@develop%gcc@7.2.0+mpas
 
 Lets say the compiler you wish to use is not available on your system, e.g., it is gcc@8.4.0.  One first needs to build the compiler using spack:
 
@@ -155,7 +155,7 @@ Lets say the compiler you wish to use is not available on your system, e.g., it 
 
 Once that is done, one needs to make a note of the location in which the compiler was installed, and update one's compilers.yaml file to have an entry for the new compiler.  Next, one can run ```spack compilers``` again and verify that gcc@8.4.0 shows up.  Finally, to build Albany with gcc-8.4.0, one runs the following command: 
 
-                     spack --insecure install --dirty --keep-stage albany%gcc@7.2.0+mpas
+                     spack --insecure install --dirty --keep-stage albany@develop%gcc@7.2.0+mpas
 
 If you wish to use a different pre-built compiler for the spack build, you can add an entry to it in the ```~/.spack/$arch/compilers.yaml``` file, following the example above.
 
