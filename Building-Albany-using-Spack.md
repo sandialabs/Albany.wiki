@@ -38,9 +38,13 @@ If you are interested in building the PyAlbany capability within an MPAS-Albany-
 
                 spack --insecure install --dirty --keep-stage albany@develop+mpas+py
 
-Finally, if you are interested in using the PDE-constrained optimization capabilities within Albany, please add the ```+optimization``` option, e.g., 
+If you are interested in using the PDE-constrained optimization capabilities within Albany, please add the ```+optimization``` option, e.g., 
 
                  spack --insecure install --dirty --keep-stage albany@develop+mpas+py+optimization
+
+Finally, if you are interested in building Albany with mesh-adaptation capabilities through the [Omega_h]( https://github.com/SCOREC/omega_h) library, please add the ```+omega_h``` option, e.g., 
+
+                 spack --insecure install --dirty --keep-stage albany@develop+mpas+py+optimization+omegah
 
 The ```+optimization``` option will turn in libraries required for optimization within Trilinos, namely SuperLU, ROL and FROSch.  
 
