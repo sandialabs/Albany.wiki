@@ -2,9 +2,9 @@ The sems team at Sandia provides modules for many of the compilers/TPLs necessar
 
 Unfortunately, the standard approach for obtaining the sems modules (https://sems.sandia.gov/content/mount-sems-nfs-tpl-server-linux-workstation) does not work on machines located in SNL/CA.  This is because it is not possible to ping the machines with the modules (sherlock, watson) from the SNL/CA network due to the firewall.
 
-Jonathan Hu (jhu@sandia.gov) has made it possible to get the sems modules on an SNL/CA machine on the SRN, fortunately.  Here is how this can be done:
+Jerry Friesen (jafries@sandia.gov) has made it possible to get the sems modules on an SNL/CA machine on the SRN, fortunately.  Here is how this can be done:
 
-1. Email Jonathan Hu (jhu@sandia.gov) the name of your machine so he can add it to his list of machines that can access the modules.
+1. Email Jerry Friesen (jafries@sandia.gov) the name of your machine so he can add it to his list of machines that can access the modules.
 2. Create new /projects/sems directory (if it does not exist already):
 ```
 sudo mkdir /projects
