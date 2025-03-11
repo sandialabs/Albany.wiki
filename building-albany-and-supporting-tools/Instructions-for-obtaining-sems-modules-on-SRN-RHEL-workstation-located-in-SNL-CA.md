@@ -25,7 +25,7 @@ source /etc/profile.d/sems-modules-init.sh
 ```
 Now, when you do module avail, you should see "sems-env" appear. 
  
-6. If this works, edit ``/etc/fstab``` (required elevation to sudo) to auto-mount the modules when the machine reboots:
+6. If this works, edit ```/etc/fstab``` (required elevation to sudo) to auto-mount the modules when the machine reboots:
 ```
 kahuna-sems.ca.sandia.gov:/ /projects/sems nfs4 rw,relatime,hard,proto=tcp,port=10000,timeo=600 0 0
 ```
